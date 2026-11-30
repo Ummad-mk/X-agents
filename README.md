@@ -78,7 +78,7 @@ Address several at once and only those answer; a roll call gets the whole roster
 
 Tool levels: `full` = edit + shell + read · `no-edit` = shell + read · `no-shell` = edit + read · `read-only` = read only · `orchestrator` = full + subagent spawning.
 
-Not on the roll-call roster (they report under their own names): `frontend-guard`, `backend-guard`, `fullstack-guard`, `cyberagent`, `cyberguy`.
+Not on the roll-call roster: `frontend-guard`, `backend-guard`, `fullstack-guard`, `cyberagent` (own names), and `cyberguy` = **Kate Bishop** — read-only security auditor, answers to either name, stays off the 25.
 
 ## Roll call
 
