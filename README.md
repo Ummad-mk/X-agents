@@ -1,6 +1,8 @@
 # X-Agents
 
-A 25-agent development team for [OpenCode](https://opencode.ai). Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Drop three folders into your OpenCode config and the team is on station.
+A 25-agent development team that plugs into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
+
+Plain Markdown charters, portable by design: the roles, callsigns, skills and roll-call rules are tool-agnostic, and the reference frontmatter maps to every major agent runner.
 
 ---
 
@@ -10,6 +12,7 @@ A 25-agent development team for [OpenCode](https://opencode.ai). Every agent has
 - [Requirements](#requirements)
 - [Quick start](#quick-start)
 - [How it works](#how-it-works)
+- [Portability](#portability)
 - [Waking up an agent](#waking-up-an-agent)
 - [Roll call](#roll-call)
 - [The roster](#the-roster)
@@ -20,37 +23,39 @@ A 25-agent development team for [OpenCode](https://opencode.ai). Every agent has
 - [Troubleshooting](#troubleshooting)
 - [Security notes](#security-notes)
 - [Repo layout](#repo-layout)
+- [License](#license)
 
 ---
 
 ## What this is
 
-A portable OpenCode setup: **28 agent charters**, **16 skill packs** and **24 slash commands**, built as one team. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+A portable team definition: **28 agent charters**, **16 skill packs** and **24 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
 
 What makes it different from a folder of prompts:
 
 - **Callsigns** — every agent answers to a name and an ID, and only that agent answers when called.
 - **Declared arsenal** — each charter states its skills, tool level and capability, so the team can be inspected in one table.
 - **Structured identity** — a direct call returns a fixed Field/Value table, not prose.
-- **Real enforcement** — tool access is set in `permissions`, not just promised in the prompt.
+- **Real enforcement** — tool access is declared in permissions, not just promised in the prompt.
 - **Roll call** — one command shows the whole roster with its loadout.
+- **No runtime code** — no plugins, no SDK, no lock-in. Just files an agent reads.
 
 ## Requirements
 
 | Need | Notes |
 | --- | --- |
-| OpenCode | V2 recommended; V1 agent frontmatter is still translated |
-| A model with tool calling | Any provider OpenCode supports |
-| Optional CLIs | `graphify` (code graphs), `rea` MCP (reverse engineering), `notion` MCP (release notes) |
+| An AI coding agent | Any tool that reads Markdown instructions and supports subagents, modes or custom agents |
+| A model with tool calling | Any provider your tool supports |
+| Optional CLIs | `graphify` (code graphs), `rea` (reverse engineering), `notion` (release notes) |
 
 Agents degrade gracefully without the optional pieces — the skill simply is not used.
 
 ## Quick start
 
-**1. Copy the folders into your OpenCode config directory.**
+**1. Copy the folders into your tool's agent config directory.**
 
 ```powershell
-# Windows (PowerShell)
+# Windows (PowerShell) — reference layout
 $dst = "$env:USERPROFILE\.config\opencode"
 New-Item -ItemType Directory -Force "$dst\agents","$dst\skills","$dst\commands" | Out-Null
 Copy-Item -Recurse .\agents\*   "$dst\agents\"   -Force
@@ -59,21 +64,23 @@ Copy-Item -Recurse .\commands\* "$dst\commands\" -Force
 ```
 
 ```bash
-# macOS / Linux
+# macOS / Linux — reference layout
 mkdir -p ~/.config/opencode/{agents,skills,commands}
 cp -r agents/*   ~/.config/opencode/agents/
 cp -r skills/*   ~/.config/opencode/skills/
 cp -r commands/* ~/.config/opencode/commands/
 ```
 
-**2. Restart OpenCode.** Agents, skills and commands are discovered at startup.
+If your tool uses a different directory, keep the same three-folder structure under its config path — see [Portability](#portability).
+
+**2. Restart your agent.** Charters, skills and commands are discovered at startup.
 
 **3. Verify.**
 
 ```text
 /to-me-my-x-agents          # the whole roster, one table
 spider-man                  # one agent, structured identity card
-@ui-engineer                # same agent, by ID
+ui-engineer                 # same agent, by ID
 ```
 
 If the roll call table appears, the install worked.
@@ -81,10 +88,9 @@ If the roll call table appears, the install worked.
 ## How it works
 
 ```
-~/.config/opencode/
-├── agents/<id>.md      one charter per agent  -> agent ID = filename
-├── skills/<id>/SKILL.md one folder per skill  -> skill ID = folder name
-└── commands/<name>.md  one file per command   -> command = /name
+<config>/agents/<id>.md       one charter per agent  -> agent ID = filename
+<config>/skills/<id>/SKILL.md one folder per skill  -> skill ID = folder name
+<config>/commands/<name>.md   one file per command  -> command = /name
 ```
 
 ### An agent is a charter
@@ -107,7 +113,7 @@ The system prompt: role, standards, method, report format.
 
 | Field | Purpose |
 | --- | --- |
-| `description` | How OpenCode decides when to launch it — write it like a trigger |
+| `description` | How the runner decides when to launch it — write it like a trigger |
 | `mode` | `primary` (main session), `subagent` (child session only), `all` |
 | `permissions` | `{ action, resource, effect }` rules: `allow`, `ask`, `deny` |
 | `model` | Optional `provider/model` or `provider/model#variant` |
@@ -129,7 +135,7 @@ Permission actions: `shell`, `edit`, `subagent`, `read`, `glob`, `grep`, `webfet
 
 ### A skill is a folder
 
-`skills/<id>/SKILL.md` with frontmatter (`name`, `description`) and instructions. The description is what tells the model when to load it. Skills are loaded on demand, so they cost context only when used.
+`skills/<id>/SKILL.md` with frontmatter (`name`, `description`) and instructions. The description is what tells the model when to load it. Skills load on demand, so they cost context only when used.
 
 ### A command is a file
 
@@ -143,6 +149,34 @@ subagent: true            # run in the background and report back
 Template. $ARGUMENTS is replaced with what the user typed.
 ```
 
+## Portability
+
+The charters are plain Markdown with YAML frontmatter. The callsign line, roster, roll-call rules and report formats are pure instructions and work anywhere. Only the frontmatter keys need mapping:
+
+| Concept | Reference format (here) | Map to your tool |
+| --- | --- | --- |
+| Agent definition | `agents/<id>.md` | Claude Code: `.claude/agents/<id>.md` · Cursor: rules or custom modes · Codex/Cline: instruction files |
+| When to launch | `description:` | Same key in Claude Code; a rule description elsewhere |
+| Agent vs subagent | `mode: subagent` | Claude Code: subagents are separate files · others: a "subagent"/"mode" concept |
+| Tool access | `permissions:` rules | Claude Code: `tools:` / `disallowedTools:` · others: tool allowlists |
+| Slash command | `commands/<name>.md` | Claude Code: `.claude/commands/<name>.md` · others: prompt library or snippet |
+| Skill | `skills/<id>/SKILL.md` | Claude Code: skills · others: project instructions or retrieval docs |
+
+**Claude Code example** — the same charter with its native frontmatter:
+
+```yaml
+---
+name: ui-engineer
+description: Frontend UI specialist. Use for components, layouts, motion, design QA.
+tools: Read, Grep, Glob, Write, Edit, Bash
+model: inherit
+---
+```
+
+**Cursor / Codex / Cline** — paste the charter body (everything after the frontmatter) as a custom mode, rule or instruction file, and state the tool allowlist in the tool's own setting.
+
+The roll call, callsigns and identity tables need no changes: they are text the agent follows.
+
 ## Waking up an agent
 
 Three equivalent ways to reach one agent:
@@ -150,7 +184,7 @@ Three equivalent ways to reach one agent:
 | Way | Example | Notes |
 | --- | --- | --- |
 | Callsign | `spider-man` | Natural language; the agent's charter claims it |
-| Agent ID | `@ui-engineer` or `ui-engineer` | The filename minus `.md` |
+| Agent ID | `ui-engineer` or `@ui-engineer` | The filename minus `.md` |
 | Slash command | `/ui <task>` | Fixed agent + task template |
 
 A callsign or ID is a **direct call to that one agent** — nobody else answers. The agent greets and reports in a fixed table:
@@ -279,8 +313,8 @@ The roster answers as one table — `Agent | Callsign | Skills | Tools` — and 
 
 | Integration | Unlocks | Setup |
 | --- | --- | --- |
-| `graphify` CLI | Knowledge-graph queries in `graphify`-loaded agents | Install the CLI, then `/graphify .` in a project |
-| `rea` MCP | 229 reverse-engineering tools for Taskmaster | Add an MCP server entry running `npx rea-agents mcp` |
+| `graphify` CLI | Knowledge-graph queries in `graphify`-loaded agents | Install the CLI, then build a graph for a project |
+| `rea` MCP | 229 reverse-engineering tools for Taskmaster | Add an MCP server running `npx rea-agents mcp` |
 | `notion` MCP | Release notes published to Notion | Add the Notion MCP server, authenticate |
 | `playwright` MCP | Real-browser verification for the UI and guard agents | Add a headless Playwright MCP server |
 | `github` MCP | Releases, tags, change inventory for the release agent | Add the GitHub MCP server, authenticate |
@@ -319,12 +353,12 @@ Permissions are ordered and the last match wins:
 
 ```yaml
 permissions:
-  - { action: "*",     resource: "*",        effect: deny }   # start closed
-  - { action: "read",  resource: "*",        effect: allow }
-  - { action: "shell", resource: "npm test*", effect: allow } # one command
+  - { action: "*",     resource: "*",         effect: deny }   # start closed
+  - { action: "read",  resource: "*",         effect: allow }
+  - { action: "shell", resource: "npm test*", effect: allow }  # one command
 ```
 
-`ask` prompts; `deny` blocks. Denying `edit` makes an agent a reviewer; denying `shell` keeps it out of the terminal.
+`ask` prompts; `deny` blocks. Denying `edit` makes an agent a reviewer; denying `shell` keeps it out of the terminal. On tools without this format, use their equivalent allowlist.
 
 ### Add a skill
 
@@ -339,34 +373,35 @@ One file in `commands/` — `description` plus optional `agent` and `subagent: t
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | Agent not in the list | Missing `mode`, so it defaults to `primary` | Set `mode: subagent` (or `all`) |
-| Restrictions ignored | Claude-style `tools:` / `disallowedTools:` | Use `permissions:` with `action/resource/effect` |
+| Restrictions ignored | Permissions in another tool's format | Use your tool's allowlist, or map `permissions` to it |
 | Agent appears but never launches | `description` does not say when to use it | Rewrite it as a trigger |
 | Skill never loads | Not named in the charter, or `description` too vague | Name it in the charter; sharpen the description |
 | Command missing | File not under `commands/`, or no frontmatter | Check the path and the `---` block |
 | Weird characters in output | Console codepage, not the file | Read with an editor; files are UTF-8 |
 | Callsign ignored | Charter has no callsign line | Add `**Callsign: …**` after the frontmatter |
 
-Restart OpenCode after adding or renaming agents, skills or commands.
+Restart your agent after adding or renaming agents, skills or commands.
 
 ## Security notes
 
-- **Permissions are the enforcement; prompts are not.** A charter that says "read-only" but has no `permissions` block is not read-only.
+- **Permissions are the enforcement; prompts are not.** A charter that says "read-only" but has no permission block is not read-only.
 - **Review before installing.** Agents can run shell commands and edit files according to their permissions. Read the frontmatter of anything you add.
 - **Least privilege by default.** Reviewers deny `edit`; auditors deny `edit`; docs deny `shell`; only orchestrators may spawn subagents.
-- **Secrets stay out of charters.** Use environment variables or OpenCode's provider auth; never paste keys into an agent file.
+- **Secrets stay out of charters.** Use environment variables or your tool's provider auth; never paste keys into an agent file.
 
 ## Repo layout
 
 ```text
 X-agents/
 ├── README.md
+├── LICENSE
 ├── agents/          28 charters (23 roster + gates, OWASP auditor, cyberguy)
 ├── skills/          16 skill packs
-└── commands/        24 slash commands
+└── commands/        24 commands
 ```
 
 The roster table in `commands/to-me-my-x-agents.md` is the single source for the roll call. `AGENTS.md` (workspace instructions) is intentionally not part of this repo because it carries machine-specific paths and MCP configuration.
 
----
+## License
 
-Built for OpenCode. Callsigns and roster inspired by the Stark Industries team; all agent text is original.
+[MIT](LICENSE) — free to use, modify and redistribute, with attribution. Callsigns and roster inspired by the Stark Industries team; all agent text is original.
