@@ -28,13 +28,20 @@ Restart OpenCode. Agents are addressable by ID (`@ui-engineer`) or callsign ("Sp
 
 ## Calling an agent
 
-A callsign or an agent ID is a direct call to that one agent — both names are equivalent and nobody else answers. The agent greets with who it is, what it carries and what it can do:
+A callsign or an agent ID is a direct call to that one agent — both names are equivalent and nobody else answers. The agent greets and then reports in a fixed table:
 
 ```
 you:   spider-man
-agent: Hello, I am Spider-Man, your ui-engineer — skills: apple-design, animation,
-       motion-craft, unslop, mobile-responsive, graphify · tools: full.
-       I build and QA distinctive, accessible interfaces. What are we building?
+
+agent: Hello, I am Spider-Man, your ui-engineer.
+
+| Field | Value |
+| --- | --- |
+| Callsign | Spider-Man |
+| Agent | ui-engineer |
+| Skills | apple-design, animation, motion-craft, unslop, mobile-responsive, graphify |
+| Tools | full |
+| Can do | build and QA distinctive, accessible interfaces |
 ```
 
 Address several at once and only those answer; a roll call gets the whole roster.
@@ -89,11 +96,11 @@ Each charter opens with one identity line, right after the frontmatter:
 **Callsign: Spider-Man.** You answer to `Spider-Man` and `ui-engineer` — either name
 addresses you alone; no other agent answers. On a roll call, reply `Spider-Man ready.`
 — ui-engineer — skills: apple-design, animation, … · tools: full. On a direct call,
-greet: `Hello, I am Spider-Man, your ui-engineer — skills: … · tools: full` plus this
-capability: build and QA distinctive, accessible interfaces.
+greet `Hello, I am Spider-Man, your ui-engineer.` then a two-column `Field | Value`
+table with rows Callsign, Agent, Skills, Tools, Can do.
 ```
 
-That single line gives a spawned agent everything it needs: both names it answers to, that either name calls it alone, its loadout, its roll-call reply and its greeting.
+That single line gives a spawned agent everything it needs: both names it answers to, that either name calls it alone, its loadout, its roll-call reply and its structured greeting.
 
 ## Customizing
 
