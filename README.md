@@ -1,36 +1,161 @@
 # X-Agents
 
-A 25-agent development team for [OpenCode](https://opencode.ai) — every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Drop the three folders into your OpenCode config and the team is on station.
+A 25-agent development team for [OpenCode](https://opencode.ai). Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Drop three folders into your OpenCode config and the team is on station.
 
-## What's inside
+---
 
-| Folder | Contents |
+## Contents
+
+- [What this is](#what-this-is)
+- [Requirements](#requirements)
+- [Quick start](#quick-start)
+- [How it works](#how-it-works)
+- [Waking up an agent](#waking-up-an-agent)
+- [Roll call](#roll-call)
+- [The roster](#the-roster)
+- [Skills](#skills)
+- [Commands](#commands)
+- [Optional integrations](#optional-integrations)
+- [Customizing](#customizing)
+- [Troubleshooting](#troubleshooting)
+- [Security notes](#security-notes)
+- [Repo layout](#repo-layout)
+
+---
+
+## What this is
+
+A portable OpenCode setup: **28 agent charters**, **16 skill packs** and **24 slash commands**, built as one team. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+
+What makes it different from a folder of prompts:
+
+- **Callsigns** — every agent answers to a name and an ID, and only that agent answers when called.
+- **Declared arsenal** — each charter states its skills, tool level and capability, so the team can be inspected in one table.
+- **Structured identity** — a direct call returns a fixed Field/Value table, not prose.
+- **Real enforcement** — tool access is set in `permissions`, not just promised in the prompt.
+- **Roll call** — one command shows the whole roster with its loadout.
+
+## Requirements
+
+| Need | Notes |
 | --- | --- |
-| `agents/` | 28 agent charters (`.md`) — the 23 roster charters plus 3 release guards, the OWASP auditor and `cyberguy`; `explore` ships with OpenCode |
-| `skills/` | 16 skill packs (`SKILL.md` each) the agents load on demand |
-| `commands/` | 24 slash commands, including `/to-me-my-x-agents` (roll call) |
+| OpenCode | V2 recommended; V1 agent frontmatter is still translated |
+| A model with tool calling | Any provider OpenCode supports |
+| Optional CLIs | `graphify` (code graphs), `rea` MCP (reverse engineering), `notion` MCP (release notes) |
 
-## Install
+Agents degrade gracefully without the optional pieces — the skill simply is not used.
 
-Copy the folders into your OpenCode config directory:
+## Quick start
+
+**1. Copy the folders into your OpenCode config directory.**
 
 ```powershell
-# Windows
-Copy-Item -Recurse .\agents,.\skills,.\commands "$env:USERPROFILE\.config\opencode\" -Force
+# Windows (PowerShell)
+$dst = "$env:USERPROFILE\.config\opencode"
+New-Item -ItemType Directory -Force "$dst\agents","$dst\skills","$dst\commands" | Out-Null
+Copy-Item -Recurse .\agents\*   "$dst\agents\"   -Force
+Copy-Item -Recurse .\skills\*   "$dst\skills\"   -Force
+Copy-Item -Recurse .\commands\* "$dst\commands\" -Force
 ```
 
 ```bash
 # macOS / Linux
-cp -r agents skills commands ~/.config/opencode/
+mkdir -p ~/.config/opencode/{agents,skills,commands}
+cp -r agents/*   ~/.config/opencode/agents/
+cp -r skills/*   ~/.config/opencode/skills/
+cp -r commands/* ~/.config/opencode/commands/
 ```
 
-Restart OpenCode. Agents are addressable by ID (`@ui-engineer`) or callsign ("Spider-Man").
+**2. Restart OpenCode.** Agents, skills and commands are discovered at startup.
 
-## Calling an agent
+**3. Verify.**
 
-A callsign or an agent ID is a direct call to that one agent — both names are equivalent and nobody else answers. The agent greets and then reports in a fixed table:
+```text
+/to-me-my-x-agents          # the whole roster, one table
+spider-man                  # one agent, structured identity card
+@ui-engineer                # same agent, by ID
+```
+
+If the roll call table appears, the install worked.
+
+## How it works
 
 ```
+~/.config/opencode/
+├── agents/<id>.md      one charter per agent  -> agent ID = filename
+├── skills/<id>/SKILL.md one folder per skill  -> skill ID = folder name
+└── commands/<name>.md  one file per command   -> command = /name
+```
+
+### An agent is a charter
+
+```markdown
+---
+description: What it does and when to use it (shown to the model choosing agents)
+mode: subagent            # primary | subagent | all
+color: "#fd79a8"          # UI colour
+permissions:              # ordered rules, last match wins
+  - action: edit
+    resource: "*"
+    effect: deny
+---
+
+**Callsign: Spider-Man.** ...
+
+The system prompt: role, standards, method, report format.
+```
+
+| Field | Purpose |
+| --- | --- |
+| `description` | How OpenCode decides when to launch it — write it like a trigger |
+| `mode` | `primary` (main session), `subagent` (child session only), `all` |
+| `permissions` | `{ action, resource, effect }` rules: `allow`, `ask`, `deny` |
+| `model` | Optional `provider/model` or `provider/model#variant` |
+| `color` | Hex colour in the UI |
+| `steps` | Optional max model steps |
+| `hidden` | Hide from listings (not a security control) |
+
+Permission actions: `shell`, `edit`, `subagent`, `read`, `glob`, `grep`, `webfetch`, `websearch`, `skill`.
+
+### Tool levels used in this repo
+
+| Level | Meaning |
+| --- | --- |
+| `full` | edit + shell + read |
+| `no-edit` | shell + read (auditors, release) |
+| `no-shell` | edit + read (memory, docs) |
+| `read-only` | read only (reviewers) |
+| `orchestrator` | full + may launch subagents |
+
+### A skill is a folder
+
+`skills/<id>/SKILL.md` with frontmatter (`name`, `description`) and instructions. The description is what tells the model when to load it. Skills are loaded on demand, so they cost context only when used.
+
+### A command is a file
+
+```markdown
+---
+description: "Shown in the command list"
+agent: ui-engineer        # which agent runs it
+subagent: true            # run in the background and report back
+---
+
+Template. $ARGUMENTS is replaced with what the user typed.
+```
+
+## Waking up an agent
+
+Three equivalent ways to reach one agent:
+
+| Way | Example | Notes |
+| --- | --- | --- |
+| Callsign | `spider-man` | Natural language; the agent's charter claims it |
+| Agent ID | `@ui-engineer` or `ui-engineer` | The filename minus `.md` |
+| Slash command | `/ui <task>` | Fixed agent + task template |
+
+A callsign or ID is a **direct call to that one agent** — nobody else answers. The agent greets and reports in a fixed table:
+
+```text
 you:   spider-man
 
 agent: Hello, I am Spider-Man, your ui-engineer.
@@ -44,7 +169,29 @@ agent: Hello, I am Spider-Man, your ui-engineer.
 | Can do | build and QA distinctive, accessible interfaces |
 ```
 
-Address several at once and only those answer; a roll call gets the whole roster.
+Then give it the work. Address several agents and only those answer:
+
+```text
+spider-man and shuri: build the settings page and its API
+```
+
+Subagents run in the background with fresh context, so briefs need paths, constraints and done criteria — they do not see this conversation.
+
+## Roll call
+
+```text
+/to me my x agents
+```
+
+or the slash command:
+
+```text
+/to-me-my-x-agents
+/to-me-my-x-agents builders
+/to-me-my-x-agents Spider-Man and Ultron
+```
+
+The roster answers as one table — `Agent | Callsign | Skills | Tools` — and closes with `All 25 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 25 are on station. Nothing is spawned: it is a status report from the roster table.
 
 ## The roster
 
@@ -76,41 +223,150 @@ Address several at once and only those answer; a roll call gets the whole roster
 | `release-manager` | Black Panther | github-versions, notion-versions, graphify | no-edit (read + shell) | own the pre-release gate and the GO/NO-GO call |
 | central AI | J.A.R.V.I.S. | every skill in the library | every tool in the session | orchestrate the roster and hold the channel |
 
-Tool levels: `full` = edit + shell + read · `no-edit` = shell + read · `no-shell` = edit + read · `read-only` = read only · `orchestrator` = full + subagent spawning.
+**Off the 25, still addressable:** `cyberguy` = **Kate Bishop** (read-only security auditor, `subagent`), plus the gates `frontend-guard`, `backend-guard`, `fullstack-guard` and `cyberagent`, which report under their own names.
 
-Not on the roll-call roster: `frontend-guard`, `backend-guard`, `fullstack-guard`, `cyberagent` (own names), and `cyberguy` = **Kate Bishop** — read-only security auditor, answers to either name, stays off the 25.
+## Skills
 
-## Roll call
+| Skill | What it gives an agent |
+| --- | --- |
+| `agent-forge` | Design, build, debug and eval AI agents; tool schemas and agent loops |
+| `animation` | Motion recipes: entrances, transitions, choreography, micro-interactions |
+| `apple-design` | Apple-grade interaction and motion physics translated to the web |
+| `blender` | Headless Blender: bpy scripting, materials, lighting, render, GLB export |
+| `co-work` | Multi-session concurrency: claim-before-edit, heartbeats, worktrees |
+| `git-ops` | Git discipline: conflict protocol, safe rebase, recovery, commit hygiene |
+| `github-versions` | Reconstruct version + change inventory straight from GitHub |
+| `graphify` | Codebase knowledge graph: query, path, explain instead of grepping |
+| `mobile-responsive` | Overflow-free, intentional layouts from 320px to desktop |
+| `motion-craft` | Exact easing/spring/duration values and the craft bar for UI motion |
+| `notion-versions` | Publish per-version release notes to Notion |
+| `owasp-top10` | OWASP Top 10:2025 checklist for audits and code review |
+| `team-handbook` | How the multi-agent team runs: roles, gates, delegation laws |
+| `unslop` | Turn AI-looking UI into designed UI: spacing, colour, type, detail |
+| `web-3d` | Three.js / R3F: GLB pipelines, draw calls, memory budgets, leaks |
+| `windows-dev` | Windows/PowerShell survival rules: syntax, paths, locks, exit codes |
 
-```
-/to me my x agents
-```
+## Commands
 
-or the slash command `/to-me-my-x-agents`, optionally narrowed: `/to-me-my-x-agents builders`, `... Spider-Man and Ultron`. The team answers as one matrix — agent, callsign, skills, tools — and closes with `All 25 on station. J.A.R.V.I.S. holding the channel.`
+| Command | Agent | What it does |
+| --- | --- | --- |
+| `/boss` | boss | Run a goal through full orchestration until DELIVERED |
+| `/pipeline` | manager | Strict ordered multi-agent execution |
+| `/gate` | fullstack-guard | Nothing-broken gate for the current change |
+| `/recall` | self-improving-agent | Get matching lessons and PROVEN FIXes |
+| `/sweep` | self-improving-agent | Sweep this session's errors into the memory log |
+| `/review` | code-reviewer | Ruthless read-only code review |
+| `/secure` | cybersecurity | Threat-model and exploitable-weakness audit |
+| `/tests` | test-writer | Adversarial behaviour-pinning suites |
+| `/debug` | debugger | Reproduce, root-cause, minimal fix |
+| `/perf` | performance-engineer | Measure, profile, fix, prove the delta |
+| `/modular` | modular-coder | Maximally modular build or refactor |
+| `/api` | api-designer | Contract-first API design |
+| `/data` | data-engineer | Schema, migrations, seeds |
+| `/devops` | devops | Infrastructure, CI/CD, deploys |
+| `/ml` | ml-engineer | AI/LLM feature work |
+| `/ui` | ui-engineer | Distinctive accessible interfaces |
+| `/mobile` | mobile-engineer | Mobile craft |
+| `/brand` | brand-designer | Identity system and exports |
+| `/game` | game-engineer | Game engineering |
+| `/blender` | blender-artist | Script-first 3D assets and renders |
+| `/docs` | doc-writer | Source-verified documentation |
+| `/research` | researcher | Web/docs research |
+| `/ship` | release-manager | Release gate: version, changelog, GO/NO-GO |
+| `/to-me-my-x-agents` | — | Roll call: the roster as one table |
 
-## How a callsign is defined
+## Optional integrations
 
-Each charter opens with one identity line, right after the frontmatter:
+| Integration | Unlocks | Setup |
+| --- | --- | --- |
+| `graphify` CLI | Knowledge-graph queries in `graphify`-loaded agents | Install the CLI, then `/graphify .` in a project |
+| `rea` MCP | 229 reverse-engineering tools for Taskmaster | Add an MCP server entry running `npx rea-agents mcp` |
+| `notion` MCP | Release notes published to Notion | Add the Notion MCP server, authenticate |
+| `playwright` MCP | Real-browser verification for the UI and guard agents | Add a headless Playwright MCP server |
+| `github` MCP | Releases, tags, change inventory for the release agent | Add the GitHub MCP server, authenticate |
 
-```markdown
-**Callsign: Spider-Man.** You answer to `Spider-Man` and `ui-engineer` — either name
-addresses you alone; no other agent answers. On a roll call, reply `Spider-Man ready.`
-— ui-engineer — skills: apple-design, animation, … · tools: full. On a direct call,
-greet `Hello, I am Spider-Man, your ui-engineer.` then a two-column `Field | Value`
-table with rows Callsign, Agent, Skills, Tools, Can do.
-```
-
-That single line gives a spawned agent everything it needs: both names it answers to, that either name calls it alone, its loadout, its roll-call reply and its structured greeting.
+Agents that need one of these say so when it is missing instead of failing silently.
 
 ## Customizing
 
-- **Retire an agent** — delete its file in `agents/`.
-- **Rename a callsign** — edit the `**Callsign: …**` line and the table in `commands/to-me-my-x-agents.md`.
-- **Change a loadout** — edit the `skills:` / `tools:` text in the callsign line; keep the matching permissions in the frontmatter.
-- **Add a skill** — drop a folder with a `SKILL.md` into `skills/`, then name it in the agent's charter.
-- **Add a command** — one `.md` in `commands/` with frontmatter (`description`, optional `agent`, `subagent: true`).
+### Add an agent
 
-## Requirements
+Create `agents/<id>.md`:
 
-- OpenCode with support for global agents, skills and commands.
-- Optional: `graphify` CLI for knowledge-graph lookups, `rea` MCP for reverse engineering, `notion` MCP for release notes. Agents degrade gracefully without them.
+```markdown
+---
+description: What it does and when to launch it
+mode: subagent
+color: "#4ecdc4"
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+---
+
+You are <role> with <standards>. <Method, rules, report format.>
+```
+
+Add a callsign line if you want it addressable by name, and a row in `commands/to-me-my-x-agents.md` if it should answer roll call.
+
+### Rename a callsign
+
+Edit the `**Callsign: …**` line in the charter and the matching row in `commands/to-me-my-x-agents.md`. Both names (callsign and ID) keep working.
+
+### Change what an agent can touch
+
+Permissions are ordered and the last match wins:
+
+```yaml
+permissions:
+  - { action: "*",     resource: "*",        effect: deny }   # start closed
+  - { action: "read",  resource: "*",        effect: allow }
+  - { action: "shell", resource: "npm test*", effect: allow } # one command
+```
+
+`ask` prompts; `deny` blocks. Denying `edit` makes an agent a reviewer; denying `shell` keeps it out of the terminal.
+
+### Add a skill
+
+`skills/<id>/SKILL.md` with frontmatter (`name`, `description`) and the instructions. Name it in the agent's callsign line or body so it is loaded when relevant.
+
+### Add a command
+
+One file in `commands/` — `description` plus optional `agent` and `subagent: true`. `$ARGUMENTS` is the user's text.
+
+## Troubleshooting
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| Agent not in the list | Missing `mode`, so it defaults to `primary` | Set `mode: subagent` (or `all`) |
+| Restrictions ignored | Claude-style `tools:` / `disallowedTools:` | Use `permissions:` with `action/resource/effect` |
+| Agent appears but never launches | `description` does not say when to use it | Rewrite it as a trigger |
+| Skill never loads | Not named in the charter, or `description` too vague | Name it in the charter; sharpen the description |
+| Command missing | File not under `commands/`, or no frontmatter | Check the path and the `---` block |
+| Weird characters in output | Console codepage, not the file | Read with an editor; files are UTF-8 |
+| Callsign ignored | Charter has no callsign line | Add `**Callsign: …**` after the frontmatter |
+
+Restart OpenCode after adding or renaming agents, skills or commands.
+
+## Security notes
+
+- **Permissions are the enforcement; prompts are not.** A charter that says "read-only" but has no `permissions` block is not read-only.
+- **Review before installing.** Agents can run shell commands and edit files according to their permissions. Read the frontmatter of anything you add.
+- **Least privilege by default.** Reviewers deny `edit`; auditors deny `edit`; docs deny `shell`; only orchestrators may spawn subagents.
+- **Secrets stay out of charters.** Use environment variables or OpenCode's provider auth; never paste keys into an agent file.
+
+## Repo layout
+
+```text
+X-agents/
+├── README.md
+├── agents/          28 charters (23 roster + gates, OWASP auditor, cyberguy)
+├── skills/          16 skill packs
+└── commands/        24 slash commands
+```
+
+The roster table in `commands/to-me-my-x-agents.md` is the single source for the roll call. `AGENTS.md` (workspace instructions) is intentionally not part of this repo because it carries machine-specific paths and MCP configuration.
+
+---
+
+Built for OpenCode. Callsigns and roster inspired by the Stark Industries team; all agent text is original.
