@@ -73,10 +73,10 @@ or the slash command `/to-me-my-x-agents` (optionally narrowed: `/to-me-my-x-age
 Each charter opens with its identity line, right after the frontmatter:
 
 ```markdown
-**Callsign: Spider-Man.** You answer to `Spider-Man` and `ui-engineer` alike. On a roll call, reply `Spider-Man ready.` — ui-engineer — skills: … · tools: full
+**Callsign: Spider-Man.** You answer to `Spider-Man` and `ui-engineer` — either name addresses you alone; no other agent answers. On a roll call, reply `Spider-Man ready.` — ui-engineer — skills: … · tools: full
 ```
 
-So a spawned agent knows both names it answers to and the loadout it brings. The roll-call table itself is the single source in `commands/to-me-my-x-agents.md`.
+So a spawned agent knows both names it answers to, that either name calls it and it alone, and the loadout it brings. The roll-call table itself is the single source in `commands/to-me-my-x-agents.md`.
 
 ## Customizing
 
