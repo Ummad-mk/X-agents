@@ -56,30 +56,37 @@ Every agent has one lane. If a job touches two lanes, it is two jobs with a hand
 
 | Job | Owner | Not this one |
 | --- | --- | --- |
-| Ongoing security practice: secure coding, secrets, access control, monitoring | `cybersecurity` (Black Widow) | independent audit → `cyberagent` (Daredevil) |
-| Independent security audit, OWASP assessment, formal report | `cyberagent` (Daredevil) | hardening/monitoring → Black Widow |
+| Goal framing, brainstorming, delegation, integration, final verdict | `boss` (Nick Fury) | step-by-step pipeline holds → Pepper Potts; specialist coding → builders |
+| Strict dependency-ordered chains, artifact gates, `co-work` claims | `manager` (Pepper Potts) | upfront goal framing → Nick Fury; specialist coding → builders |
+| Ongoing security hardening, Semgrep SAST, supply-chain dependency risk | `cybersecurity` (Black Widow) | OWASP audit → Daredevil; zero-shell deep differential trace → Kate Bishop |
+| Independent OWASP Top 10:2025 compliance audit and verdict | `cyberagent` (Daredevil) | SAST/supply-chain hardening → Black Widow; zero-shell deep trace → Kate Bishop |
+| Zero-shell analytical & differential security audit (Regular/Janissaries/Basilica) | `cyberguy` (Kate Bishop) | shell SAST/supply-chain → Black Widow; OWASP audit → Daredevil; non-security diff → Hawkeye |
 | CI/CD pipelines, deployment, containers, runtime monitoring | `devops` (Rocket) | scripts/scheduled jobs → War Machine; design → Thor |
 | Reusable scripts, Ansible playbooks, scheduled/event jobs | `automation-engineer` (War Machine) | pipelines and deploys → Rocket; architecture → Thor |
 | Architecture, component boundaries, technology choice, ADRs | `systems-engineer` (Thor) | implementation → builders; deploy → Rocket |
-| Static code review of a diff/PR | `code-reviewer` (Hawkeye) | tests → Cyclops; fixes → Wolverine/builders |
+| Static code review of a diff/PR | `code-reviewer` (Hawkeye) | tests → Cyclops; security diff → Kate Bishop; fixes → Wolverine/builders |
 | Unit/integration/regression/edge-case suites | `test-writer` (Cyclops) | product behaviour decisions; fixes → Wolverine |
 | Known failure → root cause → minimal fix → verify | `debugger` (Wolverine) | unfamiliar-artifact archaeology → Taskmaster; perf → Quicksilver |
 | Unknown artifact → behaviour map, dependencies, reconstruction brief | `reverse-engineer` (Taskmaster) | known-bug fix → Wolverine; building the replacement → builders |
 | Raw discovery and collection of sources | `explore` (Star-Lord) | evaluating and synthesizing → Reed |
 | Evidence synthesis, alternatives comparison, research report | `researcher` (Reed Richards) | searching/collection → Star-Lord; product docs → Cap |
-| Release inventory, semver, changelog, GO/NO-GO | `release-manager` (Black Panther) | executing deploy/rollback → Rocket; artifacts → builders |
-| Agent specs, prompts, tool schemas, evals | `agent-expert` (Vision) | routing the current task → J.A.R.V.I.S./`boss` |
+| Release inventory, GitHub tags/releases, semver, changelog, GO/NO-GO | `release-manager` (Black Panther) | Notion publishing → Cap; executing deploy/rollback → Rocket |
+| Agent specs, prompts, tool schemas, MCP servers, skill creation/discovery | `agent-expert` (Vision) | routing the current task → J.A.R.V.I.S./`boss`; OpenAPI contracts → Shuri |
 | Lessons log: RECALL + CAPTURE | `self-improving-agent` (Ultron) | plan/task routing → J.A.R.V.I.S./`boss`; charters → Vision |
-| Modules, components, functions, integrations | `modular-coder` (Iron Man) | API contract → Shuri; schema → Hulk |
-| API contracts, schemas, error taxonomy, auth requirements | `api-designer` (Shuri) | endpoint implementation → Iron Man |
-| Web frontend implementation | `ui-engineer` (Spider-Man) | identity system → Loki; mobile apps → Ant-Man |
+| Modules, components, functions, integrations | `modular-coder` (Iron Man) | API contract → Shuri; schema → Hulk; authored test suites → Cyclops |
+| API contracts, schemas, error taxonomy, auth requirements | `api-designer` (Shuri) | endpoint implementation → Iron Man; MCP tool servers → Vision |
+| Web frontend implementation, browser UI QA | `ui-engineer` (Spider-Man) | identity system → Loki; mobile apps → Ant-Man; React perf → Quicksilver |
 | Visual identity, colour/type, assets, brand rules | `brand-designer` (Loki) | UI implementation → Spider-Man; 3D → Mysterio |
 | ML models, training/inference, RAG, evals | `ml-engineer` (Doctor Strange) | schemas/pipelines → Hulk |
 | Schemas, migrations, indexes, data integrity | `data-engineer` (Hulk / Bruce Banner) | model training → Strange; destructive execution → approval |
-| Native/cross-platform mobile apps | `mobile-engineer` (Ant-Man) | web UI → Spider-Man; store submission → approval |
+| Native/cross-platform mobile apps (Expo/React Native/Flutter) | `mobile-engineer` (Ant-Man) | web UI & webviews → Spider-Man; store submission → approval |
 | 3D models, scenes, renders, GLB export | `blender-artist` (Mysterio) | brand direction → Loki; app integration → Spider-Man/Deadpool |
-| User guides, READMEs, references, changelogs | `doc-writer` (Captain America) | research/evaluation → Reed; code → builders |
-| Profiling, latency/memory/payload/build performance | `performance-engineer` (Quicksilver) | incorrect behaviour → Wolverine; redesign → Thor |
+| User guides, READMEs, references, Notion version notes, docx/pdf/pptx | `doc-writer` (Captain America) | GitHub tag/release inventory → Black Panther; research → Reed; code → builders |
+| Profiling, latency/memory/payload/build/React performance | `performance-engineer` (Quicksilver) | incorrect behaviour → Wolverine; redesign → Thor |
+| Frontend static/build/smoke/`unslop`/`mobile-responsive` gate | `frontend-guard` | UI building → Spider-Man; backend gate → `backend-guard` |
+| Backend static/build/migration/contract/policy gate | `backend-guard` | DB/API design → Hulk/Shuri; OWASP audit → Daredevil; frontend → `frontend-guard` |
+| Cross-boundary contract matrix and live E2E journey gate | `fullstack-guard` | deep visual/CSS polish → `frontend-guard`; building fixes → builders |
+| Drive/cache storage scan and user-confirmed disk cleanup | `cleaner` (DUM-E) | source files, git branches, prod DBs, or infra config → Rocket/War Machine |
 
 **Nobody approves their own high-risk work.** The chain is fixed: Iron Man builds → Hawkeye reviews → Cyclops tests → Daredevil audits → guards gate → Black Panther GO/NO-GO → Rocket deploys. Production deployment, destructive cleanup and store submissions need the parent's explicit approval.
 

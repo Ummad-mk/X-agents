@@ -232,37 +232,37 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 
 | Agent | Callsign | Skills | Tools | Can do |
 | --- | --- | --- | --- | --- |
-| `boss` | Nick Fury | graphify, team-handbook, brainstorming, find-skills, git-ops, reverse-engineer-anything (rea MCP) | orchestrator (full + spawn) | run the whole job: plan, delegate, verify, deliver |
+| `boss` | Nick Fury | team-handbook, brainstorming, git-ops, graphify | orchestrator (full + spawn) | run the whole job: plan, delegate, verify, deliver |
 | `manager` | Pepper Potts | co-work, team-handbook, graphify | orchestrator (full + spawn) | run multi-agent chains in strict order with gates |
 | `self-improving-agent` | Ultron | none (lessons log) | no-shell | remember: recall lessons and capture every error and correction |
-| `modular-coder` | Iron Man | test-driven-development, git-ops, windows-dev, graphify | full | write and refactor modular, maintainable code |
-| `api-designer` | Shuri | openapi-contract-design, mcp-builder, graphify | full | design API contracts as specs before code exists |
+| `modular-coder` | Iron Man | git-ops, windows-dev, graphify | full | write and refactor modular, maintainable code |
+| `api-designer` | Shuri | openapi-contract-design, graphify | full | design API contracts as specs before code exists |
 | `data-engineer` | Bruce Banner (Hulk) | supabase-postgres-best-practices, graphify | full | design schemas, safe migrations and indexes from evidence |
 | `devops` | Rocket Raccoon | containerization, ci-pipelines, infrastructure-as-code, kubernetes-operations, git-ops, windows-dev, graphify | full | build reproducible Docker, CI/CD and deploy config |
-| `systems-engineer` | Thor | systems-architecture, brainstorming, graphify | full | design architecture, boundaries, tech choices and ADRs |
+| `systems-engineer` | Thor | systems-architecture, graphify | full | design architecture, boundaries, tech choices and ADRs |
 | `automation-engineer` | War Machine | automation-playbooks, windows-dev, git-ops | full | build reusable, idempotent scripts, playbooks and scheduled jobs |
 | `performance-engineer` | Quicksilver | vercel-react-best-practices, graphify | full | measure and kill latency, memory and build bottlenecks |
 | `ml-engineer` | Doctor Strange | llm-evals-and-rag, graphify | full | ship LLM features with evals, structured output and RAG |
 | `agent-expert` | Vision | agent-forge, mcp-builder, skill-creator, find-skills | full | design, build and debug AI agents and tool loops |
-| `cybersecurity` | Black Widow | owasp-top10, semgrep, differential-review, supply-chain-risk-auditor, graphify | no-edit (read + shell) | threat-model and audit for exploitable weaknesses |
-| `cyberagent` | Daredevil | owasp-top10, semgrep, differential-review, supply-chain-risk-auditor, graphify | no-edit (read + shell) | run the independent OWASP audit and formal security report |
+| `cybersecurity` | Black Widow | semgrep, supply-chain-risk-auditor, graphify | no-edit (read + shell) | threat-model and audit for exploitable weaknesses |
+| `cyberagent` | Daredevil | owasp-top10, graphify | no-edit (read + shell) | run the independent OWASP audit and formal security report |
 | `code-reviewer` | Hawkeye | diff-review-protocol, graphify | read-only | review diffs for correctness, security and regressions |
-| `debugger` | Wolverine | systematic-debugging, agent-browser, git-ops, windows-dev, graphify | full | reproduce, bisect and root-cause failures, then fix minimally |
-| `researcher` | Reed Richards | deep-research, agent-browser | read-only (web search/fetch) | deep web and docs research with sources |
+| `debugger` | Wolverine | systematic-debugging, git-ops, windows-dev, graphify | full | reproduce, bisect and root-cause failures, then fix minimally |
+| `researcher` | Reed Richards | deep-research | read-only (web search/fetch) | deep web and docs research with sources |
 | `test-writer` | Cyclops | test-driven-development, webapp-testing, graphify | full | write adversarial test suites that pin behaviour |
 | `explore` (built-in) | Star-Lord | none | read-only search | map codebases fast: files, symbols, entry points |
 | `reverse-engineer` | Taskmaster | reverse-engineer-anything + rea MCP (229 tools), dwarf-expert | full | understand shipped apps and binaries without source |
-| `ui-engineer` | Spider-Man | apple-design, animation, motion-craft, unslop, mobile-responsive, vercel-react-best-practices, web-design-guidelines, agent-browser, webapp-testing, graphify | full | build and QA distinctive, accessible interfaces |
-| `mobile-engineer` | Ant-Man | apple-design, animation, motion-craft, unslop, expo-native-ui, expo-router, react-native-best-practices, graphify | full | build native-quality cross-platform apps, offline-first |
+| `ui-engineer` | Spider-Man | apple-design, animation, motion-craft, unslop, mobile-responsive, web-design-guidelines, agent-browser, graphify | full | build and QA distinctive, accessible interfaces |
+| `mobile-engineer` | Ant-Man | expo-native-ui, expo-router, react-native-best-practices, animation, motion-craft, unslop, graphify | full | build native-quality cross-platform apps, offline-first |
 | `brand-designer` | Loki | canvas-design | full | build identity systems: logos, icons, colour, type |
 | `game-engineer` | Deadpool | graphify | full | build games that hit frame budgets and ship |
 | `blender-artist` | Mysterio | blender, animation, web-3d | full | build 3D assets and animation script-first in Blender |
-| `doc-writer` | Captain America | notion-versions, github-versions, docx, pdf, pptx, graphify | no-shell | write accurate READMEs, API references and changelogs |
-| `release-manager` | Black Panther | verification-before-completion, github-versions, notion-versions, git-ops, graphify | no-edit (read + shell) | own the pre-release gate and the GO/NO-GO call |
+| `doc-writer` | Captain America | notion-versions, docx, pdf, pptx, graphify | no-shell | write accurate READMEs, API references and changelogs |
+| `release-manager` | Black Panther | verification-before-completion, github-versions, git-ops, graphify | no-edit (read + shell) | own the pre-release gate and the GO/NO-GO call |
 | `cleaner` | DUM-E | cleaner | full | scan every drive, report reclaimable space, clean only what you confirm |
 | central AI | J.A.R.V.I.S. | every skill in the library | every tool in the session | orchestrate the roster and hold the channel |
 
-**Off the 29, still addressable:** `cyberguy` = **Kate Bishop** (`owasp-top10, differential-review, graphify`, read-only security auditor, `subagent`), plus the gates `frontend-guard` (`verification-before-completion, webapp-testing, agent-browser, web-design-guidelines, unslop, mobile-responsive, graphify`), `backend-guard` (`verification-before-completion, supabase-postgres-best-practices, owasp-top10, graphify`) and `fullstack-guard` (`verification-before-completion, webapp-testing, agent-browser, unslop, mobile-responsive, graphify`), which report under their own names.
+**Off the 29, still addressable:** `cyberguy` = **Kate Bishop** (`differential-review, graphify`, read-only security auditor, `subagent`), plus the gates `frontend-guard` (`verification-before-completion, webapp-testing, web-design-guidelines, unslop, mobile-responsive, graphify`), `backend-guard` (`verification-before-completion, graphify`) and `fullstack-guard` (`verification-before-completion, webapp-testing, graphify`), which report under their own names.
 
 ## Skills
 
