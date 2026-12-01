@@ -7,7 +7,10 @@ import argparse
 import datetime
 import os
 import platform
+import re
 import shutil
+import signal
+import subprocess
 import sys
 
 
@@ -77,7 +80,27 @@ def main():
     parser.add_argument("--min-mb", type=int, default=500, help="Minimum file size in MB for --top-large")
     parser.add_argument("--stale-projects", default="", help="Scan path for stale build artifacts")
     parser.add_argument("--stale-days", type=int, default=30, help="Age threshold in days for stale artifacts")
+    parser.add_argument("--ghost-processes", action="store_true", help="List candidate dev/ghost processes (read-only)")
+    parser.add_argument("--kill-pids", nargs="*", type=int, default=[], help="Terminate explicitly confirmed PIDs")
     args = parser.parse_args()
+
+    if args.kill_pids:
+        print("## Kill Ghost Processes")
+        self_pids = {os.getpid(), os.getppid()}
+        for pid in args.kill_pids:
+            if pid in self_pids or pid <= 1:
+                print(f"PID {pid}: REFUSED (protected/self process)")
+                continue
+            try:
+                os.kill(pid, signal.SIGTERM)
+                print(f"PID {pid}: sent SIGTERM")
+            except ProcessLookupError:
+                print(f"PID {pid}: not running, skipped")
+            except PermissionError:
+                print(f"PID {pid}: permission denied (needs elevated privileges)")
+            except OSError as e:
+                print(f"PID {pid}: failed ({e})")
+        return
 
     home = os.path.expanduser("~")
     usage = shutil.disk_usage(home)
@@ -140,6 +163,21 @@ def main():
                         except OSError:
                             pass
             print(f"TOTAL stale artifacts: {format_size(stale_total)}")
+
+        if args.ghost_processes and platform.system() != "Windows":
+            print("\n## Ghost / Dev Processes (read-only)")
+            dev_rx = re.compile(r"(node|python|python3|java|chrome|chromium|firefox|esbuild|cargo|rustc|go|ruby|php|uvicorn|vite)")
+            self_pids = {str(os.getpid()), str(os.getppid())}
+            out = subprocess.check_output(["ps", "-eo", "pid,rss,etime,comm,args"], text=True, stderr=subprocess.DEVNULL)
+            for line in out.splitlines()[1:]:
+                parts = line.strip().split(None, 4)
+                if len(parts) < 4:
+                    continue
+                pid, rss_kb, etime, comm = parts[:4]
+                cmd_args = parts[4] if len(parts) > 4 else comm
+                if pid in self_pids or not dev_rx.search(comm):
+                    continue
+                print(f"{pid:<7} | {comm:<18} | {format_size(int(rss_kb) * 1024):<8} | {etime:<10} | {cmd_args[:80]}")
 
         print('\nNo files were deleted. To remove, re-run with: --clean --categories "npm cache" "pip cache"')
         return

@@ -12,10 +12,34 @@ param(
   [switch]$TopLarge,
   [int]$MinLargeMB = 500,
   [string]$StaleProjects = '',
-  [int]$StaleDays = 30
+  [int]$StaleDays = 30,
+  [switch]$GhostProcesses,
+  [string[]]$KillPids = @()
 )
 
 $ErrorActionPreference = 'Stop'
+
+$ProtectedProcessNames = @(
+  'System','Idle','Registry','smss','csrss','wininit','services','lsass',
+  'svchost','winlogon','dwm','explorer','fontdrvhost','Memory Compression'
+)
+
+function Get-SelfAncestorPids {
+  $anc = @{}
+  try {
+    $all = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue
+    $byId = @{}
+    foreach ($p in $all) { $byId[[int]$p.ProcessId] = [int]$p.ParentProcessId }
+    $cur = $PID
+    for ($i = 0; $i -lt 32; $i++) {
+      if ($anc.ContainsKey($cur) -or $cur -le 0) { break }
+      $anc[$cur] = $true
+      if (-not $byId.ContainsKey($cur)) { break }
+      $cur = $byId[$cur]
+    }
+  } catch { $anc[$PID] = $true }
+  return $anc
+}
 
 function Get-Size([string]$Path) {
   if ([string]::IsNullOrWhiteSpace($Path) -or -not (Test-Path -LiteralPath $Path)) { return [long]0 }
@@ -93,7 +117,7 @@ foreach ($d in $Drives) {
   }
 }
 
-if (-not $Clean) {
+if (-not $Clean -and -not ($KillPids -and $KillPids.Count -gt 0)) {
   Write-Output ''
   Write-Output '## Reclaimable'
   Write-Output 'Category                | Size     | Mode      | Admin | Path'
@@ -149,8 +173,63 @@ if (-not $Clean) {
     Write-Output ("TOTAL stale artifacts: {0}" -f (Format-Size $staleTotal))
   }
 
+  if ($GhostProcesses) {
+    Write-Output ''
+    Write-Output '## Ghost / Dev Processes (read-only)'
+    Write-Output 'PID     | Name                 | RAM      | Started             | CommandLine'
+    Write-Output '--------|----------------------|----------|---------------------|------------'
+    $anc = Get-SelfAncestorPids
+    $devRx = '^(node|python|python3|java|javaw|dotnet|chrome|msedge|firefox|esbuild|cargo|rustc|go|ruby|php|pwsh|powershell|cmd|bash|wsl|vmmem)(\.exe)?$'
+    $procs = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
+      ($_.Name -match $devRx) -and (-not $anc.ContainsKey([int]$_.ProcessId))
+    } | Sort-Object WorkingSetSize -Descending | Select-Object -First 30
+    if ($procs) {
+      foreach ($p in $procs) {
+        $ram = Format-Size ([long]$p.WorkingSetSize)
+        $st = if ($p.CreationDate) { $p.CreationDate.ToString('yyyy-MM-dd HH:mm') } else { 'unknown' }
+        $cmdLine = if ($p.CommandLine) { ($p.CommandLine -replace '\s+', ' ').Trim() } else { '' }
+        if ($cmdLine.Length -gt 90) { $cmdLine = $cmdLine.Substring(0, 87) + '...' }
+        Write-Output ("{0,-7} | {1,-20} | {2,-8} | {3,-19} | {4}" -f $p.ProcessId, $p.Name, $ram, $st, $cmdLine)
+      }
+      Write-Output 'To terminate confirmed PIDs, re-run with: -KillPids 1234,5678'
+    } else {
+      Write-Output 'No matching dev/ghost processes found.'
+    }
+  }
+
   Write-Output ''
   Write-Output 'No files were deleted. To remove, re-run with: -Clean -Categories "npm cache","User temp"'
+  return
+}
+
+# --- Kill ghost processes mode (only when -KillPids is explicitly provided) ---
+if ($KillPids -and $KillPids.Count -gt 0) {
+  $anc = Get-SelfAncestorPids
+  $pidList = $KillPids | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ -match '^\d+$' } | ForEach-Object { [int]$_ }
+  Write-Output '## Kill Ghost Processes'
+  foreach ($id in $pidList) {
+    if ($anc.ContainsKey($id)) {
+      Write-Output ("PID {0}: REFUSED (part of current agent/shell process tree)" -f $id)
+      continue
+    }
+    $proc = Get-Process -Id $id -ErrorAction SilentlyContinue
+    if (-not $proc) {
+      Write-Output ("PID {0}: not running, skipped" -f $id)
+      continue
+    }
+    if ($ProtectedProcessNames -contains $proc.ProcessName) {
+      Write-Output ("PID {0} ({1}): REFUSED (protected OS process)" -f $id, $proc.ProcessName)
+      continue
+    }
+    $ram = Format-Size ([long]$proc.WorkingSet64)
+    $pname = $proc.ProcessName
+    try {
+      Stop-Process -Id $id -Force -ErrorAction Stop
+      Write-Output ("PID {0} ({1}): terminated (~{2} RAM released)" -f $id, $pname, $ram)
+    } catch {
+      Write-Output ("PID {0} ({1}): failed ({2})" -f $id, $pname, $_.Exception.Message)
+    }
+  }
   return
 }
 
