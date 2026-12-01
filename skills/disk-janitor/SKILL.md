@@ -13,7 +13,7 @@ Scan first, ask second, delete third. Never the other order.
    ```
    powershell -NoProfile -ExecutionPolicy Bypass -File <skills>/disk-janitor/scan.ps1
    ```
-   Optional: `-Drives "C:\","D:\"` to limit. The scan never deletes anything.
+   Optional: `-Drives "C:\,D:\"` to limit the scan. The scan never deletes anything.
 
 2. **Report.** Give the user a short table: each drive's total/free, then the reclaimable categories with sizes and whether each needs admin, and the total auto-cleanable. Mention report-only items (`Windows.old`, `Hibernation file`) separately — they need manual action (`cleanmgr`, or `powercfg /h off` for hibernation), not deletion.
 

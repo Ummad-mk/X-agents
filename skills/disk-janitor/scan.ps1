@@ -29,11 +29,14 @@ if (-not $Drives -or $Drives.Count -eq 0) {
   $Drives = Get-PSDrive -PSProvider FileSystem |
             Where-Object { $_.Used -ne $null -and $_.Free -ne $null } |
             ForEach-Object { $_.Root }
+} else {
+  # -File binding hands "C:\,D:\" over as one string; accept it
+  $Drives = $Drives | ForEach-Object { $_ -split ',' } | Where-Object { $_.Trim() } | ForEach-Object { $_.Trim() }
 }
 
 $targets = @(
   @{ Name = 'User temp';              Path = $env:TEMP;                                                             Clean = $true;  Admin = $false }
-  @{ Name = 'Windows temp';           Path = "$env:WINDIR\Temp";                                                    Clean = $true;  Admin = $false }
+  @{ Name = 'Windows temp';           Path = "$env:WINDIR\Temp";                                                    Clean = $true;  Admin = $true }
   @{ Name = 'Windows Update cache';   Path = "$env:WINDIR\SoftwareDistribution\Download";                           Clean = $true;  Admin = $true }
   @{ Name = 'Delivery Optimization';  Path = "$env:WINDIR\ServiceProfiles\NetworkService\AppData\Local\Microsoft\Windows\DeliveryOptimization"; Clean = $true; Admin = $true }
   @{ Name = 'Error reports';          Path = "$env:ProgramData\Microsoft\Windows\WER";                              Clean = $true;  Admin = $true }
