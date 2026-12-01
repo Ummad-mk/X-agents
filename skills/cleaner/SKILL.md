@@ -29,6 +29,8 @@ Scan first, ask second, delete third. Never the other order.
    ```
    Report freed vs. left per category. Locked/in-use files are skipped silently by design — that is not a failure.
 
+5. **Verify.** Re-read free space (`Get-PSDrive`) and confirm the delta. Report drives scanned, freed vs. left per category, what still needs an admin shell, and residual risk (open handles, caches that rebuild).
+
 ## Hard rules
 
 - Never delete without a yes from the user in this conversation. No "cleanup in the background".
