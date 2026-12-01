@@ -101,6 +101,11 @@ if (-not $Categories -or $Categories.Count -eq 0) {
   Write-Output 'Refusing to clean: pass -Categories with the category names to remove.'
   exit 2
 }
+# -File binding hands "npm cache,User temp" over as one string
+$Categories = $Categories | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ }
+
+# never wipe the running agent's own scratch dir (name match: %TEMP% may be an 8.3 short path)
+$keepName = 'opencode'
 
 Write-Output '## Clean'
 foreach ($name in $Categories) {
@@ -116,6 +121,7 @@ foreach ($name in $Categories) {
     }
   } else {
     Get-ChildItem -LiteralPath $row.Path -Force -ErrorAction SilentlyContinue |
+      Where-Object { $_.Name -ne $keepName } |
       Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
   }
   $after = if ($name -eq 'Recycle Bin') { [long]0 } else { Get-Size $row.Path }
