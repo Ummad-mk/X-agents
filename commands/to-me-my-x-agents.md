@@ -39,7 +39,7 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `blender-artist` | Mysterio | blender, animation, web-3d | full |
 | `doc-writer` | Captain America | notion-versions, docx, pdf, pptx, graphify | no-shell |
 | `release-manager` | Black Panther | verification-before-completion, github-versions, git-ops, graphify | no-edit (read + shell) |
-| `cleaner` | DUM-E | cleaner | full |
+| `cleaner` | DUM-E | cleaner, windows-dev | full |
 | central AI | J.A.R.V.I.S. | every skill in the library | every tool in the session |
 
 Tool levels: `full` = edit + shell + read; `no-edit` = shell + read; `no-shell` = edit + read; `read-only` = read only; `orchestrator` = full + subagent spawning.

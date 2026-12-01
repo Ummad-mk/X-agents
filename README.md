@@ -29,7 +29,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **31 agent charters**, **50 skill packs** and **27 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+A portable team definition: **31 agent charters**, **50 skill packs** and **28 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
 
 What makes it different from a folder of prompts:
 
@@ -259,7 +259,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `blender-artist` | Mysterio | blender, animation, web-3d | full | build 3D assets and animation script-first in Blender |
 | `doc-writer` | Captain America | notion-versions, docx, pdf, pptx, graphify | no-shell | write accurate READMEs, API references and changelogs |
 | `release-manager` | Black Panther | verification-before-completion, github-versions, git-ops, graphify | no-edit (read + shell) | own the pre-release gate and the GO/NO-GO call |
-| `cleaner` | DUM-E | cleaner | full | scan every drive, report reclaimable space, clean only what you confirm |
+| `cleaner` | DUM-E | cleaner, windows-dev | full | scan every drive, report reclaimable space, clean only what you confirm |
 | central AI | J.A.R.V.I.S. | every skill in the library | every tool in the session | orchestrate the roster and hold the channel |
 
 **Off the 29, still addressable:** `cyberguy` = **Kate Bishop** (`differential-review, graphify`, read-only security auditor, `subagent`), plus the gates `frontend-guard` = **Scarlet Witch** (`verification-before-completion, webapp-testing, web-design-guidelines, unslop, mobile-responsive, graphify`), `backend-guard` = **Luke Cage** (`verification-before-completion, graphify`) and `fullstack-guard` = **Captain Marvel** (`verification-before-completion, webapp-testing, graphify`).
@@ -349,6 +349,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `/docs` | doc-writer | Source-verified documentation |
 | `/research` | researcher | Web/docs research |
 | `/ship` | release-manager | Release gate: version, changelog, GO/NO-GO |
+| `/clean` | cleaner | Scan drives and clean only confirmed caches |
 | `/to-me-my-x-agents` | — | Roll call: the roster as one table |
 
 ## Optional integrations
@@ -439,7 +440,7 @@ X-agents/
 ├── LICENSE
 ├── agents/          31 charters (27 roster + 3 gates + cyberguy)
 ├── skills/          50 skill packs
-└── commands/        27 commands
+└── commands/        28 commands
 ```
 
 The roster table in `commands/to-me-my-x-agents.md` is the single source for the roll call. `AGENTS.md` (workspace instructions) is intentionally not part of this repo because it carries machine-specific paths and MCP configuration.
