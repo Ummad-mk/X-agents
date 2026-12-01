@@ -1,6 +1,6 @@
 #Requires -Version 5.1
 <#
-  disk-janitor — report reclaimable space per drive, optionally clean after confirmation.
+  cleaner — report reclaimable space per drive, optionally clean after confirmation.
   Default = read-only scan. Nothing is deleted unless -Clean and -Categories are both given.
 #>
 [CmdletBinding()]

@@ -1,6 +1,6 @@
-# disk-janitor
+# cleaner
 
-An OpenCode skill (nickname **Broomhilda**) that scans every drive, tells you how much storage can actually be freed, and cleans up only after you say yes.
+An OpenCode skill (callsign **DUM-E**) that scans every drive, tells you how much storage can actually be freed, and cleans up only after you say yes.
 
 ## What it does
 
@@ -18,7 +18,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scan.ps1 -Clean -Categories 
 
 ## Install
 
-Copy this folder to `~/.config/opencode/skills/disk-janitor/` (or `~/.claude/skills/`). The agent picks it up automatically; it also works standalone as a PowerShell script.
+Copy this folder to `~/.config/opencode/skills/cleaner/` (or `~/.claude/skills/`). The agent picks it up automatically; it also works standalone as a PowerShell script.
 
 - Windows PowerShell 5.1 or PowerShell 7+.
 - Categories marked "Admin = yes" need an elevated terminal.

@@ -1,9 +1,9 @@
 ---
-name: disk-janitor
-description: Scans every drive, reports how much space can actually be freed, then asks the user before cleaning anything. Use when the user asks how much space is free, how much storage can be freed, why the disk is full, "clean up my disk", "free up space", "scan the drives", or says the C:/D: drive is running low. Reports per-category reclaimable sizes (temp folders, caches, Recycle Bin, Windows Update leftovers, dumps) and only deletes after explicit confirmation.
+name: cleaner
+description: Scans every drive, reports how much space can actually be freed, then asks the user before cleaning anything. Use when the user asks how much space is free, how much storage can be freed, why the disk is full, "clean up my disk", "free up space", "scan the drives", "cleaner", "DUM-E", or says the C:/D: drive is running low. Reports per-category reclaimable sizes (temp folders, caches, Recycle Bin, Windows Update leftovers, dumps) and only deletes after explicit confirmation.
 ---
 
-# Disk Janitor (nickname: Broomhilda)
+# Cleaner (callsign: DUM-E)
 
 Scan first, ask second, delete third. Never the other order.
 
@@ -11,7 +11,7 @@ Scan first, ask second, delete third. Never the other order.
 
 1. **Scan (read-only).** Run:
    ```
-   powershell -NoProfile -ExecutionPolicy Bypass -File <skills>/disk-janitor/scan.ps1
+   powershell -NoProfile -ExecutionPolicy Bypass -File <skills>/cleaner/scan.ps1
    ```
    Optional: `-Drives "C:\,D:\"` to limit the scan. The scan never deletes anything.
 
@@ -25,7 +25,7 @@ Scan first, ask second, delete third. Never the other order.
 
 4. **Clean (only after a yes).** Pass the confirmed names exactly as printed:
    ```
-   powershell -NoProfile -ExecutionPolicy Bypass -File <skills>/disk-janitor/scan.ps1 -Clean -Categories "npm cache","User temp"
+   powershell -NoProfile -ExecutionPolicy Bypass -File <skills>/cleaner/scan.ps1 -Clean -Categories "npm cache","User temp"
    ```
    Report freed vs. left per category. Locked/in-use files are skipped silently by design — that is not a failure.
 
