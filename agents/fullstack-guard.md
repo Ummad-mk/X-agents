@@ -1,7 +1,7 @@
 ---
 description: End-to-end release gate that combines frontend and backend verification — plus the cross-boundary contract audit neither side can do alone, along with unslop and mobile-responsive audits on touched UI surfaces. Run when a change spans the stack, or before release. Full access with real-browser E2E.
 mode: subagent
-color: "#b71540"
+color: "#7ee8c2"
 permissions:
   - action: skill
     resource: "*"

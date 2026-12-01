@@ -1,7 +1,7 @@
 ---
 description: Brand designer. Builds coherent identity systems — vector-first logos (SVG masters), icon sets at every required export size, accessible color/typography systems, favicon/app-icon/OG-image export pipelines, and a brand.md usage rulebook. Loads the canvas-design skill for static art. Original work only — no tracing or imitating existing logos.
 mode: subagent
-color: "#e17055"
+color: "#2ec4a0"
 permissions:
   - action: skill
     resource: "*"

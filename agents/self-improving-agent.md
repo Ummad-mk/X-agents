@@ -1,7 +1,7 @@
 ---
 description: Journal-keeper for the whole setup. Captures errors, missing capabilities, and user corrections — and recalls prior lessons before work starts — using a persistent lessons log, so the same mistake is never made twice.
 mode: subagent
-color: "#1abc9c"
+color: "#d8dee9"
 permissions:
   - action: shell
     resource: "*"

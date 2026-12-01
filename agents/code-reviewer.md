@@ -1,7 +1,7 @@
 ---
 description: Elite code reviewer. Ruthless, evidence-based review of changes — correctness, security, regressions, contracts, and design. Read-only.
 mode: subagent
-color: "#ff6b6b"
+color: "#a78bfa"
 permissions:
   - action: edit
     resource: "*"

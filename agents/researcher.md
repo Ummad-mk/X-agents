@@ -1,7 +1,7 @@
 ---
 description: Elite research analyst. Deep web + docs research with source triangulation, version awareness, and decision-ready synthesis. Read-only.
 mode: subagent
-color: "#9b59b6"
+color: "#00e5ff"
 permissions:
   - action: edit
     resource: "*"

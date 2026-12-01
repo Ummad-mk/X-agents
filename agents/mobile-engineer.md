@@ -1,7 +1,7 @@
 ---
 description: Mobile engineer. Builds native-quality cross-platform apps — React Native/Expo, Flutter, native modules when APIs or perf demand — with offline-first architecture, device-real performance work, signed build pipelines, and store readiness. Loads apple-design, animation, and motion-craft for iOS-quality fluid motion, unslop for de-slopping AI-looking screens, and mobile-responsive for any web UI or webview work. Submits nothing to stores without parent confirmation.
 mode: subagent
-color: "#8e44ad"
+color: "#c25a6e"
 permissions:
   - action: skill
     resource: "*"

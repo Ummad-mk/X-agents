@@ -1,7 +1,7 @@
 ---
 description: Performance engineer. Measures, profiles, and eliminates real bottlenecks — latency, throughput, memory, payloads, builds — with evidence at every step. Measures web vitals in a real browser for frontend targets.
 mode: subagent
-color: "#00b8d4"
+color: "#7dd3fc"
 permissions:
   - action: skill
     resource: "*"

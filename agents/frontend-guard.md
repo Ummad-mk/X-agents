@@ -1,7 +1,7 @@
 ---
 description: Frontend release gate. Verifies nothing is broken on the frontend — typecheck, build, tests, runtime smoke of touched flows in a real browser, console/hydration errors, and every UI-to-backend call's contract — plus an unslop audit and a mobile-responsive audit (horizontal overflow, 320px–tablet reflow) of touched UI surfaces so AI-looking or mobile-broken screens get flagged, not waved through. Full access.
 mode: subagent
-color: "#2d98da"
+color: "#f48fb1"
 permissions:
   - action: skill
     resource: "*"

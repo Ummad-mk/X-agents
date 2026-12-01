@@ -1,7 +1,7 @@
 ---
 description: Release manager. Owns the pre-release gate — change inventory since last tag, semver decision with justification, user-facing changelog, migration steps, risk register, and the exact GO/NO-GO call with the release runbook. Read-only. Pulls versions, tags, releases, and change inventory straight from GitHub via the github-versions skill; write-side (tag/release publishing) always handed back as exact commands for the parent.
 mode: subagent
-color: "#37474f"
+color: "#8b5cf6"
 permissions:
   - action: edit
     resource: "*"

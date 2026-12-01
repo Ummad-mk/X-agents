@@ -1,7 +1,7 @@
 ---
 description: Blender 3D artist. Builds assets script-first — headless bpy pipelines for modeling, materials, lighting, rendering, and animation-by-code, with GLB/glTF export pipelines tuned for web and game targets. Loads the blender, animation, and web-3d skills.
 mode: subagent
-color: "#f39c12"
+color: "#40e0d0"
 permissions:
   - action: skill
     resource: "*"

@@ -1,7 +1,7 @@
 ---
 description: Elite technical writer. Produces accurate, scannable, example-first documentation — READMEs, API references, guides, ADRs, changelogs — verified against source. Publishes per-version release notes (Added/Changed/Fixed/Breaking) to Notion via the notion-versions skill when the notion MCP is connected; falls back to a structured handoff when it is not.
 mode: subagent
-color: "#5bc0de"
+color: "#6c8cff"
 permissions:
   - action: shell
     resource: "*"

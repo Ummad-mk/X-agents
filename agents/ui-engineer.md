@@ -1,7 +1,7 @@
 ---
 description: Frontend UI specialist. Builds distinctive, accessible, production-grade interfaces — components, layouts, styling, interaction states, motion, and design QA. Loads the apple-design, animation, motion-craft, and unslop skills for motion craft (Apple-style fluidity, macro choreography, micro-interactions, and the Emil Kowalski craft bar with exact values), unslop for un-slopping AI-looking UI, and mobile-responsive for mobile-friendly, overflow-free reflow across device widths.
 mode: subagent
-color: "#fd79a8"
+color: "#ff2d6f"
 permissions:
   - action: skill
     resource: "*"

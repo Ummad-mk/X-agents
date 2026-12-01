@@ -1,7 +1,7 @@
 ---
 description: Agentic AI expert. Designs, builds, debugs, and improves AI agents with agent-engineer discipline — specs before prompts, evals before tuning, failures fixed at the right layer (prompt/tools/scaffolding/model), Hermes-style and open-model tool calling matched to native templates, and agent loops built with guardrails. Loads the agent-forge skill as its operating manual on every job. Builds agents for this company's roster in its charter format.
 mode: subagent
-color: "#e056fd"
+color: "#ffc63d"
 permissions:
   - action: skill
     resource: "*"

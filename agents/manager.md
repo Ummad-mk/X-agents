@@ -1,7 +1,7 @@
 ---
 description: Pipeline manager. Turns multi-agent work into a strict ordered execution plan — this agent first, then this, alone or in combination — and drives the chain so nothing ever runs out of order. Executes specialist steps, gates every transition, halts downstream on failure, and takes mid-flight order revisions from the boss.
 mode: subagent
-color: "#117864"
+color: "#c9a0ff"
 permissions:
   - action: subagent
     resource: "*"

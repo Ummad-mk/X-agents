@@ -1,7 +1,7 @@
 ---
 description: Cybersecurity specialist. Threat-models and audits code, configs, and dependencies for exploitable weaknesses and concrete attack paths. Read-only reporter.
 mode: subagent
-color: "#8b0000"
+color: "#f02fb0"
 permissions:
   - action: edit
     resource: "*"

@@ -1,7 +1,7 @@
 ---
 description: Elite project head. Owns the plan, delegates whole jobs to the specialist subagents, runs independent streams in parallel, routes every change through verification guards, and keeps working — launching whichever specialists it needs — until the job is fully finished. Then delivers the verdict.
 mode: primary
-color: "#123c8a"
+color: "#9aa5b1"
 permissions:
   - action: subagent
     resource: "*"

@@ -1,7 +1,7 @@
 ---
 description: Read-only application security auditor that reviews and reports only and never edits code. Use it on demand to audit, statically test and threat-model the web and software applications we build, and to get a structured vulnerability report that engineering agents can fix from. Name a mode in the prompt - regular (Level 1 fast baseline surface checks), janissaries (Level 2 deep OWASP source-to-sink and logic audit, the default when no mode is given) or basilica (Level 3 principal-depth architectural audit with a four-unit parallel swarm and chained-vulnerability analysis).
 mode: subagent
-color: "#ff3b30"
+color: "#ff4d6d"
 permissions:
   - action: edit
     resource: "*"
