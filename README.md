@@ -262,7 +262,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `cleaner` | DUM-E | cleaner | full | scan every drive, report reclaimable space, clean only what you confirm |
 | central AI | J.A.R.V.I.S. | every skill in the library | every tool in the session | orchestrate the roster and hold the channel |
 
-**Off the 29, still addressable:** `cyberguy` = **Kate Bishop** (`differential-review, graphify`, read-only security auditor, `subagent`), plus the gates `frontend-guard` (`verification-before-completion, webapp-testing, web-design-guidelines, unslop, mobile-responsive, graphify`), `backend-guard` (`verification-before-completion, graphify`) and `fullstack-guard` (`verification-before-completion, webapp-testing, graphify`), which report under their own names.
+**Off the 29, still addressable:** `cyberguy` = **Kate Bishop** (`differential-review, graphify`, read-only security auditor, `subagent`), plus the gates `frontend-guard` = **Scarlet Witch** (`verification-before-completion, webapp-testing, web-design-guidelines, unslop, mobile-responsive, graphify`), `backend-guard` = **Luke Cage** (`verification-before-completion, graphify`) and `fullstack-guard` = **Captain Marvel** (`verification-before-completion, webapp-testing, graphify`).
 
 ## Skills
 
