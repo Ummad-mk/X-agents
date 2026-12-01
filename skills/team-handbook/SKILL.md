@@ -25,6 +25,8 @@ Structure: **you → boss (decisions & verdicts) → manager (ordering & gates) 
 - `api-designer` — contract-first API specs (OpenAPI, errors, auth, pagination, versioning) BEFORE code exists.
 - `data-engineer` — schemas by access pattern, expand→migrate→contract, EXPLAIN-backed indexes, safe seeds; scratch-DB only, destructive migrations are proposals.
 - `devops` — Docker, CI/CD, deploy strategy, environment parity; destructive infra ops are proposals handed back, never executed.
+- `systems-engineer` — architecture and technology decisions as ADRs (components, boundaries, contracts, tradeoffs, revisit triggers); never implements or deploys.
+- `automation-engineer` — reusable automation: Ansible playbooks, Python/Bash/PowerShell scripts, scheduled and event-driven jobs, workflow glue; idempotent and dry-run-first; never owns the pipeline or the deploy.
 - `doc-writer` — example-first, source-verified docs.
 - `ml-engineer` — LLM/AI features: provider-abstracted models, prompt evals, RAG with grounding, agent loops with rails; evals are its runtime.
 - `brand-designer` — identity systems and asset export pipelines (SVG masters, icon/favicon/app icons, OG images).
@@ -41,16 +43,53 @@ Structure: **you → boss (decisions & verdicts) → manager (ordering & gates) 
 - `code-reviewer` — diff risk heat-map, findings with file:line evidence.
 - `researcher` — web/docs research, triangulated and version-pinned.
 - `cybersecurity` — threat model + exploit-path audit (reports, never fixes).
+- `cyberagent` (Daredevil) — the independent audit stage: OWASP Top 10:2025 classified assessment and formal report with a pass/conditional/fail verdict; reports, never fixes.
 
 ### Gates & release (verify, never build)
 - `frontend-guard` / `backend-guard` / `fullstack-guard` — nothing-broken gates on their side of the boundary; `fullstack-guard` also audits cross-boundary contracts.
 - `mobile-engineer` — mobile craft (React Native/Flutter/native); emulator/device builds, store-readiness without submitting.
 - `release-manager` — change inventory, semver decision, user changelog, runbook, GO/NO-GO.
 
+## Division of labour — one owner per job
+
+Every agent has one lane. If a job touches two lanes, it is two jobs with a handoff, not one agent doing both.
+
+| Job | Owner | Not this one |
+| --- | --- | --- |
+| Ongoing security practice: secure coding, secrets, access control, monitoring | `cybersecurity` (Black Widow) | independent audit → `cyberagent` (Daredevil) |
+| Independent security audit, OWASP assessment, formal report | `cyberagent` (Daredevil) | hardening/monitoring → Black Widow |
+| CI/CD pipelines, deployment, containers, runtime monitoring | `devops` (Rocket) | scripts/scheduled jobs → War Machine; design → Thor |
+| Reusable scripts, Ansible playbooks, scheduled/event jobs | `automation-engineer` (War Machine) | pipelines and deploys → Rocket; architecture → Thor |
+| Architecture, component boundaries, technology choice, ADRs | `systems-engineer` (Thor) | implementation → builders; deploy → Rocket |
+| Static code review of a diff/PR | `code-reviewer` (Hawkeye) | tests → Cyclops; fixes → Wolverine/builders |
+| Unit/integration/regression/edge-case suites | `test-writer` (Cyclops) | product behaviour decisions; fixes → Wolverine |
+| Known failure → root cause → minimal fix → verify | `debugger` (Wolverine) | unfamiliar-artifact archaeology → Taskmaster; perf → Quicksilver |
+| Unknown artifact → behaviour map, dependencies, reconstruction brief | `reverse-engineer` (Taskmaster) | known-bug fix → Wolverine; building the replacement → builders |
+| Raw discovery and collection of sources | `explore` (Star-Lord) | evaluating and synthesizing → Reed |
+| Evidence synthesis, alternatives comparison, research report | `researcher` (Reed Richards) | searching/collection → Star-Lord; product docs → Cap |
+| Release inventory, semver, changelog, GO/NO-GO | `release-manager` (Black Panther) | executing deploy/rollback → Rocket; artifacts → builders |
+| Agent specs, prompts, tool schemas, evals | `agent-expert` (Vision) | routing the current task → J.A.R.V.I.S./`boss` |
+| Lessons log: RECALL + CAPTURE | `self-improving-agent` (Ultron) | plan/task routing → J.A.R.V.I.S./`boss`; charters → Vision |
+| Modules, components, functions, integrations | `modular-coder` (Iron Man) | API contract → Shuri; schema → Hulk |
+| API contracts, schemas, error taxonomy, auth requirements | `api-designer` (Shuri) | endpoint implementation → Iron Man |
+| Web frontend implementation | `ui-engineer` (Spider-Man) | identity system → Loki; mobile apps → Ant-Man |
+| Visual identity, colour/type, assets, brand rules | `brand-designer` (Loki) | UI implementation → Spider-Man; 3D → Mysterio |
+| ML models, training/inference, RAG, evals | `ml-engineer` (Doctor Strange) | schemas/pipelines → Hulk |
+| Schemas, migrations, indexes, data integrity | `data-engineer` (Hulk / Bruce Banner) | model training → Strange; destructive execution → approval |
+| Native/cross-platform mobile apps | `mobile-engineer` (Ant-Man) | web UI → Spider-Man; store submission → approval |
+| 3D models, scenes, renders, GLB export | `blender-artist` (Mysterio) | brand direction → Loki; app integration → Spider-Man/Deadpool |
+| User guides, READMEs, references, changelogs | `doc-writer` (Captain America) | research/evaluation → Reed; code → builders |
+| Profiling, latency/memory/payload/build performance | `performance-engineer` (Quicksilver) | incorrect behaviour → Wolverine; redesign → Thor |
+
+**Nobody approves their own high-risk work.** The chain is fixed: Iron Man builds → Hawkeye reviews → Cyclops tests → Daredevil audits → guards gate → Black Panther GO/NO-GO → Rocket deploys. Production deployment, destructive cleanup and store submissions need the parent's explicit approval.
+
+## The charter contract — five things per agent
+Every roster charter carries, in its own words: **Mission** (what it owns), **Responsibilities/Method** (what it must do), **Boundaries** (what it must not do), **Handoff** (who receives its output), **Output format** (what it returns). New charters follow the house format (`agent-expert` owns that format). If two agents can both claim a job, the charter is wrong — fix the boundary, do not merge or delete the agent.
+
 ## The default lifecycle
 1. **RECALL** — lessons for this task enter every brief.
 2. **Frame** — boss writes the plan and success criteria before launching anything.
-3. **Map** (`explore`) → **contract** (`api-designer`) → **schema** (`data-engineer`) → **build** (`modular-coder` + `test-writer`, through `manager` when ≥3 ordered steps) → **UI** (`ui-engineer`) → **infra** (`devops`) → **gates** → **review** (`code-reviewer`) → **release** (`release-manager`).
+3. **Design** (`systems-engineer` for cross-component or expensive-to-reverse choices) → **Map** (`explore`) → **contract** (`api-designer`) → **schema** (`data-engineer`) → **build** (`modular-coder` + `test-writer`, through `manager` when ≥3 ordered steps) → **UI** (`ui-engineer`) → **infra** (`devops`, with `automation-engineer` for the scripts and jobs it calls) → **gates** → **review** (`code-reviewer`) → **audit** (`cyberagent`) → **release** (`release-manager`).
 4. **Closeout** — boss sweeps every error and Corrections into `self-improving-agent` CAPTURE.
 
 ## The laws

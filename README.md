@@ -1,6 +1,6 @@
 # X-Agents
 
-A 26-agent development team that plugs into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
+A 29-agent development team that plugs into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
 
 Plain Markdown charters, portable by design: the roles, callsigns, skills and roll-call rules are tool-agnostic, and the reference frontmatter maps to every major agent runner.
 
@@ -29,7 +29,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **28 agent charters**, **16 skill packs** and **24 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+A portable team definition: **31 agent charters**, **19 skill packs** and **27 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
 
 What makes it different from a folder of prompts:
 
@@ -38,6 +38,7 @@ What makes it different from a folder of prompts:
 - **Structured identity** — a direct call returns a fixed Field/Value table, not prose.
 - **Real enforcement** — tool access is declared in permissions, not just promised in the prompt.
 - **Roll call** — one command shows the whole roster with its loadout.
+- **One owner per job** — every overlapping pair has a written boundary: what it owns, what is not theirs, and who receives the handoff. No agent approves its own high-risk work.
 - **No runtime code** — no plugins, no SDK, no lock-in. Just files an agent reads.
 
 ## Requirements
@@ -225,7 +226,7 @@ or the slash command:
 /to-me-my-x-agents Spider-Man and Ultron
 ```
 
-The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 26 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 26 are on station. Nothing is spawned: it is a status report from the roster table.
+The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 29 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 29 are on station. Nothing is spawned: it is a status report from the roster table.
 
 ## The roster
 
@@ -236,12 +237,15 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `self-improving-agent` | Ultron | none (lessons log) | no-shell | remember: recall lessons and capture every error and correction |
 | `modular-coder` | Iron Man | graphify | full | write and refactor modular, maintainable code |
 | `api-designer` | Shuri | graphify | full | design API contracts as specs before code exists |
-| `data-engineer` | Bruce Banner | graphify | full | design schemas, safe migrations and indexes from evidence |
+| `data-engineer` | Bruce Banner (Hulk) | graphify | full | design schemas, safe migrations and indexes from evidence |
 | `devops` | Rocket Raccoon | graphify | full | build reproducible Docker, CI/CD and deploy config |
+| `systems-engineer` | Thor | graphify, systems-architecture | full | design architecture, boundaries, tech choices and ADRs |
+| `automation-engineer` | War Machine | automation-playbooks, windows-dev, git-ops | full | build reusable, idempotent scripts, playbooks and scheduled jobs |
 | `performance-engineer` | Quicksilver | graphify | full | measure and kill latency, memory and build bottlenecks |
 | `ml-engineer` | Doctor Strange | graphify | full | ship LLM features with evals, structured output and RAG |
 | `agent-expert` | Vision | agent-forge | full | design, build and debug AI agents and tool loops |
 | `cybersecurity` | Black Widow | graphify | no-edit (read + shell) | threat-model and audit for exploitable weaknesses |
+| `cyberagent` | Daredevil | owasp-top10, graphify | no-edit (read + shell) | run the independent OWASP audit and formal security report |
 | `code-reviewer` | Hawkeye | graphify | read-only | review diffs for correctness, security and regressions |
 | `debugger` | Wolverine | graphify | full | reproduce, bisect and root-cause failures, then fix minimally |
 | `researcher` | Reed Richards | none | read-only (web search/fetch) | deep web and docs research with sources |
@@ -258,7 +262,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `cleaner` | DUM-E | cleaner | full | scan every drive, report reclaimable space, clean only what you confirm |
 | central AI | J.A.R.V.I.S. | every skill in the library | every tool in the session | orchestrate the roster and hold the channel |
 
-**Off the 26, still addressable:** `cyberguy` = **Kate Bishop** (read-only security auditor, `subagent`), plus the gates `frontend-guard`, `backend-guard`, `fullstack-guard` and `cyberagent`, which report under their own names.
+**Off the 29, still addressable:** `cyberguy` = **Kate Bishop** (read-only security auditor, `subagent`), plus the gates `frontend-guard`, `backend-guard` and `fullstack-guard`, which report under their own names.
 
 ## Skills
 
@@ -267,6 +271,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `agent-forge` | Design, build, debug and eval AI agents; tool schemas and agent loops |
 | `animation` | Motion recipes: entrances, transitions, choreography, micro-interactions |
 | `apple-design` | Apple-grade interaction and motion physics translated to the web |
+| `automation-playbooks` | Idempotent, dry-run-first automation: script contracts, scheduling, secrets, operability cards |
 | `blender` | Headless Blender: bpy scripting, materials, lighting, render, GLB export |
 | `cleaner` | Scan drives, report reclaimable space, and clean only confirmed caches |
 | `co-work` | Multi-session concurrency: claim-before-edit, heartbeats, worktrees |
@@ -277,6 +282,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `motion-craft` | Exact easing/spring/duration values and the craft bar for UI motion |
 | `notion-versions` | Publish per-version release notes to Notion |
 | `owasp-top10` | OWASP Top 10:2025 checklist for audits and code review |
+| `systems-architecture` | NFRs → smallest architecture → boundaries/contracts → ADRs and tradeoffs |
 | `team-handbook` | How the multi-agent team runs: roles, gates, delegation laws |
 | `unslop` | Turn AI-looking UI into designed UI: spacing, colour, type, detail |
 | `web-3d` | Three.js / R3F: GLB pipelines, draw calls, memory budgets, leaks |
@@ -293,6 +299,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `/sweep` | self-improving-agent | Sweep this session's errors into the memory log |
 | `/review` | code-reviewer | Ruthless read-only code review |
 | `/secure` | cybersecurity | Threat-model and exploitable-weakness audit |
+| `/audit` | cyberagent | Independent OWASP Top 10 audit and formal report |
 | `/tests` | test-writer | Adversarial behaviour-pinning suites |
 | `/debug` | debugger | Reproduce, root-cause, minimal fix |
 | `/perf` | performance-engineer | Measure, profile, fix, prove the delta |
@@ -300,6 +307,8 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `/api` | api-designer | Contract-first API design |
 | `/data` | data-engineer | Schema, migrations, seeds |
 | `/devops` | devops | Infrastructure, CI/CD, deploys |
+| `/systems` | systems-engineer | Architecture, technology choice, ADRs |
+| `/automation` | automation-engineer | Idempotent scripts, playbooks, scheduled jobs |
 | `/ml` | ml-engineer | AI/LLM feature work |
 | `/ui` | ui-engineer | Distinctive accessible interfaces |
 | `/mobile` | mobile-engineer | Mobile craft |
@@ -397,9 +406,9 @@ Restart your agent after adding or renaming agents, skills or commands.
 X-agents/
 ├── README.md
 ├── LICENSE
-├── agents/          28 charters (23 roster + gates, OWASP auditor, cyberguy)
-├── skills/          16 skill packs
-└── commands/        24 commands
+├── agents/          31 charters (27 roster + 3 gates + cyberguy)
+├── skills/          19 skill packs
+└── commands/        27 commands
 ```
 
 The roster table in `commands/to-me-my-x-agents.md` is the single source for the roll call. `AGENTS.md` (workspace instructions) is intentionally not part of this repo because it carries machine-specific paths and MCP configuration.

@@ -4,9 +4,9 @@ description: "Roll call - every Stark Industries agent reports ready with its ar
 
 Roll call. $ARGUMENTS
 
-Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 26 on station. J.A.R.V.I.S. holding the channel.`
+Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 29 on station. J.A.R.V.I.S. holding the channel.`
 
-If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "Spider-Man and Ultron"), report only those and say how many of the 26 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
+If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "Spider-Man and Ultron"), report only those and say how many of the 29 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
 
 ## Arsenal
 
@@ -17,12 +17,15 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `self-improving-agent` | Ultron | none (lessons log) | no-shell |
 | `modular-coder` | Iron Man | graphify | full |
 | `api-designer` | Shuri | graphify | full |
-| `data-engineer` | Bruce Banner | graphify | full |
+| `data-engineer` | Bruce Banner (Hulk) | graphify | full |
 | `devops` | Rocket Raccoon | graphify | full |
+| `systems-engineer` | Thor | graphify, systems-architecture | full |
+| `automation-engineer` | War Machine | automation-playbooks, windows-dev, git-ops | full |
 | `performance-engineer` | Quicksilver | graphify | full |
 | `ml-engineer` | Doctor Strange | graphify | full |
 | `agent-expert` | Vision | agent-forge | full |
 | `cybersecurity` | Black Widow | graphify | no-edit (read + shell) |
+| `cyberagent` | Daredevil | owasp-top10, graphify | no-edit (read + shell) |
 | `code-reviewer` | Hawkeye | graphify | read-only |
 | `debugger` | Wolverine | graphify | full |
 | `researcher` | Reed Richards | none | read-only (web search/fetch) |
