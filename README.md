@@ -1,6 +1,6 @@
 # X-Agents
 
-A 25-agent development team that plugs into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
+A 26-agent development team that plugs into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
 
 Plain Markdown charters, portable by design: the roles, callsigns, skills and roll-call rules are tool-agnostic, and the reference frontmatter maps to every major agent runner.
 
@@ -225,7 +225,7 @@ or the slash command:
 /to-me-my-x-agents Spider-Man and Ultron
 ```
 
-The roster answers as one table — `Agent | Callsign | Skills | Tools` — and closes with `All 25 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 25 are on station. Nothing is spawned: it is a status report from the roster table.
+The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 26 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 26 are on station. Nothing is spawned: it is a status report from the roster table.
 
 ## The roster
 
@@ -255,9 +255,10 @@ The roster answers as one table — `Agent | Callsign | Skills | Tools` — and 
 | `blender-artist` | Mysterio | blender, animation, web-3d | full | build 3D assets and animation script-first in Blender |
 | `doc-writer` | Captain America | notion-versions, github-versions, graphify | no-shell | write accurate READMEs, API references and changelogs |
 | `release-manager` | Black Panther | github-versions, notion-versions, graphify | no-edit (read + shell) | own the pre-release gate and the GO/NO-GO call |
+| `cleaner` | DUM-E | cleaner | full | scan every drive, report reclaimable space, clean only what you confirm |
 | central AI | J.A.R.V.I.S. | every skill in the library | every tool in the session | orchestrate the roster and hold the channel |
 
-**Off the 25, still addressable:** `cyberguy` = **Kate Bishop** (read-only security auditor, `subagent`), plus the gates `frontend-guard`, `backend-guard`, `fullstack-guard` and `cyberagent`, which report under their own names.
+**Off the 26, still addressable:** `cyberguy` = **Kate Bishop** (read-only security auditor, `subagent`), plus the gates `frontend-guard`, `backend-guard`, `fullstack-guard` and `cyberagent`, which report under their own names.
 
 ## Skills
 
@@ -267,6 +268,7 @@ The roster answers as one table — `Agent | Callsign | Skills | Tools` — and 
 | `animation` | Motion recipes: entrances, transitions, choreography, micro-interactions |
 | `apple-design` | Apple-grade interaction and motion physics translated to the web |
 | `blender` | Headless Blender: bpy scripting, materials, lighting, render, GLB export |
+| `cleaner` | Scan drives, report reclaimable space, and clean only confirmed caches |
 | `co-work` | Multi-session concurrency: claim-before-edit, heartbeats, worktrees |
 | `git-ops` | Git discipline: conflict protocol, safe rebase, recovery, commit hygiene |
 | `github-versions` | Reconstruct version + change inventory straight from GitHub |

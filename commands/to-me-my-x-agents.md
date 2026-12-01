@@ -4,9 +4,9 @@ description: "Roll call - every Stark Industries agent reports ready with its ar
 
 Roll call. $ARGUMENTS
 
-Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 25 on station. J.A.R.V.I.S. holding the channel.`
+Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 26 on station. J.A.R.V.I.S. holding the channel.`
 
-If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "Spider-Man and Ultron"), report only those and say how many of the 25 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
+If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "Spider-Man and Ultron"), report only those and say how many of the 26 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
 
 ## Arsenal
 
@@ -36,6 +36,7 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `blender-artist` | Mysterio | blender, animation, web-3d | full |
 | `doc-writer` | Captain America | notion-versions, github-versions, graphify | no-shell |
 | `release-manager` | Black Panther | github-versions, notion-versions, graphify | no-edit (read + shell) |
+| `cleaner` | DUM-E | cleaner | full |
 | central AI | J.A.R.V.I.S. | every skill in the library | every tool in the session |
 
 Tool levels: `full` = edit + shell + read; `no-edit` = shell + read; `no-shell` = edit + read; `read-only` = read only; `orchestrator` = full + subagent spawning.
