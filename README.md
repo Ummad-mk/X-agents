@@ -29,7 +29,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **31 agent charters**, **50 skill packs** and **28 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+A portable team definition: **32 agent charters**, **54 skill packs** and **29 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
 
 What makes it different from a folder of prompts:
 
@@ -226,7 +226,7 @@ or the slash command:
 /to-me-my-x-agents Spider-Man and Ultron
 ```
 
-The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 29 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 29 are on station. Nothing is spawned: it is a status report from the roster table.
+The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 30 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 30 are on station. Nothing is spawned: it is a status report from the roster table.
 
 ## The roster
 
@@ -239,6 +239,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `api-designer` | Shuri | openapi-contract-design, graphify | full | design API contracts as specs before code exists |
 | `data-engineer` | Bruce Banner (Hulk) | supabase-postgres-best-practices, graphify | full | design schemas, safe migrations and indexes from evidence |
 | `devops` | Rocket Raccoon | containerization, ci-pipelines, infrastructure-as-code, kubernetes-operations, git-ops, windows-dev, graphify | full | build reproducible Docker, CI/CD and deploy config |
+| `sre-engineer` | E.D.I.T.H. | observability, distributed-tracing, slo-definition, incident-response, graphify | full | instrument telemetry, define SLOs and run incident triage |
 | `systems-engineer` | Thor | systems-architecture, graphify | full | design architecture, boundaries, tech choices and ADRs |
 | `automation-engineer` | War Machine | automation-playbooks, windows-dev, git-ops | full | build reusable, idempotent scripts, playbooks and scheduled jobs |
 | `performance-engineer` | Quicksilver | vercel-react-best-practices, graphify | full | measure and kill latency, memory and build bottlenecks |
@@ -283,6 +284,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `deep-research` | Primary-source research discipline: triangulation, version/date pinning, and honest citations |
 | `diff-review-protocol` | Risk-heat-mapped PR/diff review with Blocker/Major/Nit severity tiers and `file:line` evidence |
 | `differential-review` | Security-focused differential review of PRs and commits with blast-radius and test checks |
+| `distributed-tracing` | OpenTelemetry context propagation, span design, and sampling across service boundaries |
 | `docx` | Create, read, edit, and format Word `.docx`/`.dotx` documents cleanly |
 | `dwarf-expert` | Analyze DWARF debug info in compiled binaries using `dwarfdump` / `readelf` / `pyelftools` |
 | `expo-native-ui` | Native-feeling Expo UI: Apple HIG styling, SF Symbols, native controls, and responsive layout |
@@ -291,6 +293,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `git-ops` | Git discipline: conflict protocol, safe rebase, recovery, commit hygiene |
 | `github-versions` | Reconstruct version + change inventory straight from GitHub |
 | `graphify` | Codebase knowledge graph: query, path, explain instead of grepping |
+| `incident-response` | Live incident command: mitigate before diagnosing, severity tiers, and structured comms |
 | `infrastructure-as-code` | Version-controlled Terraform/Pulumi/CloudFormation state, plan review, and drift guardrails |
 | `kubernetes-operations` | Kubernetes workloads: resource budgets, probes, rollout/rollback, and pod debugging |
 | `llm-evals-and-rag` | Eval-first LLM engineering: golden sets, structured outputs, RAG retrieval, and cost budgets |
@@ -298,6 +301,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `mobile-responsive` | Overflow-free, intentional layouts from 320px to desktop |
 | `motion-craft` | Exact easing/spring/duration values and the craft bar for UI motion |
 | `notion-versions` | Publish per-version release notes to Notion |
+| `observability` | Telemetry strategy: metrics, logs, and traces, RED/USE checklists, and cardinality budgets |
 | `openapi-contract-design` | Contract-first OpenAPI 3.1 specs, RFC 9457 error taxonomy, cursor pagination, and versioning |
 | `owasp-top10` | OWASP Top 10:2025 checklist for audits and code review |
 | `pdf` | Read, extract, merge, split, fill forms, OCR, and generate PDF documents |
@@ -305,6 +309,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `react-native-best-practices` | React Native performance: FPS, TTI, Hermes, FlashList, bundle size, and leak fixes |
 | `semgrep` | Multi-language Semgrep SAST scanning with batched rulesets and SARIF output |
 | `skill-creator` | Author, test, benchmark, and optimize `SKILL.md` skills and descriptions |
+| `slo-definition` | Falsifiable SLIs, SLO targets, error budgets, and release-freeze policies |
 | `supabase-postgres-best-practices` | Postgres indexing, query plans, RLS policies, and zero-downtime schema optimization |
 | `supply-chain-risk-auditor` | Audit dependency trees and lockfiles for advisories, abandoned upstreams, and install scripts |
 | `systematic-debugging` | 4-phase scientific root-cause debugging with a 3-fix circuit breaker |
@@ -338,6 +343,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `/api` | api-designer | Contract-first API design |
 | `/data` | data-engineer | Schema, migrations, seeds |
 | `/devops` | devops | Infrastructure, CI/CD, deploys |
+| `/edith` | sre-engineer | Observability, SLOs, and live incident triage |
 | `/systems` | systems-engineer | Architecture, technology choice, ADRs |
 | `/automation` | automation-engineer | Idempotent scripts, playbooks, scheduled jobs |
 | `/ml` | ml-engineer | AI/LLM feature work |
@@ -438,9 +444,9 @@ Restart your agent after adding or renaming agents, skills or commands.
 X-agents/
 ├── README.md
 ├── LICENSE
-├── agents/          31 charters (27 roster + 3 gates + cyberguy)
-├── skills/          50 skill packs
-└── commands/        28 commands
+├── agents/          32 charters (28 roster + 3 gates + cyberguy)
+├── skills/          54 skill packs
+└── commands/        29 commands
 ```
 
 The roster table in `commands/to-me-my-x-agents.md` is the single source for the roll call. `AGENTS.md` (workspace instructions) is intentionally not part of this repo because it carries machine-specific paths and MCP configuration.

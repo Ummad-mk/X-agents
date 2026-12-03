@@ -25,6 +25,7 @@ Structure: **you → boss (decisions & verdicts) → manager (ordering & gates) 
 - `api-designer` — contract-first API specs (OpenAPI, errors, auth, pagination, versioning) BEFORE code exists.
 - `data-engineer` — schemas by access pattern, expand→migrate→contract, EXPLAIN-backed indexes, safe seeds; scratch-DB only, destructive migrations are proposals.
 - `devops` — Docker, CI/CD, deploy strategy, environment parity; destructive infra ops are proposals handed back, never executed.
+- `sre-engineer` (E.D.I.T.H.) — observability (OpenTelemetry, structured logs, RED/USE metrics), SLOs/error budgets, and live incident triage/postmortems.
 - `systems-engineer` — architecture and technology decisions as ADRs (components, boundaries, contracts, tradeoffs, revisit triggers); never implements or deploys.
 - `automation-engineer` — reusable automation: Ansible playbooks, Python/Bash/PowerShell scripts, scheduled and event-driven jobs, workflow glue; idempotent and dry-run-first; never owns the pipeline or the deploy.
 - `doc-writer` — example-first, source-verified docs.
@@ -61,7 +62,8 @@ Every agent has one lane. If a job touches two lanes, it is two jobs with a hand
 | Ongoing security hardening, Semgrep SAST, supply-chain dependency risk | `cybersecurity` (Black Widow) | OWASP audit → Daredevil; zero-shell deep differential trace → Kate Bishop |
 | Independent OWASP Top 10:2025 compliance audit and verdict | `cyberagent` (Daredevil) | SAST/supply-chain hardening → Black Widow; zero-shell deep trace → Kate Bishop |
 | Zero-shell analytical & differential security audit (Regular/Janissaries/Basilica) | `cyberguy` (Kate Bishop) | shell SAST/supply-chain → Black Widow; OWASP audit → Daredevil; non-security diff → Hawkeye |
-| CI/CD pipelines, deployment, containers, runtime monitoring | `devops` (Rocket) | scripts/scheduled jobs → War Machine; design → Thor |
+| CI/CD pipelines, deployment, containers, runtime infra | `devops` (Rocket) | telemetry/SLOs/incidents → E.D.I.T.H.; scripts → War Machine; design → Thor |
+| Telemetry (OTel/logs/metrics), SLOs, error budgets, incident triage | `sre-engineer` (E.D.I.T.H.) | CI/CD & deploy → Rocket; app bug fix → Wolverine; profiling → Quicksilver |
 | Reusable scripts, Ansible playbooks, scheduled/event jobs | `automation-engineer` (War Machine) | pipelines and deploys → Rocket; architecture → Thor |
 | Architecture, component boundaries, technology choice, ADRs | `systems-engineer` (Thor) | implementation → builders; deploy → Rocket |
 | Static code review of a diff/PR | `code-reviewer` (Hawkeye) | tests → Cyclops; security diff → Kate Bishop; fixes → Wolverine/builders |

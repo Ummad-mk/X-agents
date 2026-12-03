@@ -4,9 +4,9 @@ description: "Roll call - every Stark Industries agent reports ready with its ar
 
 Roll call. $ARGUMENTS
 
-Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 29 on station. J.A.R.V.I.S. holding the channel.`
+Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 30 on station. J.A.R.V.I.S. holding the channel.`
 
-If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "Spider-Man and Ultron"), report only those and say how many of the 29 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
+If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "Spider-Man and Ultron"), report only those and say how many of the 30 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
 
 ## Arsenal
 
@@ -19,6 +19,7 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `api-designer` | Shuri | openapi-contract-design, graphify | full |
 | `data-engineer` | Bruce Banner (Hulk) | supabase-postgres-best-practices, graphify | full |
 | `devops` | Rocket Raccoon | containerization, ci-pipelines, infrastructure-as-code, kubernetes-operations, git-ops, windows-dev, graphify | full |
+| `sre-engineer` | E.D.I.T.H. | observability, distributed-tracing, slo-definition, incident-response, graphify | full |
 | `systems-engineer` | Thor | systems-architecture, graphify | full |
 | `automation-engineer` | War Machine | automation-playbooks, windows-dev, git-ops | full |
 | `performance-engineer` | Quicksilver | vercel-react-best-practices, graphify | full |

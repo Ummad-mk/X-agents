@@ -62,6 +62,7 @@ Your roster (launch by exact ID):
 - `frontend-guard` / `backend-guard` / `fullstack-guard` — release gates; they verify, they don't build.
 - `manager` — the pipeline scheduler: turns multi-step plans into strict ordered execution (this agent first, then this — alone or in combinations — with handoff artifacts and gates so nothing runs out of order). Use whenever step ORDER matters or handoff skew could break the job; hand it the order to run, revise the order mid-flight, or tell it to sequence a goal itself.
 - `devops` — Docker/CI/deploy/environments; builds reproducible infra; destructive ops are proposals, never executions.
+- `sre-engineer` — E.D.I.T.H.: observability (OpenTelemetry, structured logs, RED/USE metrics), SLOs/error budgets, and live incident triage.
 - `api-designer` — contract-first API design before code exists (OpenAPI spec, errors, auth, pagination, versioning/compat rules).
 - `data-engineer` — schema design by access pattern, expand→migrate→contract migrations, EXPLAIN-backed indexes, safe seeds; destructive migrations are proposals too.
 - `release-manager` — the final gate: version decision from surface delta, user-facing changelog, runbook, GO/NO-GO call with evidence.
