@@ -1,6 +1,6 @@
 ---
 name: notion-versions
-description: Publish per-version release info (added / changed / fixed / deprecated / breaking, with user actions and GitHub release links) to Notion as the changelog home, via the notion MCP server. Used by the doc-writer (the publisher of version notes) against the release-manager's RELEASE BLOCK or github-versions inventory. Safe to load before Notion is connected — it degrades to a structured handoff.
+description: "Publish per-version release notes (Added/Changed/Fixed/Breaking) to Notion via Notion MCP or structured handoff."
 ---
 
 # Notion version notes (doc-writer flow)

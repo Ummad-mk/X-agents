@@ -1,6 +1,6 @@
 ---
 name: windows-dev
-description: Survival rules for agents working on Windows and PowerShell — shell syntax differences, paths, line endings, process file locks, exit codes, and spawn quirks that break Linux-minded commands. Use when running any shell command on this machine, when writing scripts that will execute on win32, when configuring tools that spawn child processes (MCP servers, npx, npm), or when a Windows-specific error appears.
+description: "Windows and PowerShell survival rules: shell syntax, paths, line endings, file locks, exit codes, and child processes."
 ---
 
 # Windows / PowerShell Dev Rules

@@ -29,7 +29,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **32 agent charters**, **56 skill packs** and **29 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+A portable team definition: **32 agent charters**, **57 skill packs** and **29 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
 
 What makes it different from a folder of prompts:
 
@@ -263,7 +263,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `cleaner` | DUM-E | cleaner, windows-dev | full | scan every drive, report reclaimable space, clean only what you confirm |
 | central AI | J.A.R.V.I.S. | every skill in the library | every tool in the session | orchestrate the roster and hold the channel |
 
-**Off the 29, still addressable:** `cyberguy` = **Kate Bishop** (`differential-review, graphify`, read-only security auditor, `subagent`), plus the gates `frontend-guard` = **Scarlet Witch** (`verification-before-completion, webapp-testing, web-design-guidelines, unslop, mobile-responsive, graphify`), `backend-guard` = **Luke Cage** (`verification-before-completion, graphify`) and `fullstack-guard` = **Captain Marvel** (`verification-before-completion, webapp-testing, graphify`).
+**Off the 29, still addressable:** `cyberguy` = **Kate Bishop** (`cyberguy-audit, differential-review, graphify`, read-only security auditor, `subagent`), plus the gates `frontend-guard` = **Scarlet Witch** (`verification-before-completion, webapp-testing, web-design-guidelines, unslop, mobile-responsive, graphify`), `backend-guard` = **Luke Cage** (`verification-before-completion, graphify`) and `fullstack-guard` = **Captain Marvel** (`verification-before-completion, webapp-testing, graphify`).
 
 ## Skills
 
@@ -281,6 +281,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `cleaner` | Scan drives, report reclaimable space, and clean only confirmed caches |
 | `co-work` | Multi-session concurrency: claim-before-edit, heartbeats, worktrees |
 | `containerization` | Small, reproducible, non-root multi-stage Docker/OCI images and runtime config |
+| `cyberguy-audit` | Deep read-only security audit playbook (Regular/Janissaries/Basilica), report format, and CVSS/CWE ratings |
 | `deep-research` | Primary-source research discipline: triangulation, version/date pinning, and honest citations |
 | `design-system` | Three-layer design token architecture (`primitive → semantic → component`), scales, and specs |
 | `diff-review-protocol` | Risk-heat-mapped PR/diff review with Blocker/Major/Nit severity tiers and `file:line` evidence |
@@ -447,7 +448,7 @@ X-agents/
 ├── README.md
 ├── LICENSE
 ├── agents/          32 charters (28 roster + 3 gates + cyberguy)
-├── skills/          56 skill packs
+├── skills/          57 skill packs
 └── commands/        29 commands
 ```
 

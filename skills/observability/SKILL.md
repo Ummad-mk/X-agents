@@ -1,6 +1,6 @@
 ---
 name: observability
-description: Frames the mental model for making a running system explain itself — metrics, logs, and traces as complementary signals, RED and USE checklists, SLOs and error budgets, cardinality as the tax paid for detail. Use this whenever the user asks why something broke with no warning, is deciding what to instrument before a service ships, is choosing between a metric, log, or trace, or asks what observability means beyond "we have dashboards." For metric mechanics use `metrics-and-monitoring`, for logs use `log-management`, for tracing use `distributed-tracing`.
+description: "Observability strategy: metrics, logs, and traces as complementary signals, RED/USE checklists, SLOs, and cardinality."
 license: MIT
 ---
 

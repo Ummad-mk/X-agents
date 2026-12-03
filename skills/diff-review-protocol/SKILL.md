@@ -1,6 +1,6 @@
 ---
 name: diff-review-protocol
-description: Structured, evidence-backed code and diff review protocol — risk heat-mapping, severity tiers (Blocker, Major, Nit), correctness/concurrency/boundary/security checklist, and concise file:line feedback. Use when reviewing pull requests, local git diffs, patches, or verifying fixes before merge or release.
+description: "Structured PR/diff review with risk heat-map, Blocker/Major/Nit severity tiers, and file:line evidence."
 ---
 
 # Diff Review Protocol

@@ -1,6 +1,6 @@
 ---
 name: team-handbook
-description: Operating manual for the multi-agent development team — the full roster (boss, manager, memory, builders, fixers, reviewers, auditors, gates, release), which agent handles which job class, the mandatory error→lessons-log flow, and the laws of delegation. Use when orchestrating any multi-agent work, when deciding who to delegate to, before launching any subagent, when work gets stuck, or whenever a session needs to know how this company runs.
+description: "Multi-agent team operating manual: roster lanes, handoffs, error-to-lessons-log flow, and delegation laws."
 ---
 
 # Team Handbook

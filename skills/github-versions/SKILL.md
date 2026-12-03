@@ -1,6 +1,6 @@
 ---
 name: github-versions
-description: GitHub version management for the release-manager agent — reconstruct the current version, change inventory, and semver evidence straight from GitHub (releases, tags, commits, CHANGELOG files) using the github MCP tools, then hand the release writer-side back as exact commands. Use when preparing or auditing a release for a GitHub-hosted repo, when the parent has no local git repo, or when release history must be verified against GitHub itself.
+description: "Reconstruct current version, tags, releases, and change inventory from GitHub MCP tools for release-manager."
 ---
 
 # GitHub version management (release flow)

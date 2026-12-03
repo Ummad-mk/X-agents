@@ -1,19 +1,6 @@
 ---
 name: mobile-responsive
-description: >-
-  This skill should be used whenever the agent creates, edits, reviews, or
-  debugs any web UI such as pages, components, layouts, sections, forms, navs,
-  cards, tables, or modals. It guarantees the output is mobile-friendly and
-  responsive across the full range of devices (small phones at 320px through
-  large desktops), prevents horizontal overflow, and makes the result look
-  intentional and beautiful rather than merely "not broken". It also enforces
-  visual consistency: new UI must match the spacing, type, breakpoints, and
-  component patterns already in the project, and remain coherent with components
-  added later. Trigger on phrases like "make this responsive", "mobile
-  friendly", "works on phones", "fix the layout on mobile", "it's overflowing",
-  "looks broken on small screens", or any request to build/style web UI where no
-  responsive behavior was specified. Use it proactively whenever generating new
-  web markup.
+description: "Mobile-first responsive web UI (320px to desktop): prevent horizontal overflow, fluid typography, and touch-target QA."
 metadata:
   author: AsadSumbul
   version: "1.0.0"

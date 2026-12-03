@@ -1,6 +1,6 @@
 ---
 name: systems-architecture
-description: Architecture decision discipline for systems engineers — turning goals into measurable non-functional requirements, choosing the smallest architecture that meets them, defining component boundaries and integration contracts, and recording irreversible choices as ADRs with tradeoffs and revisit triggers. Use when designing a system or service, choosing a technology, splitting a monolith, defining component boundaries or data ownership, reviewing an architecture for failure modes, or writing an ADR or a technical risk register.
+description: "System architecture discipline: measurable NFRs, smallest viable shape, component boundaries, contracts, and ADRs."
 ---
 
 # Systems Architecture

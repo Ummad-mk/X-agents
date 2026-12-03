@@ -1,6 +1,6 @@
 ---
 name: blender
-description: Operating manual for Blender 3D work — headless CLI + Python (bpy) scripting, scene/material/lighting/render craft, animation via code, and GLB/glTF export pipelines for web and game targets. Use whenever building or modifying 3D assets with Blender, writing bpy scripts, exporting GLB/FBX, rendering images or animations, fixing Blender context errors, or optimizing meshes/textures for a target platform.
+description: "Headless Blender CLI and bpy Python scripting for 3D modeling, materials, lighting, rendering, and GLB/glTF export."
 ---
 
 # Blender — script-first 3D craft

@@ -1,6 +1,6 @@
 ---
 name: llm-evals-and-rag
-description: Eval-first LLM engineering and RAG discipline — golden datasets, deterministic and LLM-as-judge graders, structured output validation, chunking/retrieval benchmarks, prompt regression gates, and latency/cost budgets. Use when building AI features, RAG pipelines, prompt chains, semantic search, or tuning model outputs in production apps.
+description: "Eval-first LLM and RAG engineering: golden datasets, deterministic/judge graders, structured outputs, and cost budgets."
 ---
 
 # LLM Evals & RAG Engineering

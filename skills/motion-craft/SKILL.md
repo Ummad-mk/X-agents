@@ -1,6 +1,6 @@
 ---
 name: motion-craft
-description: The practitioner's motion bar — exact easing/spring/duration values, the frequency gate for when NOT to animate, ten non-negotiable animation standards, jank diagnosis, and a reverse-lookup glossary that names any motion effect. Distilled from Emil Kowalski's animation philosophy and skills repo. Use when building, improving, reviewing, or naming ANY UI motion — choosing easings/springs/durations, deciding whether an element should animate at all, finding animation opportunities, auditing or reviewing animation code, or fixing janky/toy-feeling motion. Layered system — `animation` supplies the recipe system, `apple-design` the Apple physics; this skill supplies the craft bar and exact values.
+description: "Practitioner UI motion craft bar: exact easing/spring/duration values, frequency gate, and jank diagnosis."
 ---
 
 # Motion Craft — the bar, the values, the diagnosis

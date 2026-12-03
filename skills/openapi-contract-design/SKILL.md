@@ -1,6 +1,6 @@
 ---
 name: openapi-contract-design
-description: Contract-first API design discipline — OpenAPI 3.1 specs, resource modeling, RFC 9457 Problem Details error taxonomy, cursor pagination, auth schemes, idempotency, and backwards-compatible versioning. Use when designing REST/HTTP APIs, writing or reviewing OpenAPI specs, defining error responses or pagination, or auditing API compatibility before code is written.
+description: "Contract-first OpenAPI 3.1 API design: resource modeling, RFC 9457 errors, cursor pagination, auth, and versioning."
 ---
 
 # OpenAPI Contract Design

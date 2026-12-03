@@ -1,6 +1,6 @@
 ---
 name: web-3d
-description: Three.js / React-three-fiber essentials for shipping 3D on the web — GLB loading pipelines, texture compression, draw-call and memory budgets, render loop discipline, and the leak/jank bugs that kill web 3D. Use when adding 3D to a web page (hero scenes, product viewers, backgrounds), debugging WebGL memory leaks or frame drops, or reviewing someone's three.js/R3F integration.
+description: "Three.js and R3F field rules: GLB/DRACO/KTX2 pipelines, draw-call/VRAM budgets, on-demand rendering, and disposal."
 ---
 
 # Web 3D — three.js / R3F field rules

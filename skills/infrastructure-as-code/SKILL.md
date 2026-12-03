@@ -1,6 +1,6 @@
 ---
 name: infrastructure-as-code
-description: Treats infrastructure changes as version-controlled, reviewable configuration instead of manual clicks or SSH sessions — Terraform state, plan review, environment parity, and guardrails against irreversible changes. Use this whenever the user is writing or reviewing Terraform, CloudFormation, or Pulumi code, applying infrastructure changes, managing remote state, or asking why an environment drifted from what's declared. For module design use `terraform-modules`, for blocking bad changes before apply use `policy-as-code`, for dev/staging/prod differences use `environment-management`.
+description: "Version-controlled Terraform, CloudFormation, and Pulumi IaC: state management, plan review, and drift guardrails."
 license: MIT
 ---
 

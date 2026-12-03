@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: Rigorous technical and web research discipline — primary-source preference, multi-source triangulation, version and date pinning, separating verified facts from inference, and structured citation output. Use when researching APIs, libraries, CVEs, benchmarks, vendor tradeoffs, or any factual question requiring current, verifiable evidence.
+description: "Technical and web research discipline: primary-source preference, triangulation, version/date pinning, and verified citations."
 ---
 
 # Deep Research Protocol

@@ -1,6 +1,6 @@
 ---
 name: automation-playbooks
-description: Build reusable automation that is safe to re-run — script contracts, idempotent convergence, dry-run-first mutation, secret references, scheduling on cron/systemd/Task Scheduler, bounded retries and timeouts, structured logs and alert-on-absence, and a runbook per automation. Use when writing or reviewing Ansible playbooks, Python/Bash/PowerShell automation, scheduled or event-triggered jobs, deployment helper scripts, or any script that will run unattended more than once.
+description: "Build idempotent, dry-run-first Ansible, Python, Bash, or PowerShell automation with secret refs, retries, and runbooks."
 ---
 
 # Automation Playbooks

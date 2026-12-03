@@ -1,6 +1,6 @@
 ---
 name: cleaner
-description: Scans every drive, reports how much space can actually be freed (system, dev, Docker, AI caches, large files, and stale build artifacts), and detects orphaned/ghost dev processes, then asks the user before cleaning anything or terminating processes. Use when the user asks how much space is free, how much storage can be freed, why the disk is full, "clean up my disk", "free up space", "scan the drives", "kill ghost processes", "stuck node/python processes", "cleaner", "DUM-E", or says the C:/D: drive is running low. Reports per-category reclaimable sizes and candidate PIDs, and only deletes or terminates after explicit confirmation.
+description: "Scan drives for reclaimable space (system, dev, Docker, AI caches, large files) and ghost dev processes; act only after confirmation."
 ---
 
 # Cleaner (callsign: DUM-E)
