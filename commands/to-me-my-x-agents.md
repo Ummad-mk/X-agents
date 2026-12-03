@@ -35,7 +35,7 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `reverse-engineer` | Taskmaster | reverse-engineer-anything + rea MCP (229 tools), dwarf-expert | full |
 | `ui-engineer` | Spider-Man | apple-design, animation, motion-craft, unslop, mobile-responsive, web-design-guidelines, agent-browser, graphify | full |
 | `mobile-engineer` | Ant-Man | expo-native-ui, expo-router, react-native-best-practices, animation, motion-craft, unslop, graphify | full |
-| `brand-designer` | Loki | canvas-design | full |
+| `brand-designer` | Loki | canvas-design, impeccable, design-system | full |
 | `game-engineer` | Deadpool | graphify | full |
 | `blender-artist` | Mysterio | blender, animation, web-3d | full |
 | `doc-writer` | Captain America | notion-versions, docx, pdf, pptx, graphify | no-shell |

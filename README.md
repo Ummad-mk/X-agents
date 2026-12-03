@@ -29,7 +29,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **32 agent charters**, **54 skill packs** and **29 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+A portable team definition: **32 agent charters**, **56 skill packs** and **29 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
 
 What makes it different from a folder of prompts:
 
@@ -255,7 +255,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `reverse-engineer` | Taskmaster | reverse-engineer-anything + rea MCP (229 tools), dwarf-expert | full | understand shipped apps and binaries without source |
 | `ui-engineer` | Spider-Man | apple-design, animation, motion-craft, unslop, mobile-responsive, web-design-guidelines, agent-browser, graphify | full | build and QA distinctive, accessible interfaces |
 | `mobile-engineer` | Ant-Man | expo-native-ui, expo-router, react-native-best-practices, animation, motion-craft, unslop, graphify | full | build native-quality cross-platform apps, offline-first |
-| `brand-designer` | Loki | canvas-design | full | build identity systems: logos, icons, colour, type |
+| `brand-designer` | Loki | canvas-design, impeccable, design-system | full | build identity systems: logos, icons, colour, type |
 | `game-engineer` | Deadpool | graphify | full | build games that hit frame budgets and ship |
 | `blender-artist` | Mysterio | blender, animation, web-3d | full | build 3D assets and animation script-first in Blender |
 | `doc-writer` | Captain America | notion-versions, docx, pdf, pptx, graphify | no-shell | write accurate READMEs, API references and changelogs |
@@ -282,6 +282,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `co-work` | Multi-session concurrency: claim-before-edit, heartbeats, worktrees |
 | `containerization` | Small, reproducible, non-root multi-stage Docker/OCI images and runtime config |
 | `deep-research` | Primary-source research discipline: triangulation, version/date pinning, and honest citations |
+| `design-system` | Three-layer design token architecture (`primitive → semantic → component`), scales, and specs |
 | `diff-review-protocol` | Risk-heat-mapped PR/diff review with Blocker/Major/Nit severity tiers and `file:line` evidence |
 | `differential-review` | Security-focused differential review of PRs and commits with blast-radius and test checks |
 | `distributed-tracing` | OpenTelemetry context propagation, span design, and sampling across service boundaries |
@@ -293,6 +294,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `git-ops` | Git discipline: conflict protocol, safe rebase, recovery, commit hygiene |
 | `github-versions` | Reconstruct version + change inventory straight from GitHub |
 | `graphify` | Codebase knowledge graph: query, path, explain instead of grepping |
+| `impeccable` | Anti-slop visual craft: intentional typography, restrained palettes, contrast, and hierarchy |
 | `incident-response` | Live incident command: mitigate before diagnosing, severity tiers, and structured comms |
 | `infrastructure-as-code` | Version-controlled Terraform/Pulumi/CloudFormation state, plan review, and drift guardrails |
 | `kubernetes-operations` | Kubernetes workloads: resource budgets, probes, rollout/rollback, and pod debugging |
@@ -445,7 +447,7 @@ X-agents/
 ├── README.md
 ├── LICENSE
 ├── agents/          32 charters (28 roster + 3 gates + cyberguy)
-├── skills/          54 skill packs
+├── skills/          56 skill packs
 └── commands/        29 commands
 ```
 
