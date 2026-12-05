@@ -351,7 +351,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `/sweep` | self-improving-agent | Sweep this session's errors into the memory log |
 | `/review` | code-reviewer | Ruthless read-only code review |
 | `/secure` | cybersecurity | Threat-model and exploitable-weakness audit |
-| `/audit` | cyberagent | Independent OWASP Top 10 audit and formal report |
+| `/audit` | — | Strict read-only audit (code, security, architecture, or agents) — never edits code |
 | `/tests` | test-writer | Adversarial behaviour-pinning suites |
 | `/qa` | qa-engineer | Exploratory runtime QA and bug hunting (`edit: deny`) |
 | `/debug` | debugger | Reproduce, root-cause, minimal fix |
