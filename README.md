@@ -29,7 +29,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **33 agent charters**, **64 skill packs** and **30 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+A portable team definition: **33 agent charters**, **67 skill packs** and **30 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
 
 What makes it different from a folder of prompts:
 
@@ -235,14 +235,14 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `boss` | Nick Fury | team-handbook, brainstorming, git-ops, graphify | orchestrator (full + spawn) | run the whole job: plan, delegate, verify, deliver |
 | `manager` | Pepper Potts | co-work, team-handbook, graphify | orchestrator (full + spawn) | run multi-agent chains in strict order with gates |
 | `self-improving-agent` | Ultron | none (lessons log) | no-shell | remember: recall lessons and capture every error and correction |
-| `modular-coder` | Iron Man | git-ops, windows-dev, graphify | full | write and refactor modular, maintainable code |
+| `modular-coder` | Iron Man | clean-code, git-ops, windows-dev, graphify | full | write and refactor modular, maintainable code |
 | `api-designer` | Shuri | openapi-contract-design, graphify | full | design API contracts as specs before code exists |
 | `data-engineer` | Bruce Banner (Hulk) | supabase-postgres-best-practices, graphify | full | design schemas, safe migrations and indexes from evidence |
 | `devops` | Rocket Raccoon | containerization, ci-pipelines, infrastructure-as-code, kubernetes-operations, git-ops, windows-dev, graphify | full | build reproducible Docker, CI/CD and deploy config |
 | `sre-engineer` | E.D.I.T.H. | observability, distributed-tracing, slo-definition, incident-response, graphify | full | instrument telemetry, define SLOs and run incident triage |
 | `systems-engineer` | Thor | systems-architecture, cloud-architecture, well-architected-review, scalability-design, c4-architecture, graphify | full | design architecture, boundaries, tech choices and ADRs |
 | `automation-engineer` | War Machine | automation-playbooks, windows-dev, git-ops | full | build reusable, idempotent scripts, playbooks and scheduled jobs |
-| `performance-engineer` | Quicksilver | vercel-react-best-practices, graphify | full | measure and kill latency, memory and build bottlenecks |
+| `performance-engineer` | Quicksilver | profiling, vercel-react-best-practices, graphify | full | measure and kill latency, memory and build bottlenecks |
 | `ml-engineer` | Doctor Strange | llm-evals-and-rag, graphify | full | ship LLM features with evals, structured output and RAG |
 | `agent-expert` | Vision | agent-forge, mcp-builder, skill-creator, find-skills | full | design, build and debug AI agents and tool loops |
 | `cybersecurity` | Black Widow | semgrep, supply-chain-risk-auditor, graphify | no-edit (read + shell) | threat-model and audit for exploitable weaknesses |
@@ -258,7 +258,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `ui-engineer` | Spider-Man | apple-design, animation, motion-craft, unslop, mobile-responsive, web-design-guidelines, agent-browser, graphify | full | build and QA distinctive, accessible interfaces |
 | `mobile-engineer` | Ant-Man | expo-native-ui, expo-router, react-native-best-practices, animation, motion-craft, unslop, graphify | full | build native-quality cross-platform apps, offline-first |
 | `brand-designer` | Loki | canvas-design, impeccable, design-system | full | build identity systems: logos, icons, colour, type |
-| `game-engineer` | Deadpool | graphify | full | build games that hit frame budgets and ship |
+| `game-engineer` | Deadpool | game-development, graphify | full | build games that hit frame budgets and ship |
 | `blender-artist` | Mysterio | blender, animation, web-3d | full | build 3D assets and animation script-first in Blender |
 | `doc-writer` | Captain America | notion-versions, docx, pdf, pptx, graphify | no-shell | write accurate READMEs, API references and changelogs |
 | `release-manager` | Black Panther | verification-before-completion, github-versions, git-ops, graphify | no-edit (read + shell) | own the pre-release gate and the GO/NO-GO call |
@@ -283,6 +283,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `c4-architecture` | C4 Model diagramming (Context, Container, Component) in Mermaid with boundaries and data ownership |
 | `canvas-design` | Original visual art and poster/hero design philosophy exported as `.png` and `.pdf` |
 | `ci-pipelines` | Fast, honest CI pipeline design: stage ordering, safe caching, and required merge gates |
+| `clean-code` | Clean Code heuristics, naming, function decomposition, SOLID, and safe refactoring |
 | `cleaner` | Scan drives, report reclaimable space, and clean only confirmed caches |
 | `cloud-architecture` | Cloud topology, multi-region/AZ failure domains, managed vs. self-hosted tradeoffs, and exit costs |
 | `co-work` | Multi-session concurrency: claim-before-edit, heartbeats, worktrees |
@@ -300,6 +301,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `exploratory-testing` | Session-based exploratory QA across web, APIs, and CLI to uncover edge-case bugs |
 | `expo-router` | File-based Expo Router navigation, native stacks, tabs, modals, and search headers |
 | `find-skills` | Discover and install new community `SKILL.md` skills from the open `skills.sh` ecosystem |
+| `game-development` | Cross-engine game architecture, loops, ECS, and engine workflows (Godot/Unity/Unreal/Web) |
 | `git-ops` | Git discipline: conflict protocol, safe rebase, recovery, commit hygiene |
 | `github-versions` | Reconstruct version + change inventory straight from GitHub |
 | `graphify` | Codebase knowledge graph: query, path, explain instead of grepping |
@@ -317,6 +319,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `owasp-top10` | OWASP Top 10:2025 checklist for audits and code review |
 | `pdf` | Read, extract, merge, split, fill forms, OCR, and generate PDF documents |
 | `pptx` | Create, read, and edit PowerPoint `.pptx`/`.potx` decks, layouts, and speaker notes |
+| `profiling` | CPU/memory flamegraphs, DB query profiling, and runtime bottleneck isolation |
 | `react-native-best-practices` | React Native performance: FPS, TTI, Hermes, FlashList, bundle size, and leak fixes |
 | `scalability-design` | 10× load architecture: remove single-point bottlenecks, shared-state contention, and scaling tradeoffs |
 | `semgrep` | Multi-language Semgrep SAST scanning with batched rulesets and SARIF output |
@@ -459,7 +462,7 @@ X-agents/
 ├── README.md
 ├── LICENSE
 ├── agents/          33 charters (all on roll call + Star-Lord + J.A.R.V.I.S.)
-├── skills/          64 skill packs
+├── skills/          67 skill packs
 └── commands/        30 commands
 ```
 

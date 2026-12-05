@@ -15,14 +15,14 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `boss` | Nick Fury | team-handbook, brainstorming, git-ops, graphify | orchestrator (full + spawn) |
 | `manager` | Pepper Potts | co-work, team-handbook, graphify | orchestrator (full + spawn) |
 | `self-improving-agent` | Ultron | none (lessons log) | no-shell |
-| `modular-coder` | Iron Man | git-ops, windows-dev, graphify | full |
+| `modular-coder` | Iron Man | clean-code, git-ops, windows-dev, graphify | full |
 | `api-designer` | Shuri | openapi-contract-design, graphify | full |
 | `data-engineer` | Bruce Banner (Hulk) | supabase-postgres-best-practices, graphify | full |
 | `devops` | Rocket Raccoon | containerization, ci-pipelines, infrastructure-as-code, kubernetes-operations, git-ops, windows-dev, graphify | full |
 | `sre-engineer` | E.D.I.T.H. | observability, distributed-tracing, slo-definition, incident-response, graphify | full |
 | `systems-engineer` | Thor | systems-architecture, cloud-architecture, well-architected-review, scalability-design, c4-architecture, graphify | full |
 | `automation-engineer` | War Machine | automation-playbooks, windows-dev, git-ops | full |
-| `performance-engineer` | Quicksilver | vercel-react-best-practices, graphify | full |
+| `performance-engineer` | Quicksilver | profiling, vercel-react-best-practices, graphify | full |
 | `ml-engineer` | Doctor Strange | llm-evals-and-rag, graphify | full |
 | `agent-expert` | Vision | agent-forge, mcp-builder, skill-creator, find-skills | full |
 | `cybersecurity` | Black Widow | semgrep, supply-chain-risk-auditor, graphify | no-edit (read + shell) |
@@ -38,7 +38,7 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `ui-engineer` | Spider-Man | apple-design, animation, motion-craft, unslop, mobile-responsive, web-design-guidelines, agent-browser, graphify | full |
 | `mobile-engineer` | Ant-Man | expo-native-ui, expo-router, react-native-best-practices, animation, motion-craft, unslop, graphify | full |
 | `brand-designer` | Loki | canvas-design, impeccable, design-system | full |
-| `game-engineer` | Deadpool | graphify | full |
+| `game-engineer` | Deadpool | game-development, graphify | full |
 | `blender-artist` | Mysterio | blender, animation, web-3d | full |
 | `doc-writer` | Captain America | notion-versions, docx, pdf, pptx, graphify | no-shell |
 | `release-manager` | Black Panther | verification-before-completion, github-versions, git-ops, graphify | no-edit (read + shell) |
