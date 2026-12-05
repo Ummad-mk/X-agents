@@ -29,7 +29,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **32 agent charters**, **57 skill packs** and **29 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+A portable team definition: **32 agent charters**, **61 skill packs** and **29 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
 
 What makes it different from a folder of prompts:
 
@@ -240,7 +240,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `data-engineer` | Bruce Banner (Hulk) | supabase-postgres-best-practices, graphify | full | design schemas, safe migrations and indexes from evidence |
 | `devops` | Rocket Raccoon | containerization, ci-pipelines, infrastructure-as-code, kubernetes-operations, git-ops, windows-dev, graphify | full | build reproducible Docker, CI/CD and deploy config |
 | `sre-engineer` | E.D.I.T.H. | observability, distributed-tracing, slo-definition, incident-response, graphify | full | instrument telemetry, define SLOs and run incident triage |
-| `systems-engineer` | Thor | systems-architecture, graphify | full | design architecture, boundaries, tech choices and ADRs |
+| `systems-engineer` | Thor | systems-architecture, cloud-architecture, well-architected-review, scalability-design, c4-architecture, graphify | full | design architecture, boundaries, tech choices and ADRs |
 | `automation-engineer` | War Machine | automation-playbooks, windows-dev, git-ops | full | build reusable, idempotent scripts, playbooks and scheduled jobs |
 | `performance-engineer` | Quicksilver | vercel-react-best-practices, graphify | full | measure and kill latency, memory and build bottlenecks |
 | `ml-engineer` | Doctor Strange | llm-evals-and-rag, graphify | full | ship LLM features with evals, structured output and RAG |
@@ -276,9 +276,11 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `automation-playbooks` | Idempotent, dry-run-first automation: script contracts, scheduling, secrets, operability cards |
 | `blender` | Headless Blender: bpy scripting, materials, lighting, render, GLB export |
 | `brainstorming` | Clarifying questions, constraints, and 2–3 tradeoff options before coding or planning |
+| `c4-architecture` | C4 Model diagramming (Context, Container, Component) in Mermaid with boundaries and data ownership |
 | `canvas-design` | Original visual art and poster/hero design philosophy exported as `.png` and `.pdf` |
 | `ci-pipelines` | Fast, honest CI pipeline design: stage ordering, safe caching, and required merge gates |
 | `cleaner` | Scan drives, report reclaimable space, and clean only confirmed caches |
+| `cloud-architecture` | Cloud topology, multi-region/AZ failure domains, managed vs. self-hosted tradeoffs, and exit costs |
 | `co-work` | Multi-session concurrency: claim-before-edit, heartbeats, worktrees |
 | `containerization` | Small, reproducible, non-root multi-stage Docker/OCI images and runtime config |
 | `cyberguy-audit` | Deep read-only security audit playbook (Regular/Janissaries/Basilica), report format, and CVSS/CWE ratings |
@@ -310,6 +312,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `pdf` | Read, extract, merge, split, fill forms, OCR, and generate PDF documents |
 | `pptx` | Create, read, and edit PowerPoint `.pptx`/`.potx` decks, layouts, and speaker notes |
 | `react-native-best-practices` | React Native performance: FPS, TTI, Hermes, FlashList, bundle size, and leak fixes |
+| `scalability-design` | 10× load architecture: remove single-point bottlenecks, shared-state contention, and scaling tradeoffs |
 | `semgrep` | Multi-language Semgrep SAST scanning with batched rulesets and SARIF output |
 | `skill-creator` | Author, test, benchmark, and optimize `SKILL.md` skills and descriptions |
 | `slo-definition` | Falsifiable SLIs, SLO targets, error budgets, and release-freeze policies |
@@ -324,6 +327,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `verification-before-completion` | Evidence-over-claims gate requiring real test/command output before marking work done |
 | `web-3d` | Three.js / R3F: GLB pipelines, draw calls, memory budgets, leaks |
 | `web-design-guidelines` | Audit UI code against Web Interface Guidelines for accessibility and UX polish |
+| `well-architected-review` | 6-pillar architecture audit (Reliability, Security, Cost, Performance, Ops, Sustainability) |
 | `webapp-testing` | Playwright toolkit for testing local web apps, inspecting logs, and capturing screenshots |
 | `windows-dev` | Windows/PowerShell survival rules: syntax, paths, locks, exit codes |
 
@@ -448,7 +452,7 @@ X-agents/
 ├── README.md
 ├── LICENSE
 ├── agents/          32 charters (28 roster + 3 gates + cyberguy)
-├── skills/          57 skill packs
+├── skills/          61 skill packs
 └── commands/        29 commands
 ```
 

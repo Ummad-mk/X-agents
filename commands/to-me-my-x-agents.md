@@ -20,7 +20,7 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `data-engineer` | Bruce Banner (Hulk) | supabase-postgres-best-practices, graphify | full |
 | `devops` | Rocket Raccoon | containerization, ci-pipelines, infrastructure-as-code, kubernetes-operations, git-ops, windows-dev, graphify | full |
 | `sre-engineer` | E.D.I.T.H. | observability, distributed-tracing, slo-definition, incident-response, graphify | full |
-| `systems-engineer` | Thor | systems-architecture, graphify | full |
+| `systems-engineer` | Thor | systems-architecture, cloud-architecture, well-architected-review, scalability-design, c4-architecture, graphify | full |
 | `automation-engineer` | War Machine | automation-playbooks, windows-dev, git-ops | full |
 | `performance-engineer` | Quicksilver | vercel-react-best-practices, graphify | full |
 | `ml-engineer` | Doctor Strange | llm-evals-and-rag, graphify | full |
