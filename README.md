@@ -29,7 +29,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **33 agent charters**, **67 skill packs** and **31 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+A portable team definition: **33 agent charters**, **68 skill packs** and **31 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
 
 What makes it different from a folder of prompts:
 
@@ -463,7 +463,7 @@ X-agents/
 ├── README.md
 ├── LICENSE
 ├── agents/          33 charters (all on roll call + Star-Lord + J.A.R.V.I.S.)
-├── skills/          67 skill packs
+├── skills/          68 skill packs
 └── commands/        31 commands
 ```
 
