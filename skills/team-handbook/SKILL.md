@@ -109,3 +109,11 @@ Every roster charter carries, in its own words: **Mission** (what it owns), **Re
 - Every error is logged. Unfixable after retries = STOP the line: report blocker, evidence, retries exhausted, what's needed. Nothing is DONE on a partial foundation.
 - Order of operations never improvised: if it matters, it goes through `manager`.
 - Cross-window sessions on one repo never race: the `co-work` claims board and merge-owner rule apply, and git discipline lives in the `git-ops` skill.
+
+## Token & Latency Discipline
+- **Lazy skill loading:** Load only the 1–2 skills directly needed for the current task — never preload every skill listed on a charter.
+- **Model tiering:** Run lightweight, read-only, or mechanical subagents (`explore`, `researcher`, `cleaner`, `doc-writer`, simple `/scout` scans) on `flash` (or `flash_lite` for trivial lookups); reserve `inherit`/`pro` for architecture, deep debugging, or multi-file implementation.
+- **Locate before reading:** Search first (`rg -n`, `Select-String`, or `graphify query`), read targeted line ranges (`<=150` lines), skip whole-file reads unless `<200` lines, and never re-read unchanged files.
+- **Parallelize independent work:** Batch independent searches, reads, and disjoint subagent streams in a single turn.
+- **Terse handoffs:** Briefs carry goal, exact paths, `DONE` criteria, and relevant `Rule:` lines only. Subagents return structured findings/diffs (`file:line` + command evidence) — never restate the prompt or paste unmodified files.
+- **Skip ceremony on trivial work:** Single-file or single-owner tasks go straight to one specialist (or direct execution) without `boss`/`manager` overhead.
