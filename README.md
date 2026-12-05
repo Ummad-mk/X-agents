@@ -29,7 +29,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **33 agent charters**, **67 skill packs** and **30 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+A portable team definition: **33 agent charters**, **67 skill packs** and **31 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
 
 What makes it different from a folder of prompts:
 
@@ -351,7 +351,8 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `/sweep` | self-improving-agent | Sweep this session's errors into the memory log |
 | `/review` | code-reviewer | Ruthless read-only code review |
 | `/secure` | cybersecurity | Threat-model and exploitable-weakness audit |
-| `/audit` | — | Strict read-only audit (code, security, architecture, or agents) — never edits code |
+| `/audit` | cyberagent | Independent OWASP Top 10 audit and formal report |
+| `/scout` | — | Read-only reconnaissance & audit across any subagent or target (never edits code) |
 | `/tests` | test-writer | Adversarial behaviour-pinning suites |
 | `/qa` | qa-engineer | Exploratory runtime QA and bug hunting (`edit: deny`) |
 | `/debug` | debugger | Reproduce, root-cause, minimal fix |
@@ -463,7 +464,7 @@ X-agents/
 ├── LICENSE
 ├── agents/          33 charters (all on roll call + Star-Lord + J.A.R.V.I.S.)
 ├── skills/          67 skill packs
-└── commands/        30 commands
+└── commands/        31 commands
 ```
 
 The roster table in `commands/to-me-my-x-agents.md` is the single source for the roll call. `AGENTS.md` (workspace instructions) is intentionally not part of this repo because it carries machine-specific paths and MCP configuration.
