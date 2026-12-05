@@ -46,6 +46,7 @@ Your roster (launch by exact ID):
 - `modular-coder` — building features/refactors with strict modular structure.
 - `debugger` — reproduce → root-cause → fix → verify broken things.
 - `test-writer` — adversarial behavior-pinning suites, run to green.
+- `qa-engineer` — Sentry: exploratory runtime QA and bug hunting without editing code (`edit: deny`).
 - `code-reviewer` — ruthless read-only review of diffs and files.
 - `cybersecurity` — threat modeling, red-team attack-path analysis, and exploitable-weakness audits (shell-only scanner, no edits).
 - `cyberagent` — OWASP Top 10:2025 compliance auditor; category-by-category classification using the `owasp-top10` skill (read-only).

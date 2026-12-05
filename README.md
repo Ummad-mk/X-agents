@@ -29,7 +29,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **32 agent charters**, **61 skill packs** and **29 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+A portable team definition: **33 agent charters**, **64 skill packs** and **30 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
 
 What makes it different from a folder of prompts:
 
@@ -226,7 +226,7 @@ or the slash command:
 /to-me-my-x-agents Spider-Man and Ultron
 ```
 
-The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 34 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 34 are on station. Nothing is spawned: it is a status report from the roster table.
+The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 35 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 35 are on station. Nothing is spawned: it is a status report from the roster table.
 
 ## The roster
 
@@ -252,6 +252,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `debugger` | Wolverine | systematic-debugging, git-ops, windows-dev, graphify | full | reproduce, bisect and root-cause failures, then fix minimally |
 | `researcher` | Reed Richards | deep-research | read-only (web search/fetch) | deep web and docs research with sources |
 | `test-writer` | Cyclops | test-driven-development, webapp-testing, graphify | full | write adversarial test suites that pin behaviour |
+| `qa-engineer` | Sentry | dogfood, exploratory-testing, bug-report-writer, graphify | no-edit (read + shell) | hunt runtime bugs and file reproducible QA reports without editing code |
 | `explore` (built-in) | Star-Lord | none | read-only search | map codebases fast: files, symbols, entry points |
 | `reverse-engineer` | Taskmaster | reverse-engineer-anything + rea MCP (229 tools), dwarf-expert | full | understand shipped apps and binaries without source |
 | `ui-engineer` | Spider-Man | apple-design, animation, motion-craft, unslop, mobile-responsive, web-design-guidelines, agent-browser, graphify | full | build and QA distinctive, accessible interfaces |
@@ -278,6 +279,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `automation-playbooks` | Idempotent, dry-run-first automation: script contracts, scheduling, secrets, operability cards |
 | `blender` | Headless Blender: bpy scripting, materials, lighting, render, GLB export |
 | `brainstorming` | Clarifying questions, constraints, and 2–3 tradeoff options before coding or planning |
+| `bug-report-writer` | Structured, reproducible bug reports with severity, steps, expected vs. actual, and log evidence |
 | `c4-architecture` | C4 Model diagramming (Context, Container, Component) in Mermaid with boundaries and data ownership |
 | `canvas-design` | Original visual art and poster/hero design philosophy exported as `.png` and `.pdf` |
 | `ci-pipelines` | Fast, honest CI pipeline design: stage ordering, safe caching, and required merge gates |
@@ -292,8 +294,10 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `differential-review` | Security-focused differential review of PRs and commits with blast-radius and test checks |
 | `distributed-tracing` | OpenTelemetry context propagation, span design, and sampling across service boundaries |
 | `docx` | Create, read, edit, and format Word `.docx`/`.dotx` documents cleanly |
+| `dogfood` | Autonomous web app exploratory QA: crawl flows, capture screenshots, and log console/UX bugs |
 | `dwarf-expert` | Analyze DWARF debug info in compiled binaries using `dwarfdump` / `readelf` / `pyelftools` |
 | `expo-native-ui` | Native-feeling Expo UI: Apple HIG styling, SF Symbols, native controls, and responsive layout |
+| `exploratory-testing` | Session-based exploratory QA across web, APIs, and CLI to uncover edge-case bugs |
 | `expo-router` | File-based Expo Router navigation, native stacks, tabs, modals, and search headers |
 | `find-skills` | Discover and install new community `SKILL.md` skills from the open `skills.sh` ecosystem |
 | `git-ops` | Git discipline: conflict protocol, safe rebase, recovery, commit hygiene |
@@ -346,6 +350,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `/secure` | cybersecurity | Threat-model and exploitable-weakness audit |
 | `/audit` | cyberagent | Independent OWASP Top 10 audit and formal report |
 | `/tests` | test-writer | Adversarial behaviour-pinning suites |
+| `/qa` | qa-engineer | Exploratory runtime QA and bug hunting (`edit: deny`) |
 | `/debug` | debugger | Reproduce, root-cause, minimal fix |
 | `/perf` | performance-engineer | Measure, profile, fix, prove the delta |
 | `/modular` | modular-coder | Maximally modular build or refactor |
@@ -453,9 +458,9 @@ Restart your agent after adding or renaming agents, skills or commands.
 X-agents/
 ├── README.md
 ├── LICENSE
-├── agents/          32 charters (all on roll call + Star-Lord + J.A.R.V.I.S.)
-├── skills/          61 skill packs
-└── commands/        29 commands
+├── agents/          33 charters (all on roll call + Star-Lord + J.A.R.V.I.S.)
+├── skills/          64 skill packs
+└── commands/        30 commands
 ```
 
 The roster table in `commands/to-me-my-x-agents.md` is the single source for the roll call. `AGENTS.md` (workspace instructions) is intentionally not part of this repo because it carries machine-specific paths and MCP configuration.

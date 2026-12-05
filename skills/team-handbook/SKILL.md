@@ -38,6 +38,7 @@ Structure: **you → boss (decisions & verdicts) → manager (ordering & gates) 
 ### Fixers & testers
 - `debugger` — reproduce → bisect → root cause → minimal fix + regression test.
 - `test-writer` — adversarial behavior-pinning suites, run green TWICE.
+- `qa-engineer` (Sentry) — exploratory runtime QA and bug hunting (`dogfood`, `exploratory-testing`, `bug-report-writer`); `edit: deny` so it finds and reports bugs without ever editing code.
 - `performance-engineer` — profile-first bottleneck hunting with measured deltas.
 
 ### Review voices (read-only, advise the boss)
@@ -68,6 +69,7 @@ Every agent has one lane. If a job touches two lanes, it is two jobs with a hand
 | Architecture, component boundaries, technology choice, ADRs | `systems-engineer` (Thor) | implementation → builders; deploy → Rocket |
 | Static code review of a diff/PR | `code-reviewer` (Hawkeye) | tests → Cyclops; security diff → Kate Bishop; fixes → Wolverine/builders |
 | Unit/integration/regression/edge-case suites | `test-writer` (Cyclops) | product behaviour decisions; fixes → Wolverine |
+| Exploratory runtime QA, bug hunting, reproducible bug reports (`edit: deny`) | `qa-engineer` (Sentry) | fixing bugs → Wolverine; test suites → Cyclops; PR diff review → Hawkeye |
 | Known failure → root cause → minimal fix → verify | `debugger` (Wolverine) | unfamiliar-artifact archaeology → Taskmaster; perf → Quicksilver |
 | Unknown artifact → behaviour map, dependencies, reconstruction brief | `reverse-engineer` (Taskmaster) | known-bug fix → Wolverine; building the replacement → builders |
 | Raw discovery and collection of sources | `explore` (Star-Lord) | evaluating and synthesizing → Reed |
