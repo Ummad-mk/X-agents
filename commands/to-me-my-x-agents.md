@@ -4,9 +4,9 @@ description: "Roll call - every Stark Industries agent reports ready with its ar
 
 Roll call. $ARGUMENTS
 
-Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 30 on station. J.A.R.V.I.S. holding the channel.`
+Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 34 on station. J.A.R.V.I.S. holding the channel.`
 
-If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "Spider-Man and Ultron"), report only those and say how many of the 30 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
+If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "Spider-Man and Ultron"), report only those and say how many of the 34 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
 
 ## Arsenal
 
@@ -27,6 +27,7 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `agent-expert` | Vision | agent-forge, mcp-builder, skill-creator, find-skills | full |
 | `cybersecurity` | Black Widow | semgrep, supply-chain-risk-auditor, graphify | no-edit (read + shell) |
 | `cyberagent` | Daredevil | owasp-top10, graphify | no-edit (read + shell) |
+| `cyberguy` | Kate Bishop | cyberguy-audit, differential-review, graphify | read-only (Read, Grep, Glob, self-spawn) |
 | `code-reviewer` | Hawkeye | diff-review-protocol, graphify | read-only |
 | `debugger` | Wolverine | systematic-debugging, git-ops, windows-dev, graphify | full |
 | `researcher` | Reed Richards | deep-research | read-only (web search/fetch) |
@@ -40,6 +41,9 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `blender-artist` | Mysterio | blender, animation, web-3d | full |
 | `doc-writer` | Captain America | notion-versions, docx, pdf, pptx, graphify | no-shell |
 | `release-manager` | Black Panther | verification-before-completion, github-versions, git-ops, graphify | no-edit (read + shell) |
+| `frontend-guard` | Scarlet Witch | verification-before-completion, webapp-testing, web-design-guidelines, unslop, mobile-responsive, graphify | full |
+| `backend-guard` | Luke Cage | verification-before-completion, graphify | full |
+| `fullstack-guard` | Captain Marvel | verification-before-completion, webapp-testing, graphify | full |
 | `cleaner` | DUM-E | cleaner, windows-dev | full |
 | central AI | J.A.R.V.I.S. | every skill in the library | every tool in the session |
 

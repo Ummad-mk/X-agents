@@ -226,7 +226,7 @@ or the slash command:
 /to-me-my-x-agents Spider-Man and Ultron
 ```
 
-The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 30 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 30 are on station. Nothing is spawned: it is a status report from the roster table.
+The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 34 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 34 are on station. Nothing is spawned: it is a status report from the roster table.
 
 ## The roster
 
@@ -247,6 +247,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `agent-expert` | Vision | agent-forge, mcp-builder, skill-creator, find-skills | full | design, build and debug AI agents and tool loops |
 | `cybersecurity` | Black Widow | semgrep, supply-chain-risk-auditor, graphify | no-edit (read + shell) | threat-model and audit for exploitable weaknesses |
 | `cyberagent` | Daredevil | owasp-top10, graphify | no-edit (read + shell) | run the independent OWASP audit and formal security report |
+| `cyberguy` | Kate Bishop | cyberguy-audit, differential-review, graphify | read-only (Read, Grep, Glob, self-spawn) | run zero-shell Regular/Janissaries/Basilica security audits |
 | `code-reviewer` | Hawkeye | diff-review-protocol, graphify | read-only | review diffs for correctness, security and regressions |
 | `debugger` | Wolverine | systematic-debugging, git-ops, windows-dev, graphify | full | reproduce, bisect and root-cause failures, then fix minimally |
 | `researcher` | Reed Richards | deep-research | read-only (web search/fetch) | deep web and docs research with sources |
@@ -260,10 +261,11 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `blender-artist` | Mysterio | blender, animation, web-3d | full | build 3D assets and animation script-first in Blender |
 | `doc-writer` | Captain America | notion-versions, docx, pdf, pptx, graphify | no-shell | write accurate READMEs, API references and changelogs |
 | `release-manager` | Black Panther | verification-before-completion, github-versions, git-ops, graphify | no-edit (read + shell) | own the pre-release gate and the GO/NO-GO call |
+| `frontend-guard` | Scarlet Witch | verification-before-completion, webapp-testing, web-design-guidelines, unslop, mobile-responsive, graphify | full | verify frontend build, runtime smoke, unslop and mobile reflow |
+| `backend-guard` | Luke Cage | verification-before-completion, graphify | full | verify backend tests, build, scratch-DB migrations and contracts |
+| `fullstack-guard` | Captain Marvel | verification-before-completion, webapp-testing, graphify | full | verify cross-boundary contracts and live E2E user journeys |
 | `cleaner` | DUM-E | cleaner, windows-dev | full | scan every drive, report reclaimable space, clean only what you confirm |
 | central AI | J.A.R.V.I.S. | every skill in the library | every tool in the session | orchestrate the roster and hold the channel |
-
-**Off the 29, still addressable:** `cyberguy` = **Kate Bishop** (`cyberguy-audit, differential-review, graphify`, read-only security auditor, `subagent`), plus the gates `frontend-guard` = **Scarlet Witch** (`verification-before-completion, webapp-testing, web-design-guidelines, unslop, mobile-responsive, graphify`), `backend-guard` = **Luke Cage** (`verification-before-completion, graphify`) and `fullstack-guard` = **Captain Marvel** (`verification-before-completion, webapp-testing, graphify`).
 
 ## Skills
 
@@ -451,7 +453,7 @@ Restart your agent after adding or renaming agents, skills or commands.
 X-agents/
 ├── README.md
 ├── LICENSE
-├── agents/          32 charters (28 roster + 3 gates + cyberguy)
+├── agents/          32 charters (all on roll call + Star-Lord + J.A.R.V.I.S.)
 ├── skills/          61 skill packs
 └── commands/        29 commands
 ```
