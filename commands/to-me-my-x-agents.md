@@ -4,9 +4,9 @@ description: "Roll call - every Stark Industries agent reports ready with its ar
 
 Roll call. $ARGUMENTS
 
-Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 35 on station. J.A.R.V.I.S. holding the channel.`
+Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 36 on station. J.A.R.V.I.S. holding the channel.`
 
-If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "Spider-Man and Ultron"), report only those and say how many of the 35 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
+If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "Spider-Man and Ultron"), report only those and say how many of the 36 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
 
 ## Arsenal
 
@@ -35,7 +35,8 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `qa-engineer` | Sentry | dogfood, exploratory-testing, bug-report-writer, graphify | no-edit (read + shell) |
 | `explore` (built-in) | Star-Lord | none | read-only search |
 | `reverse-engineer` | Taskmaster | reverse-engineer-anything + rea MCP (229 tools), dwarf-expert | full |
-| `ui-engineer` | Spider-Man | apple-design, animation, motion-craft, unslop, mobile-responsive, web-design-guidelines, agent-browser, graphify | full |
+| `ui-engineer` | Spider-Man | apple-design, animation, motion-craft, unslop, impeccable, design-system, mobile-responsive, web-design-guidelines, vercel-react-best-practices, agent-browser, graphify | full |
+| `ux-auditor` | Jean Grey | nielsen-usability-heuristics, ux-copy, accessibility, ui-ux-pro-max, web-design-guidelines, mobile-responsive, graphify | no-edit (read + shell) |
 | `mobile-engineer` | Ant-Man | expo-native-ui, expo-router, react-native-best-practices, animation, motion-craft, unslop, graphify | full |
 | `brand-designer` | Loki | canvas-design, impeccable, design-system | full |
 | `game-engineer` | Deadpool | game-development, graphify | full |

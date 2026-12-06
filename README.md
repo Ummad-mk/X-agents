@@ -29,7 +29,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **33 agent charters**, **76 skill packs** and **31 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+A portable team definition: **34 agent charters**, **80 skill packs** and **32 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
 
 What makes it different from a folder of prompts:
 
@@ -255,7 +255,8 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `qa-engineer` | Sentry | dogfood, exploratory-testing, bug-report-writer, graphify | no-edit (read + shell) | hunt runtime bugs and file reproducible QA reports without editing code |
 | `explore` (built-in) | Star-Lord | none | read-only search | map codebases fast: files, symbols, entry points |
 | `reverse-engineer` | Taskmaster | reverse-engineer-anything + rea MCP (229 tools), dwarf-expert | full | understand shipped apps and binaries without source |
-| `ui-engineer` | Spider-Man | apple-design, animation, motion-craft, unslop, mobile-responsive, web-design-guidelines, agent-browser, graphify | full | build and QA distinctive, accessible interfaces |
+| `ui-engineer` | Spider-Man | apple-design, animation, motion-craft, unslop, impeccable, design-system, mobile-responsive, web-design-guidelines, vercel-react-best-practices, agent-browser, graphify | full | build and QA distinctive, accessible interfaces |
+| `ux-auditor` | Jean Grey | nielsen-usability-heuristics, ux-copy, accessibility, ui-ux-pro-max, web-design-guidelines, mobile-responsive, graphify | no-edit (read + shell) | audit UX flows for friction, 1-tap ergonomics, clarity, and a11y without editing code |
 | `mobile-engineer` | Ant-Man | expo-native-ui, expo-router, react-native-best-practices, animation, motion-craft, unslop, graphify | full | build native-quality cross-platform apps, offline-first |
 | `brand-designer` | Loki | canvas-design, impeccable, design-system | full | build identity systems: logos, icons, colour, type |
 | `game-engineer` | Deadpool | game-development, graphify | full | build games that hit frame budgets and ship |
@@ -366,6 +367,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `/automation` | automation-engineer | Idempotent scripts, playbooks, scheduled jobs |
 | `/ml` | ml-engineer | AI/LLM feature work |
 | `/ui` | ui-engineer | Distinctive accessible interfaces |
+| `/ux` | ux-auditor | Read-only UX & 1-tap friction-reduction audit (`edit: deny`) |
 | `/mobile` | mobile-engineer | Mobile craft |
 | `/brand` | brand-designer | Identity system and exports |
 | `/game` | game-engineer | Game engineering |
@@ -462,9 +464,9 @@ Restart your agent after adding or renaming agents, skills or commands.
 X-agents/
 ├── README.md
 ├── LICENSE
-├── agents/          33 charters (all on roll call + Star-Lord + J.A.R.V.I.S.)
-├── skills/          76 skill packs
-└── commands/        31 commands
+├── agents/          34 charters (all on roll call + Star-Lord + J.A.R.V.I.S.)
+├── skills/          80 skill packs
+└── commands/        32 commands
 ```
 
 The roster table in `commands/to-me-my-x-agents.md` is the single source for the roll call. `AGENTS.md` (workspace instructions) is intentionally not part of this repo because it carries machine-specific paths and MCP configuration.

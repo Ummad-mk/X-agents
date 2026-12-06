@@ -43,6 +43,7 @@ Structure: **you → boss (decisions & verdicts) → manager (ordering & gates) 
 
 ### Review voices (read-only, advise the boss)
 - `code-reviewer` — diff risk heat-map, findings with file:line evidence.
+- `ux-auditor` (Jean Grey) — read-only UX & friction-reduction auditor (`nielsen-usability-heuristics`, `ux-copy`, `accessibility`, `ui-ux-pro-max`); prescribes 1-tap flows, smart defaults, copy, and a11y fixes (`edit: deny`).
 - `researcher` — web/docs research, triangulated and version-pinned.
 - `cybersecurity` — threat model + exploit-path audit (reports, never fixes).
 - `cyberagent` (Daredevil) — the independent audit stage: OWASP Top 10:2025 classified assessment and formal report with a pass/conditional/fail verdict; reports, never fixes.
@@ -80,6 +81,7 @@ Every agent has one lane. If a job touches two lanes, it is two jobs with a hand
 | Modules, components, functions, integrations | `modular-coder` (Iron Man) | API contract → Shuri; schema → Hulk; authored test suites → Cyclops |
 | API contracts, schemas, error taxonomy, auth requirements | `api-designer` (Shuri) | endpoint implementation → Iron Man; MCP tool servers → Vision |
 | Web frontend implementation, browser UI QA | `ui-engineer` (Spider-Man) | identity system → Loki; mobile apps → Ant-Man; React perf → Quicksilver |
+| Read-only UX, 1-tap ergonomics, friction, copy, a11y audit (`edit: deny`) | `ux-auditor` (Jean Grey) | UI implementation → Spider-Man; mobile implementation → Ant-Man; runtime bugs → Sentry |
 | Visual identity, colour/type, assets, brand rules | `brand-designer` (Loki) | UI implementation → Spider-Man; 3D → Mysterio |
 | ML models, training/inference, RAG, evals | `ml-engineer` (Doctor Strange) | schemas/pipelines → Hulk |
 | Schemas, migrations, indexes, data integrity | `data-engineer` (Hulk / Bruce Banner) | model training → Strange; destructive execution → approval |
