@@ -1,6 +1,6 @@
 # X-Agents
 
-A 29-agent development team that plugs into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
+A **35-agent development team** (37 on roll call with Star-Lord & J.A.R.V.I.S.), **86 skill packs**, and **33 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
 
 Plain Markdown charters, portable by design: the roles, callsigns, skills and roll-call rules are tool-agnostic, and the reference frontmatter maps to every major agent runner.
 
@@ -12,7 +12,9 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 - [Requirements](#requirements)
 - [Quick start](#quick-start)
 - [How it works](#how-it-works)
+- [Visual demonstration](#visual-demonstration)
 - [Portability](#portability)
+- [Compatibility & tested environments](#compatibility--tested-environments)
 - [Waking up an agent](#waking-up-an-agent)
 - [Roll call](#roll-call)
 - [The roster](#the-roster)
@@ -134,6 +136,17 @@ Permission actions: `shell`, `edit`, `subagent`, `read`, `glob`, `grep`, `webfet
 | `read-only` | read only (reviewers) |
 | `orchestrator` | full + may launch subagents |
 
+## Compatibility & tested environments
+
+| Platform / Environment | Status | Integration Path | Notes |
+| --- | --- | --- | --- |
+| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 35 agents, 86 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
+| **OpenCode** | Tested | `~/.config/opencode/` (`agents/`, `commands/`, `skills/`) | Native `mode`, `permissions`, `commands/`, and roll-call support |
+| **Claude Code** | Compatible | `.claude/agents/`, `.claude/commands/`, `.claude/skills/` | Map `permissions:` → `tools:` / `disallowedTools:` |
+| **Cursor / Codex / Cline** | Compatible | Rules / custom modes + skills | Uses `SKILL.md` standard and Markdown charters |
+| **Windows (PowerShell 5.1+)** | Tested | Native sync & `windows-dev` skill | Tested with `npx skills`, Git, and Antigravity/OpenCode sync |
+| **macOS / Linux (`bash`/`zsh`)** | Compatible | Standard POSIX copy to config dir | Portable Markdown + `SKILL.md` format |
+
 ### A skill is a folder
 
 `skills/<id>/SKILL.md` with frontmatter (`name`, `description`) and instructions. The description is what tells the model when to load it. Skills load on demand, so they cost context only when used.
@@ -149,6 +162,31 @@ subagent: true            # run in the background and report back
 
 Template. $ARGUMENTS is replaced with what the user typed.
 ```
+
+## Visual demonstration
+
+How **J.A.R.V.I.S.** (router) and **Nick Fury** (`boss`) orchestrate a multi-stream feature from request to release without letting any agent approve its own work:
+
+```mermaid
+flowchart LR
+    U["User Goal / Command"] --> J["J.A.R.V.I.S. (Triage)"]
+    J -->|"Single-lane"| S["Direct Specialist"]
+    J -->|"Multi-stream"| NF["Nick Fury (boss)"]
+    NF -->|"Strict order"| PP["Pepper Potts (manager)"]
+    NF -->|"Design & Contracts"| D["Thor / Shuri / Hulk"]
+    PP -->|"Parallel Builders"| B["Iron Man · Spider-Man · Ant-Man"]
+    B -->|"Independent Audits (edit: deny)"| A["Hawkeye · Daredevil · Jean Grey · Sentry · Thanos"]
+    A -->|"Release Gates"| G["Scarlet Witch · Luke Cage · Captain Marvel"]
+    G -->|"GO / NO-GO"| BP["Black Panther (release-manager)"]
+    BP -->|"Deploy"| R["Rocket Raccoon (devops)"]
+```
+
+**Example end-to-end trace (`/boss Build & ship a 1-click checkout flow`):**
+1. **Triage (`J.A.R.V.I.S.`):** Multi-stream task → hands off to **Nick Fury (`boss`)**; loads lessons via **Ultron (`self-improving-agent`)**.
+2. **Contract & Schema (parallel):** **Shuri (`api-designer`)** drafts the OpenAPI contract while **Hulk (`data-engineer`)** writes the expand→migrate→contract SQL migration.
+3. **Build & Tests (`Pepper Potts`):** **Iron Man (`modular-coder`)** implements backend endpoints, **Spider-Man (`ui-engineer`)** builds the UI, and **Cyclops (`test-writer`)** writes Vitest/Playwright tests.
+4. **Independent Audits (parallel, `edit: deny`):** **Jean Grey (`ux-auditor`)** verifies 1-tap ergonomics, **Sentry (`qa-engineer`)** fuzzes runtime edges, **Daredevil (`cyberagent`)** runs OWASP Top 10 checks, and **Hawkeye (`code-reviewer`)** reviews the diff.
+5. **Release Gate:** **Captain Marvel (`fullstack-guard`)** verifies live E2E, **Black Panther (`release-manager`)** issues `GO`, and **Rocket Raccoon (`devops`)** prepares the deploy + rollback plan.
 
 ## Portability
 
@@ -226,7 +264,7 @@ or the slash command:
 /to-me-my-x-agents Spider-Man and Ultron
 ```
 
-The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 35 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 35 are on station. Nothing is spawned: it is a status report from the roster table.
+The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 37 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 37 are on station. Nothing is spawned: it is a status report from the roster table.
 
 ## The roster
 
