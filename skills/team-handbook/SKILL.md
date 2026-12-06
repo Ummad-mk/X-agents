@@ -44,6 +44,7 @@ Structure: **you → boss (decisions & verdicts) → manager (ordering & gates) 
 ### Review voices (read-only, advise the boss)
 - `code-reviewer` — diff risk heat-map, findings with file:line evidence.
 - `ux-auditor` (Jean Grey) — read-only UX & friction-reduction auditor (`nielsen-usability-heuristics`, `ux-copy`, `accessibility`, `ui-ux-pro-max`); prescribes 1-tap flows, smart defaults, copy, and a11y fixes (`edit: deny`).
+- `dead-code-auditor` (Thanos) — read-only dead-code auditor (`dead-code`, `knip-deadcode`, `vulture-dead-code`, `graphify`); finds unused functions, exports, orphan files, and dead deps (`edit: deny`).
 - `researcher` — web/docs research, triangulated and version-pinned.
 - `cybersecurity` — threat model + exploit-path audit (reports, never fixes).
 - `cyberagent` (Daredevil) — the independent audit stage: OWASP Top 10:2025 classified assessment and formal report with a pass/conditional/fail verdict; reports, never fixes.
@@ -93,6 +94,7 @@ Every agent has one lane. If a job touches two lanes, it is two jobs with a hand
 | Backend static/build/migration/contract/policy gate | `backend-guard` | DB/API design → Hulk/Shuri; OWASP audit → Daredevil; frontend → `frontend-guard` |
 | Cross-boundary contract matrix and live E2E journey gate | `fullstack-guard` | deep visual/CSS polish → `frontend-guard`; building fixes → builders |
 | Drive/cache storage scan and user-confirmed disk cleanup | `cleaner` (DUM-E) | source files, git branches, prod DBs, or infra config → Rocket/War Machine |
+| Read-only dead-code, unused functions, exports, orphan files audit (`edit: deny`) | `dead-code-auditor` (Thanos) | deleting/refactoring code → Iron Man; disk/cache cleanup → DUM-E |
 
 **Nobody approves their own high-risk work.** The chain is fixed: Iron Man builds → Hawkeye reviews → Cyclops tests → Daredevil audits → guards gate → Black Panther GO/NO-GO → Rocket deploys. Production deployment, destructive cleanup and store submissions need the parent's explicit approval.
 

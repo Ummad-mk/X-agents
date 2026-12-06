@@ -29,7 +29,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **34 agent charters**, **80 skill packs** and **32 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+A portable team definition: **35 agent charters**, **83 skill packs** and **33 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
 
 What makes it different from a folder of prompts:
 
@@ -267,6 +267,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `backend-guard` | Luke Cage | verification-before-completion, graphify | full | verify backend tests, build, scratch-DB migrations and contracts |
 | `fullstack-guard` | Captain Marvel | verification-before-completion, webapp-testing, graphify | full | verify cross-boundary contracts and live E2E user journeys |
 | `cleaner` | DUM-E | cleaner, windows-dev | full | scan every drive, report reclaimable space, clean only what you confirm |
+| `dead-code-auditor` | Thanos | dead-code, knip-deadcode, vulture-dead-code, graphify | no-edit (read + shell) | find unused functions, orphan files, dead exports, and unused deps without editing code |
 | central AI | J.A.R.V.I.S. | every skill in the library | every tool in the session | orchestrate the roster and hold the channel |
 
 ## Skills
@@ -356,6 +357,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `/scout` | — | Read-only reconnaissance & audit across any subagent or target (never edits code) |
 | `/tests` | test-writer | Adversarial behaviour-pinning suites |
 | `/qa` | qa-engineer | Exploratory runtime QA and bug hunting (`edit: deny`) |
+| `/prune` | dead-code-auditor | Read-only dead-code & unused-function audit (`edit: deny`) |
 | `/debug` | debugger | Reproduce, root-cause, minimal fix |
 | `/perf` | performance-engineer | Measure, profile, fix, prove the delta |
 | `/modular` | modular-coder | Maximally modular build or refactor |
@@ -464,9 +466,9 @@ Restart your agent after adding or renaming agents, skills or commands.
 X-agents/
 ├── README.md
 ├── LICENSE
-├── agents/          34 charters (all on roll call + Star-Lord + J.A.R.V.I.S.)
-├── skills/          80 skill packs
-└── commands/        32 commands
+├── agents/          35 charters (all on roll call + Star-Lord + J.A.R.V.I.S.)
+├── skills/          83 skill packs
+└── commands/        33 commands
 ```
 
 The roster table in `commands/to-me-my-x-agents.md` is the single source for the roll call. `AGENTS.md` (workspace instructions) is intentionally not part of this repo because it carries machine-specific paths and MCP configuration.
