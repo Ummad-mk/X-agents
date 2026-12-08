@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Reproduce, root-cause, minimal fix (debugger)"
 agent: debugger
 subagent: true

@@ -1,0 +1,22 @@
+# OS & editor junk
+desktop.ini
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node / JS
+node_modules/
+.npm/
+
+# Local agent / IDE state
+.idea/
+.vscode/
+.opencode/

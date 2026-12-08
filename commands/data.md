@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Schema, migrations, seeds (data-engineer)"
 agent: data-engineer
 subagent: true

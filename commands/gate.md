@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Nothing-broken gate for the current change (fullstack-guard)"
 agent: fullstack-guard
 subagent: true

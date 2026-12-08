@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Source-verified documentation (doc-writer)"
 agent: doc-writer
 subagent: true

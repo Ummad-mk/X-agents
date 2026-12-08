@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Game engineering (game-engineer)"
 agent: game-engineer
 subagent: true

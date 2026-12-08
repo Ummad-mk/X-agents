@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Release gate - version, changelog, GO/NO-GO (release-manager)"
 agent: release-manager
 subagent: true

@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Measure, profile, fix, prove the delta (performance-engineer)"
 agent: performance-engineer
 subagent: true

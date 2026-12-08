@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Mobile craft (mobile-engineer)"
 agent: mobile-engineer
 subagent: true
