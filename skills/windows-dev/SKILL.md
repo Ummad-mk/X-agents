@@ -1,6 +1,6 @@
 ---
 name: windows-dev
-description: Survival rules for agents working on Windows and PowerShell — shell syntax differences, paths, line endings, process file locks, exit codes, and spawn quirks that break Linux-minded commands. Use when running any shell command on this machine, when writing scripts that will execute on win32, when configuring tools that spawn child processes (MCP servers, npx, npm), or when a Windows-specific error appears.
+description: "Windows and PowerShell survival rules: shell syntax, paths, line endings, file locks, exit codes, and child processes."
 ---
 
 # Windows / PowerShell Dev Rules
@@ -17,7 +17,7 @@ Battle-tested on win32. Append-only: each new verified quirk becomes a new bulle
 
 ## Paths, files, line endings
 - Backslash paths: `C:\Users\...` — quote any path with spaces; prefer `Join-Path` in scripts.
-- Never hardcode `/tmp`. The approved temp dir here is `%LOCALAPPDATA%\Temp` (`C:\Users\Thinkbook\AppData\Local\Temp`).
+- Never hardcode `/tmp`. The approved temp dir here is `%LOCALAPPDATA%\Temp` (`C:\Users\<user>\AppData\Local\Temp`).
 - CRLF vs LF: files often have CRLF. When editing, preserve exactly; when generating scripts, remember PS reads CRLF fine, bash does not.
 - Case-insensitive filesystem: `README.md` and `readme.md` collide — globbing with the wrong case still matches, which can mask typos.
 - Windows locks open files: a rebuild or delete fails while a dev server/test/process holds a handle. "File in use" = find and stop the holder first; never just retry in a loop.
@@ -28,7 +28,7 @@ Battle-tested on win32. Append-only: each new verified quirk becomes a new bulle
 - Long-running servers: run them as background tasks; foreground timeouts kill them mid-flight.
 - Execution policy can block scripts: run via `pwsh -File` / `powershell -ExecutionPolicy Bypass -File` rather than editing policy.
 - Symlinks need admin or Developer Mode; shebang lines don't work — call interpreters explicitly (`node script.js`, never `./script`).
-- npm globals live in `%APPDATA%\npm` (`C:\Users\Thinkbook\AppData\Roaming\npm`) — `.ps1`/`.cmd` shims there; that dir is on PATH.
+- npm globals live in `%APPDATA%\npm` (`C:\Users\<user>\AppData\Roaming\npm`) — `.ps1`/`.cmd` shims there; that dir is on PATH.
 
 ## Judgments
 - Verify assumptions by running the smallest probe command first; translate bash idioms mentally before pasting them.

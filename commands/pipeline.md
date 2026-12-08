@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Strict ordered multi-agent execution via manager"
 agent: manager
 subagent: true

@@ -1,6 +1,6 @@
 ---
 name: co-work
-description: Concurrency protocol for multiple OpenCode sessions/agents working in the SAME project at the same time — claim-before-edit registry with heartbeats, overlap detection, stale-claim takeover, and git worktree isolation for parallel streams. Use before editing files in any project, before launching parallel agents or streams, whenever concurrent sessions might overlap each other, when creating or merging worktrees, or when symptoms like disappearing changes, reverting files, or "file in use" errors appear.
+description: "Multi-session concurrency protocol: claim-before-edit registry, heartbeats, overlap detection, and git worktree isolation."
 ---
 
 # Co-Work — cross-session concurrency protocol

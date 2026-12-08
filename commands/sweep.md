@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Sweep this session errors into the memory log (CAPTURE mode)"
 agent: self-improving-agent
 subagent: true

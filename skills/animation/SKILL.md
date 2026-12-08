@@ -1,6 +1,6 @@
 ---
 name: animation
-description: Motion design system — vocabulary, timings, easings, and recipes for macro animations (entrances, transitions, choreography) and micro animations (press feedback, hovers, toasts, loaders) across platforms (CSS/JS, React, SwiftUI, Android). Use when adding or reviewing any UI motion — entrance animations, transitions, hover/press states, skeletons, toasts, sheets, page loads — or fixing janky/toy-feeling animation.
+description: "Motion design system with timing tiers, easings, and recipes for macro and micro UI animations across platforms."
 ---
 
 # Animation — macro & micro motion system

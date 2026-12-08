@@ -1,6 +1,6 @@
 ---
 name: owasp-top10
-description: OWASP Top 10:2025 risk taxonomy as an operating checklist for security audits and code review — the ten critical web application security risks with their 2021 mapping, common weakness patterns, and prevention notes. Use when auditing, threat-modeling, or reviewing any code/config for security, when classifying findings by OWASP category, or when a task mentions OWASP, Top 10, appsec, or vulnerability triage.
+description: "OWASP Top 10:2025 security audit checklist with 2021 mappings, weakness patterns, and remediation notes."
 ---
 
 # OWASP Top 10:2025 — audit taxonomy

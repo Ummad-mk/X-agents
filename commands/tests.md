@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Adversarial behavior-pinning suites (test-writer)"
 agent: test-writer
 subagent: true

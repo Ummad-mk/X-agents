@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Ruthless read-only code review (code-reviewer)"
 agent: code-reviewer
 subagent: true

@@ -1,6 +1,6 @@
 ---
 name: agent-forge
-description: Design, build, debug, and improve AI agents with precision, including Hermes-style tool-calling agents. Use this skill whenever the user mentions building an agent, improving an agent, system prompts for agents, tool or function-calling schemas, agent loops, multi-agent setups, agent memory, agent evals, Hermes / Nous Research models, ChatML tool calling, or says an agent is unreliable, loops, hallucinates tool calls, picks the wrong tool, or ignores instructions. Also use it when turning a vague idea ("make me an agent that does X") into a working, tested agent, even if the user never says the word "skill".
+description: "Design, build, debug, and eval AI agents, tool schemas, agent loops, and Hermes/ChatML tool calling."
 ---
 
 # Agent Forge

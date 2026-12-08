@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Infrastructure, CI/CD, deploys (devops)"
 agent: devops
 subagent: true

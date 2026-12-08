@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Get matching lessons and PROVEN FIXes for a task (RECALL mode)"
 agent: self-improving-agent
 subagent: true

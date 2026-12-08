@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Web/docs research (researcher)"
 agent: researcher
 subagent: true

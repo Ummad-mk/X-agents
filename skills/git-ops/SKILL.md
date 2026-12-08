@@ -1,6 +1,6 @@
 ---
 name: git-ops
-description: Git discipline that agents follow universally — conflict-resolution protocol, safe rebase/recovery rules, checkpoint-before-destructive, commit hygiene, and forbidden commands. Use before any git operation (commits, merges, rebase, reset, checkout, push, pull), when resolving merge conflicts, when recovering from a broken working tree or failed operation, when creating branches or tags, or before any history-modifying operation.
+description: "Universal Git discipline: conflict-resolution protocol, safe rebase/recovery, checkpoints, and commit hygiene."
 ---
 
 # Git Ops — the discipline every git command follows

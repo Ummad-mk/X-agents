@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Run a goal through the boss - full orchestration until DELIVERED"
 agent: boss
 ---
