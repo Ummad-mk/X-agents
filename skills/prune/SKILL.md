@@ -1,11 +1,11 @@
 ---
 name: prune
-description: "Read-only dead-code and unused-function audit via Thanos (dead-code-auditor) — never edits or deletes code."
+description: "Read-only dead-code and unused-function audit via GHOST (dead-code-auditor) — never edits or deletes code."
 ---
 
 # Dead Code Audit (`/prune`)
 
-Delegate a strict **read-only** dead-code sweep (`edit: deny`) to `dead-code-auditor` (Thanos).
+Delegate a strict **read-only** dead-code sweep (`edit: deny`) to `dead-code-auditor` (GHOST).
 
 1. **Unused symbols:** Find unused functions, classes, methods, and unreachable branches.
 2. **Orphans & deps:** Find unreferenced exports, orphan files, and unused package dependencies.

@@ -1,6 +1,6 @@
 ---
 name: cyberguy-audit
-description: Deep read-only security audit playbook for cyberguy (Kate Bishop) — Regular (L1), Janissaries (L2), and Basilica swarm (L3) checks, report templates, and CVSS/CWE ratings.
+description: Deep read-only security audit playbook for cyberguy (BASIL) — Regular (L1), Janissaries (L2), and Basilica swarm (L3) checks, report templates, and CVSS/CWE ratings.
 ---
 
 # CyberGuy Audit Playbook

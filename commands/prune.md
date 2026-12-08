@@ -1,5 +1,5 @@
 ---
-description: Read-only dead-code and unused-function audit (dead-code-auditor / Thanos)
+description: Read-only dead-code and unused-function audit (dead-code-auditor / GHOST)
 agent: dead-code-auditor
 subagent: true
 ---

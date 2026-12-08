@@ -1,6 +1,6 @@
 # X-Agents
 
-A **36-agent development team** (38 on roll call with Star-Lord & J.A.R.V.I.S.), **87 skill packs**, and **34 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
+A **36-agent development team** (38 on roll call with RADAR & CORE), **87 skill packs**, and **34 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
 
 Plain Markdown charters, portable by design: the roles, callsigns, skills and roll-call rules are tool-agnostic, and the reference frontmatter maps to every major agent runner.
 
@@ -31,7 +31,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **36 agent charters**, **87 skill packs** and **34 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+A portable team definition: **36 agent charters**, **87 skill packs** and **34 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`PIXEL`).
 
 What makes it different from a folder of prompts:
 
@@ -109,7 +109,7 @@ permissions:              # ordered rules, last match wins
     effect: deny
 ---
 
-**Callsign: Spider-Man.** ...
+**Callsign: PIXEL.** ...
 
 The system prompt: role, standards, method, report format.
 ```
@@ -165,28 +165,77 @@ Template. $ARGUMENTS is replaced with what the user typed.
 
 ## Visual demonstration
 
-How **J.A.R.V.I.S.** (router) and **Nick Fury** (`boss`) orchestrate a multi-stream feature from request to release without letting any agent approve its own work:
+How **CORE** (router) and **AEGIS** (`boss`) orchestrate a multi-stream feature from request to release without letting any agent approve its own work:
 
 ```mermaid
 flowchart LR
-    U["User Goal / Command"] --> J["J.A.R.V.I.S. (Triage)"]
+    U["User Goal / Command"] --> J["CORE (Triage)"]
     J -->|"Single-lane"| S["Direct Specialist"]
-    J -->|"Multi-stream"| NF["Nick Fury (boss)"]
-    NF -->|"Strict order"| PP["Pepper Potts (manager)"]
-    NF -->|"Design & Contracts"| D["Thor / Shuri / Hulk"]
-    PP -->|"Parallel Builders"| B["Iron Man · Spider-Man · Ant-Man"]
-    B -->|"Independent Audits (edit: deny)"| A["Hawkeye · Daredevil · Jean Grey · Sentry · Thanos"]
-    A -->|"Release Gates"| G["Scarlet Witch · Luke Cage · Captain Marvel"]
-    G -->|"GO / NO-GO"| BP["Black Panther (release-manager)"]
-    BP -->|"Deploy"| R["Rocket Raccoon (devops)"]
+    J -->|"Multi-stream"| NF["AEGIS (boss)"]
+    NF -->|"Strict order"| PP["PIVOT (manager)"]
+    NF -->|"Design & Contracts"| D["ATLAS / APEX / DATUM"]
+    PP -->|"Parallel Builders"| B["FORGE · PIXEL · NOVA"]
+    B -->|"Independent Audits (edit: deny)"| A["SAGE · GAUNT · SENSE · SCOUT · GHOST"]
+    A -->|"Release Gates"| G["GUARD · BOLT · UNIFY"]
+    G -->|"GO / NO-GO"| BP["LIFT (release-manager)"]
+    BP -->|"Deploy"| R["RACK (devops)"]
 ```
 
 **Example end-to-end trace (`/boss Build & ship a 1-click checkout flow`):**
-1. **Triage (`J.A.R.V.I.S.`):** Multi-stream task → hands off to **Nick Fury (`boss`)**; loads lessons via **Ultron (`self-improving-agent`)**.
-2. **Contract & Schema (parallel):** **Shuri (`api-designer`)** drafts the OpenAPI contract while **Hulk (`data-engineer`)** writes the expand→migrate→contract SQL migration.
-3. **Build & Tests (`Pepper Potts`):** **Iron Man (`modular-coder`)** implements backend endpoints, **Spider-Man (`ui-engineer`)** builds the UI, and **Cyclops (`test-writer`)** writes Vitest/Playwright tests.
-4. **Independent Audits (parallel, `edit: deny`):** **Jean Grey (`ux-auditor`)** verifies 1-tap ergonomics, **Sentry (`qa-engineer`)** fuzzes runtime edges, **Daredevil (`cyberagent`)** runs OWASP Top 10 checks, and **Hawkeye (`code-reviewer`)** reviews the diff.
-5. **Release Gate:** **Captain Marvel (`fullstack-guard`)** verifies live E2E, **Black Panther (`release-manager`)** issues `GO`, and **Rocket Raccoon (`devops`)** prepares the deploy + rollback plan.
+1. **Triage (`CORE`):** Multi-stream task → hands off to **AEGIS (`boss`)**; loads lessons via **MEMO (`self-improving-agent`)**.
+2. **Contract & Schema (parallel):** **APEX (`api-designer`)** drafts the OpenAPI contract while **DATUM (`data-engineer`)** writes the expand→migrate→contract SQL migration.
+3. **Build & Tests (`PIVOT`):** **FORGE (`modular-coder`)** implements backend endpoints, **PIXEL (`ui-engineer`)** builds the UI, and **PROBE (`test-writer`)** writes Vitest/Playwright tests.
+4. **Independent Audits (parallel, `edit: deny`):** **SENSE (`ux-auditor`)** verifies 1-tap ergonomics, **SCOUT (`qa-engineer`)** fuzzes runtime edges, **GAUNT (`cyberagent`)** runs OWASP Top 10 checks, and **SAGE (`code-reviewer`)** reviews the diff.
+5. **Release Gate:** **UNIFY (`fullstack-guard`)** verifies live E2E, **LIFT (`release-manager`)** issues `GO`, and **RACK (`devops`)** prepares the deploy + rollback plan.
+
+## Architecture & identity boundaries
+
+- **X-Agents:** The AI workforce registry — defines the 36 specialist charters (+ built-in `RADAR` and central host `CORE`), their callsigns, acronym expansions, capabilities, tools, permissions, and personalities.
+- **NOX:** The deterministic orchestration engine — controls task decomposition, scheduling, dependencies, execution state, resource allocation, verification, retries, and merging. Agent personalities never determine execution order, override permissions, bypass verification, or approve their own work.
+- **CORE:** The central X-Agents host identity (`Central Operations & Reasoning Entity`) — routes requests to the right specialist and holds the channel without duplicating NOX's deterministic engine responsibilities.
+
+### Callsign expansions & archetypes
+
+| Callsign | Expansion | Archetype | Agent ID |
+| --- | --- | --- | --- |
+| `AEGIS` | Autonomous Executive Guidance & Intelligence System | The Commander | `boss` |
+| `PIVOT` | Project Intelligence, Velocity & Organisation Terminal | The Chief of Staff | `manager` |
+| `MEMO` | Memory Evolution & Monitoring Operator | The Historian | `self-improving-agent` |
+| `FORGE` | Framework for Optimised Reasoning & Generated Engineering | The Master Engineer | `modular-coder` |
+| `APEX` | API Planning & Engineering eXpert | The Contract Specialist | `api-designer` |
+| `DATUM` | Data Analysis, Transformation & Understanding Machine | The Evidence Specialist | `data-engineer` |
+| `RACK` | Resource Administration & Configuration Keeper | The Infrastructure Veteran | `devops` |
+| `ECHO` | Emergency Coordination & Health Observer | The Calm Firefighter | `sre-engineer` |
+| `ATLAS` | Architecture, Technology & Logic Analysis System | The Systems Thinker | `systems-engineer` |
+| `AUTO` | Automated Utility & Task Operator | The Lazy Genius | `automation-engineer` |
+| `VOLT` | Velocity Optimisation & Latency Tuning | The Speed Demon | `performance-engineer` |
+| `NEURA` | Neural Exploration & Understanding Research Assistant | The Scientist | `ml-engineer` |
+| `MAVEN` | Multi-Agent Vision & Engineering Navigator | The Strategist | `agent-expert` |
+| `LOCK` | Logical Operations & Cybersecurity Keeper | The Security Guardian | `cybersecurity` |
+| `GAUNT` | Guided Adversarial & Network Threat-hunter | The Hunter | `cyberagent` |
+| `BASIL` | Behaviour Analysis & Security Investigation Logic | The Quiet Investigator | `cyberguy` |
+| `SAGE` | Software Analysis & Guidance Engine | The Critic | `code-reviewer` |
+| `BUGSY` | Bug Understanding & Guided Systems Investigator | The Detective | `debugger` |
+| `ORBIT` | Organised Research & Background Intelligence Tracker | The Explorer | `researcher` |
+| `PROBE` | Programmatic Reasoning & Objective-Based Examiner | The Interrogator | `test-writer` |
+| `SCOUT` | Software Compliance & Operational User Tester | The Field Tester | `qa-engineer` |
+| `RADAR` | Research, Discovery & Reconnaissance Assistant | The Adventurer | `explore` (built-in) |
+| `RECON` | Reverse Engineering & Code Observation Network | The Forensic Analyst | `reverse-engineer` |
+| `PIXEL` | Presentation Interface eXecution & Experience Logic | The Visual Perfectionist | `ui-engineer` |
+| `SENSE` | Systematic Experience Navigation & Satisfaction Evaluator | The Empath | `ux-auditor` |
+| `NOVA` | Native Operations & Versatile Applications | The Innovator | `mobile-engineer` |
+| `ICON` | Identity, Creativity & Originality Network | The Creative Diva | `brand-designer` |
+| `QUEST` | Quality-driven Engineering & Systematic Technology | The Player | `game-engineer` |
+| `POLY` | Procedural Object & Lighting Yielder | The Eccentric Artist | `blender-artist` |
+| `INK` | Intelligent Narrative & Knowledgekeeper | The Storyteller | `doc-writer` |
+| `PATH` | Personal Advancement & Trajectory Helper | The Mentor | `career-strategist` |
+| `LIFT` | Launch Intelligence & Flow Terminal | The Mission Controller | `release-manager` |
+| `GUARD` | Graphical User-interface Assurance & Reliability Defender | The Protector | `frontend-guard` |
+| `BOLT` | Backend Operations & Logic Trustee | The Silent Protector | `backend-guard` |
+| `UNIFY` | Unified Network & Interface Fidelity | The Diplomat | `fullstack-guard` |
+| `DUM-E` | Intentionally preserved legacy callsign | The Lovable Chaos Machine | `cleaner` |
+| `GHOST` | Ghost-code Hunting & Observation System Tracker | The Forensic Undertaker | `dead-code-auditor` |
+| `CORE` | Central Operations & Reasoning Entity | The Sophisticated Host | central AI |
 
 ## Portability
 
@@ -231,11 +280,11 @@ A callsign or ID is a **direct call to that one agent** — nobody else answers.
 ```text
 you:   spider-man
 
-agent: Hello, I am Spider-Man, your ui-engineer.
+agent: Hello, I am PIXEL, your ui-engineer.
 
 | Field | Value |
 | --- | --- |
-| Callsign | Spider-Man |
+| Callsign | PIXEL |
 | Agent | ui-engineer |
 | Skills | apple-design, animation, motion-craft, unslop, impeccable, design-system, mobile-responsive, web-design-guidelines, vercel-react-best-practices, agent-browser, graphify |
 | Tools | full |
@@ -261,53 +310,53 @@ or the slash command:
 ```text
 /to-me-my-x-agents
 /to-me-my-x-agents builders
-/to-me-my-x-agents Spider-Man and Ultron
+/to-me-my-x-agents PIXEL and MEMO
 ```
 
-The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 38 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 38 are on station. Nothing is spawned: it is a status report from the roster table.
+The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 38 on station. CORE holding the channel.` Narrowed calls report only the named agents and how many of the 38 are on station. Nothing is spawned: it is a status report from the roster table.
 
 ## The roster
 
 | Agent | Callsign | Skills | Tools | Can do |
 | --- | --- | --- | --- | --- |
-| `boss` | Nick Fury | team-handbook, brainstorming, git-ops, graphify | orchestrator (full + spawn) | run the whole job: plan, delegate, verify, deliver |
-| `manager` | Pepper Potts | co-work, team-handbook, graphify | orchestrator (full + spawn) | run multi-agent chains in strict order with gates |
-| `self-improving-agent` | Ultron | none (lessons log) | no-shell | remember: recall lessons and capture every error and correction |
-| `modular-coder` | Iron Man | clean-code, verification-before-completion, git-ops, windows-dev, graphify | full | write and refactor modular, maintainable code |
-| `api-designer` | Shuri | openapi-contract-design, api-design-principles, graphql-schema, graphify | full | design API contracts as specs before code exists |
-| `data-engineer` | Bruce Banner (Hulk) | supabase-postgres-best-practices, prisma-database-setup, graphify | full | design schemas, safe migrations and indexes from evidence |
-| `devops` | Rocket Raccoon | containerization, ci-pipelines, infrastructure-as-code, kubernetes-operations, git-ops, windows-dev, graphify | full | build reproducible Docker, CI/CD and deploy config |
-| `sre-engineer` | E.D.I.T.H. | observability, distributed-tracing, slo-definition, incident-response, graphify | full | instrument telemetry, define SLOs and run incident triage |
-| `systems-engineer` | Thor | systems-architecture, cloud-architecture, well-architected-review, scalability-design, c4-architecture, graphify | full | design architecture, boundaries, tech choices and ADRs |
-| `automation-engineer` | War Machine | automation-playbooks, windows-dev, git-ops | full | build reusable, idempotent scripts, playbooks and scheduled jobs |
-| `performance-engineer` | Quicksilver | profiling, vercel-react-best-practices, graphify | full | measure and kill latency, memory and build bottlenecks |
-| `ml-engineer` | Doctor Strange | llm-evals-and-rag, agent-forge, arize-prompt-optimization, graphify | full | ship LLM features with evals, structured output and RAG |
-| `agent-expert` | Vision | agent-forge, mcp-builder, skill-creator, find-skills | full | design, build and debug AI agents and tool loops |
-| `cybersecurity` | Black Widow | semgrep, supply-chain-risk-auditor, api-security-testing, graphify | no-edit (read + shell) | threat-model and audit for exploitable weaknesses |
-| `cyberagent` | Daredevil | owasp-top10, api-security-testing, graphify | no-edit (read + shell) | run the independent OWASP audit and formal security report |
-| `cyberguy` | Kate Bishop | cyberguy-audit, differential-review, graphify | read-only (Read, Grep, Glob, self-spawn) | run zero-shell Regular/Janissaries/Basilica security audits |
-| `code-reviewer` | Hawkeye | diff-review-protocol, differential-review, clean-code, graphify | read-only | review diffs for correctness, security and regressions |
-| `debugger` | Wolverine | systematic-debugging, verification-before-completion, git-ops, windows-dev, graphify | full | reproduce, bisect and root-cause failures, then fix minimally |
-| `researcher` | Reed Richards | deep-research | read-only (web search/fetch) | deep web and docs research with sources |
-| `test-writer` | Cyclops | test-driven-development, webapp-testing, playwright-best-practices, vitest, pytest-coverage, graphify | full | write adversarial test suites that pin behaviour |
-| `qa-engineer` | Sentry | dogfood, exploratory-testing, bug-report-writer, playwright-best-practices, api-security-testing, graphify | no-edit (read + shell) | hunt runtime bugs and file reproducible QA reports without editing code |
-| `explore` (built-in) | Star-Lord | none | read-only search | map codebases fast: files, symbols, entry points |
-| `reverse-engineer` | Taskmaster | reverse-engineer-anything + rea MCP (229 tools), dwarf-expert | full | understand shipped apps and binaries without source |
-| `ui-engineer` | Spider-Man | apple-design, animation, motion-craft, unslop, impeccable, design-system, mobile-responsive, web-design-guidelines, vercel-react-best-practices, agent-browser, graphify | full | build and QA distinctive, accessible interfaces |
-| `ux-auditor` | Jean Grey | nielsen-usability-heuristics, ux-copy, accessibility, ui-ux-pro-max, web-design-guidelines, mobile-responsive, graphify | no-edit (read + shell) | audit UX flows for friction, 1-tap ergonomics, clarity, and a11y without editing code |
-| `mobile-engineer` | Ant-Man | expo-native-ui, expo-router, react-native-best-practices, animation, motion-craft, unslop, graphify | full | build native-quality cross-platform apps, offline-first |
-| `brand-designer` | Loki | canvas-design, impeccable, design-system | full | build identity systems: logos, icons, colour, type |
-| `game-engineer` | Deadpool | game-development, web-3d, graphify | full | build games that hit frame budgets and ship |
-| `blender-artist` | Mysterio | blender, animation, web-3d | full | build 3D assets and animation script-first in Blender |
-| `doc-writer` | Captain America | notion-versions, docx, pdf, pptx, graphify | no-shell | write accurate READMEs, API references and changelogs |
-| `career-strategist` | Professor X | career-ops, deep-research, docx, pdf | full | evaluate job offers/JDs, tailor CVs/PDFs, scan portals, track pipelines, and prep interviews |
-| `release-manager` | Black Panther | verification-before-completion, github-versions, git-ops, graphify | no-edit (read + shell) | own the pre-release gate and the GO/NO-GO call |
-| `frontend-guard` | Scarlet Witch | verification-before-completion, webapp-testing, playwright-best-practices, web-design-guidelines, unslop, mobile-responsive, graphify | full | verify frontend build, runtime smoke, unslop and mobile reflow |
-| `backend-guard` | Luke Cage | verification-before-completion, graphify | full | verify backend tests, build, scratch-DB migrations and contracts |
-| `fullstack-guard` | Captain Marvel | verification-before-completion, webapp-testing, playwright-best-practices, unslop, mobile-responsive, web-design-guidelines, graphify | full | verify cross-boundary contracts and live E2E user journeys |
+| `boss` | AEGIS | team-handbook, brainstorming, git-ops, graphify | orchestrator (full + spawn) | run the whole job: plan, delegate, verify, deliver |
+| `manager` | PIVOT | co-work, team-handbook, graphify | orchestrator (full + spawn) | run multi-agent chains in strict order with gates |
+| `self-improving-agent` | MEMO | none (lessons log) | no-shell | remember: recall lessons and capture every error and correction |
+| `modular-coder` | FORGE | clean-code, verification-before-completion, git-ops, windows-dev, graphify | full | write and refactor modular, maintainable code |
+| `api-designer` | APEX | openapi-contract-design, api-design-principles, graphql-schema, graphify | full | design API contracts as specs before code exists |
+| `data-engineer` | DATUM | supabase-postgres-best-practices, prisma-database-setup, graphify | full | design schemas, safe migrations and indexes from evidence |
+| `devops` | RACK | containerization, ci-pipelines, infrastructure-as-code, kubernetes-operations, git-ops, windows-dev, graphify | full | build reproducible Docker, CI/CD and deploy config |
+| `sre-engineer` | ECHO | observability, distributed-tracing, slo-definition, incident-response, graphify | full | instrument telemetry, define SLOs and run incident triage |
+| `systems-engineer` | ATLAS | systems-architecture, cloud-architecture, well-architected-review, scalability-design, c4-architecture, graphify | full | design architecture, boundaries, tech choices and ADRs |
+| `automation-engineer` | AUTO | automation-playbooks, windows-dev, git-ops | full | build reusable, idempotent scripts, playbooks and scheduled jobs |
+| `performance-engineer` | VOLT | profiling, vercel-react-best-practices, graphify | full | measure and kill latency, memory and build bottlenecks |
+| `ml-engineer` | NEURA | llm-evals-and-rag, agent-forge, arize-prompt-optimization, graphify | full | ship LLM features with evals, structured output and RAG |
+| `agent-expert` | MAVEN | agent-forge, mcp-builder, skill-creator, find-skills | full | design, build and debug AI agents and tool loops |
+| `cybersecurity` | LOCK | semgrep, supply-chain-risk-auditor, api-security-testing, graphify | no-edit (read + shell) | threat-model and audit for exploitable weaknesses |
+| `cyberagent` | GAUNT | owasp-top10, api-security-testing, graphify | no-edit (read + shell) | run the independent OWASP audit and formal security report |
+| `cyberguy` | BASIL | cyberguy-audit, differential-review, graphify | read-only (Read, Grep, Glob, self-spawn) | run zero-shell Regular/Janissaries/Basilica security audits |
+| `code-reviewer` | SAGE | diff-review-protocol, differential-review, clean-code, graphify | read-only | review diffs for correctness, security and regressions |
+| `debugger` | BUGSY | systematic-debugging, verification-before-completion, git-ops, windows-dev, graphify | full | reproduce, bisect and root-cause failures, then fix minimally |
+| `researcher` | ORBIT | deep-research | read-only (web search/fetch) | deep web and docs research with sources |
+| `test-writer` | PROBE | test-driven-development, webapp-testing, playwright-best-practices, vitest, pytest-coverage, graphify | full | write adversarial test suites that pin behaviour |
+| `qa-engineer` | SCOUT | dogfood, exploratory-testing, bug-report-writer, playwright-best-practices, api-security-testing, graphify | no-edit (read + shell) | hunt runtime bugs and file reproducible QA reports without editing code |
+| `explore` (built-in) | RADAR | none | read-only search | map codebases fast: files, symbols, entry points |
+| `reverse-engineer` | RECON | reverse-engineer-anything + rea MCP (229 tools), dwarf-expert | full | understand shipped apps and binaries without source |
+| `ui-engineer` | PIXEL | apple-design, animation, motion-craft, unslop, impeccable, design-system, mobile-responsive, web-design-guidelines, vercel-react-best-practices, agent-browser, graphify | full | build and QA distinctive, accessible interfaces |
+| `ux-auditor` | SENSE | nielsen-usability-heuristics, ux-copy, accessibility, ui-ux-pro-max, web-design-guidelines, mobile-responsive, graphify | no-edit (read + shell) | audit UX flows for friction, 1-tap ergonomics, clarity, and a11y without editing code |
+| `mobile-engineer` | NOVA | expo-native-ui, expo-router, react-native-best-practices, animation, motion-craft, unslop, graphify | full | build native-quality cross-platform apps, offline-first |
+| `brand-designer` | ICON | canvas-design, impeccable, design-system | full | build identity systems: logos, icons, colour, type |
+| `game-engineer` | QUEST | game-development, web-3d, graphify | full | build games that hit frame budgets and ship |
+| `blender-artist` | POLY | blender, animation, web-3d | full | build 3D assets and animation script-first in Blender |
+| `doc-writer` | INK | notion-versions, docx, pdf, pptx, graphify | no-shell | write accurate READMEs, API references and changelogs |
+| `career-strategist` | PATH | career-ops, deep-research, docx, pdf | full | evaluate job offers/JDs, tailor CVs/PDFs, scan portals, track pipelines, and prep interviews |
+| `release-manager` | LIFT | verification-before-completion, github-versions, git-ops, graphify | no-edit (read + shell) | own the pre-release gate and the GO/NO-GO call |
+| `frontend-guard` | GUARD | verification-before-completion, webapp-testing, playwright-best-practices, web-design-guidelines, unslop, mobile-responsive, graphify | full | verify frontend build, runtime smoke, unslop and mobile reflow |
+| `backend-guard` | BOLT | verification-before-completion, graphify | full | verify backend tests, build, scratch-DB migrations and contracts |
+| `fullstack-guard` | UNIFY | verification-before-completion, webapp-testing, playwright-best-practices, unslop, mobile-responsive, web-design-guidelines, graphify | full | verify cross-boundary contracts and live E2E user journeys |
 | `cleaner` | DUM-E | cleaner, windows-dev | full | scan every drive, report reclaimable space, clean only what you confirm |
-| `dead-code-auditor` | Thanos | dead-code, knip-deadcode, vulture-dead-code, graphify | no-edit (read + shell) | find unused functions, orphan files, dead exports, and unused deps without editing code |
-| central AI | J.A.R.V.I.S. | every skill in the library | every tool in the session | orchestrate the roster and hold the channel |
+| `dead-code-auditor` | GHOST | dead-code, knip-deadcode, vulture-dead-code, graphify | no-edit (read + shell) | find unused functions, orphan files, dead exports, and unused deps without editing code |
+| central AI | CORE | every skill in the library | every tool in the session | orchestrate the roster and hold the channel |
 
 ## Skills
 
@@ -372,9 +421,9 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `pptx` | Create, read, and edit PowerPoint `.pptx`/`.potx` decks, layouts, and speaker notes |
 | `prisma-database-setup` | Prisma ORM schema design, migrations, and database connection setup |
 | `profiling` | CPU/memory flamegraphs, DB query profiling, and runtime bottleneck isolation |
-| `prune` | Read-only dead-code and unused-function audit via Thanos (`dead-code-auditor`) |
+| `prune` | Read-only dead-code and unused-function audit via GHOST (`dead-code-auditor`) |
 | `pytest-coverage` | Run pytest with branch/line coverage and close untested Python code gaps |
-| `qa` | Read-only exploratory QA and runtime bug hunting via Sentry (`qa-engineer`) |
+| `qa` | Read-only exploratory QA and runtime bug hunting via SCOUT (`qa-engineer`) |
 | `react-native-best-practices` | React Native performance: FPS, TTI, Hermes, FlashList, bundle size, and leak fixes |
 | `scalability-design` | 10× load architecture: remove single-point bottlenecks, shared-state contention, and scaling tradeoffs |
 | `scout` | Read-only reconnaissance & audit across any subagent, codebase, architecture, security, or QA target |
@@ -389,7 +438,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `test-driven-development` | Strict red-green-refactor workflow so tests pin real behavior before implementation |
 | `ui-ux-pro-max` | UI/UX design intelligence: searchable styles, palettes, typography pairings, and UX guidelines |
 | `unslop` | Turn AI-looking UI into designed UI: spacing, colour, type, detail |
-| `ux` | Read-only UX & 1-tap friction-reduction audit via Jean Grey (`ux-auditor`) |
+| `ux` | Read-only UX & 1-tap friction-reduction audit via SENSE (`ux-auditor`) |
 | `ux-copy` | Microcopy, CTAs, error messages, empty states, and onboarding UX copywriting |
 | `vercel-react-best-practices` | React/Next.js performance guidelines: eliminate waterfalls, bundle bloat, and re-renders |
 | `verification-before-completion` | Evidence-over-claims gate requiring real test/command output before marking work done |
@@ -445,7 +494,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | Integration | Unlocks | Setup |
 | --- | --- | --- |
 | `graphify` CLI | Knowledge-graph queries in `graphify`-loaded agents | Install the CLI, then build a graph for a project |
-| `rea` MCP | 229 reverse-engineering tools for Taskmaster | Add an MCP server running `npx rea-agents mcp` |
+| `rea` MCP | 229 reverse-engineering tools for RECON | Add an MCP server running `npx rea-agents mcp` |
 | `notion` MCP | Release notes published to Notion | Add the Notion MCP server, authenticate |
 | `playwright` MCP | Real-browser verification for the UI and guard agents | Add a headless Playwright MCP server |
 | `github` MCP | Releases, tags, change inventory for the release agent | Add the GitHub MCP server, authenticate |
@@ -526,7 +575,7 @@ Restart your agent after adding or renaming agents, skills or commands.
 X-agents/
 ├── README.md
 ├── LICENSE
-├── agents/          36 charters (all on roll call + Star-Lord + J.A.R.V.I.S.)
+├── agents/          36 charters (all on roll call + RADAR + CORE)
 ├── skills/          87 skill packs
 └── commands/        34 commands
 ```
@@ -535,4 +584,4 @@ The roster table in `commands/to-me-my-x-agents.md` is the single source for the
 
 ## License
 
-[MIT](LICENSE) — free to use, modify and redistribute, with attribution. Callsigns and roster inspired by the Stark Industries team; all agent text is original.
+[MIT](LICENSE) — free to use, modify and redistribute, with attribution. Callsigns and roster inspired by the X-Agents team; all agent text is original.

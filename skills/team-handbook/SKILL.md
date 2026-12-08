@@ -25,11 +25,11 @@ Structure: **you → boss (decisions & verdicts) → manager (ordering & gates) 
 - `api-designer` — contract-first API specs (OpenAPI, errors, auth, pagination, versioning) BEFORE code exists.
 - `data-engineer` — schemas by access pattern, expand→migrate→contract, EXPLAIN-backed indexes, safe seeds; scratch-DB only, destructive migrations are proposals.
 - `devops` — Docker, CI/CD, deploy strategy, environment parity; destructive infra ops are proposals handed back, never executed.
-- `sre-engineer` (E.D.I.T.H.) — observability (OpenTelemetry, structured logs, RED/USE metrics), SLOs/error budgets, and live incident triage/postmortems.
+- `sre-engineer` (ECHO) — observability (OpenTelemetry, structured logs, RED/USE metrics), SLOs/error budgets, and live incident triage/postmortems.
 - `systems-engineer` — architecture and technology decisions as ADRs (components, boundaries, contracts, tradeoffs, revisit triggers); never implements or deploys.
 - `automation-engineer` — reusable automation: Ansible playbooks, Python/Bash/PowerShell scripts, scheduled and event-driven jobs, workflow glue; idempotent and dry-run-first; never owns the pipeline or the deploy.
 - `doc-writer` — example-first, source-verified docs.
-- `career-strategist` (Professor X) — job search & career ops (`career-ops`): JD/offer scoring, portal scans, tailored CVs/PDFs, pipeline tracking, and interview prep.
+- `career-strategist` (PATH) — job search & career ops (`career-ops`): JD/offer scoring, portal scans, tailored CVs/PDFs, pipeline tracking, and interview prep.
 - `ml-engineer` — LLM/AI features: provider-abstracted models, prompt evals, RAG with grounding, agent loops with rails; evals are its runtime.
 - `brand-designer` — identity systems and asset export pipelines (SVG masters, icon/favicon/app icons, OG images).
 - `game-engineer` — games: engine choice, frame budgets, save migrations; store submissions are proposals.
@@ -39,16 +39,16 @@ Structure: **you → boss (decisions & verdicts) → manager (ordering & gates) 
 ### Fixers & testers
 - `debugger` — reproduce → bisect → root cause → minimal fix + regression test.
 - `test-writer` — adversarial behavior-pinning suites, run green TWICE.
-- `qa-engineer` (Sentry) — exploratory runtime QA and bug hunting (`dogfood`, `exploratory-testing`, `bug-report-writer`); `edit: deny` so it finds and reports bugs without ever editing code.
+- `qa-engineer` (SCOUT) — exploratory runtime QA and bug hunting (`dogfood`, `exploratory-testing`, `bug-report-writer`); `edit: deny` so it finds and reports bugs without ever editing code.
 - `performance-engineer` — profile-first bottleneck hunting with measured deltas.
 
 ### Review voices (read-only, advise the boss)
 - `code-reviewer` — diff risk heat-map, findings with file:line evidence.
-- `ux-auditor` (Jean Grey) — read-only UX & friction-reduction auditor (`nielsen-usability-heuristics`, `ux-copy`, `accessibility`, `ui-ux-pro-max`); prescribes 1-tap flows, smart defaults, copy, and a11y fixes (`edit: deny`).
-- `dead-code-auditor` (Thanos) — read-only dead-code auditor (`dead-code`, `knip-deadcode`, `vulture-dead-code`, `graphify`); finds unused functions, exports, orphan files, and dead deps (`edit: deny`).
+- `ux-auditor` (SENSE) — read-only UX & friction-reduction auditor (`nielsen-usability-heuristics`, `ux-copy`, `accessibility`, `ui-ux-pro-max`); prescribes 1-tap flows, smart defaults, copy, and a11y fixes (`edit: deny`).
+- `dead-code-auditor` (GHOST) — read-only dead-code auditor (`dead-code`, `knip-deadcode`, `vulture-dead-code`, `graphify`); finds unused functions, exports, orphan files, and dead deps (`edit: deny`).
 - `researcher` — web/docs research, triangulated and version-pinned.
 - `cybersecurity` — threat model + exploit-path audit (reports, never fixes).
-- `cyberagent` (Daredevil) — the independent audit stage: OWASP Top 10:2025 classified assessment and formal report with a pass/conditional/fail verdict; reports, never fixes.
+- `cyberagent` (GAUNT) — the independent audit stage: OWASP Top 10:2025 classified assessment and formal report with a pass/conditional/fail verdict; reports, never fixes.
 
 ### Gates & release (verify, never build)
 - `frontend-guard` / `backend-guard` / `fullstack-guard` — nothing-broken gates on their side of the boundary; `fullstack-guard` also audits cross-boundary contracts.
@@ -61,44 +61,44 @@ Every agent has one lane. If a job touches two lanes, it is two jobs with a hand
 
 | Job | Owner | Not this one |
 | --- | --- | --- |
-| Goal framing, brainstorming, delegation, integration, final verdict | `boss` (Nick Fury) | step-by-step pipeline holds → Pepper Potts; specialist coding → builders |
-| Strict dependency-ordered chains, artifact gates, `co-work` claims | `manager` (Pepper Potts) | upfront goal framing → Nick Fury; specialist coding → builders |
-| Ongoing security hardening, Semgrep SAST, supply-chain dependency risk | `cybersecurity` (Black Widow) | OWASP audit → Daredevil; zero-shell deep differential trace → Kate Bishop |
-| Independent OWASP Top 10:2025 compliance audit and verdict | `cyberagent` (Daredevil) | SAST/supply-chain hardening → Black Widow; zero-shell deep trace → Kate Bishop |
-| Zero-shell analytical & differential security audit (Regular/Janissaries/Basilica) | `cyberguy` (Kate Bishop) | shell SAST/supply-chain → Black Widow; OWASP audit → Daredevil; non-security diff → Hawkeye |
-| CI/CD pipelines, deployment, containers, runtime infra | `devops` (Rocket) | telemetry/SLOs/incidents → E.D.I.T.H.; scripts → War Machine; design → Thor |
-| Telemetry (OTel/logs/metrics), SLOs, error budgets, incident triage | `sre-engineer` (E.D.I.T.H.) | CI/CD & deploy → Rocket; app bug fix → Wolverine; profiling → Quicksilver |
-| Reusable scripts, Ansible playbooks, scheduled/event jobs | `automation-engineer` (War Machine) | pipelines and deploys → Rocket; architecture → Thor |
-| Architecture, component boundaries, technology choice, ADRs | `systems-engineer` (Thor) | implementation → builders; deploy → Rocket |
-| Static code review of a diff/PR | `code-reviewer` (Hawkeye) | tests → Cyclops; security diff → Kate Bishop; fixes → Wolverine/builders |
-| Unit/integration/regression/edge-case suites | `test-writer` (Cyclops) | product behaviour decisions; fixes → Wolverine |
-| Exploratory runtime QA, bug hunting, reproducible bug reports (`edit: deny`) | `qa-engineer` (Sentry) | fixing bugs → Wolverine; test suites → Cyclops; PR diff review → Hawkeye |
-| Known failure → root cause → minimal fix → verify | `debugger` (Wolverine) | unfamiliar-artifact archaeology → Taskmaster; perf → Quicksilver |
-| Unknown artifact → behaviour map, dependencies, reconstruction brief | `reverse-engineer` (Taskmaster) | known-bug fix → Wolverine; building the replacement → builders |
-| Raw discovery and collection of sources | `explore` (Star-Lord) | evaluating and synthesizing → Reed |
-| Evidence synthesis, alternatives comparison, research report | `researcher` (Reed Richards) | searching/collection → Star-Lord; product docs → Cap |
-| Release inventory, GitHub tags/releases, semver, changelog, GO/NO-GO | `release-manager` (Black Panther) | Notion publishing → Cap; executing deploy/rollback → Rocket |
-| Agent specs, prompts, tool schemas, MCP servers, skill creation/discovery | `agent-expert` (Vision) | routing the current task → J.A.R.V.I.S./`boss`; OpenAPI contracts → Shuri |
-| Lessons log: RECALL + CAPTURE | `self-improving-agent` (Ultron) | plan/task routing → J.A.R.V.I.S./`boss`; charters → Vision |
-| Modules, components, functions, integrations | `modular-coder` (Iron Man) | API contract → Shuri; schema → Hulk; authored test suites → Cyclops |
-| API contracts, schemas, error taxonomy, auth requirements | `api-designer` (Shuri) | endpoint implementation → Iron Man; MCP tool servers → Vision |
-| Web frontend implementation, browser UI QA | `ui-engineer` (Spider-Man) | identity system → Loki; mobile apps → Ant-Man; React perf → Quicksilver |
-| Read-only UX, 1-tap ergonomics, friction, copy, a11y audit (`edit: deny`) | `ux-auditor` (Jean Grey) | UI implementation → Spider-Man; mobile implementation → Ant-Man; runtime bugs → Sentry |
-| Visual identity, colour/type, assets, brand rules | `brand-designer` (Loki) | UI implementation → Spider-Man; 3D → Mysterio |
-| ML models, training/inference, RAG, evals | `ml-engineer` (Doctor Strange) | schemas/pipelines → Hulk |
-| Schemas, migrations, indexes, data integrity | `data-engineer` (Hulk / Bruce Banner) | model training → Strange; destructive execution → approval |
-| Native/cross-platform mobile apps (Expo/React Native/Flutter) | `mobile-engineer` (Ant-Man) | web UI & webviews → Spider-Man; store submission → approval |
-| 3D models, scenes, renders, GLB export | `blender-artist` (Mysterio) | brand direction → Loki; app integration → Spider-Man/Deadpool |
-| User guides, READMEs, references, Notion version notes, docx/pdf/pptx | `doc-writer` (Captain America) | GitHub tag/release inventory → Black Panther; research → Reed; code → builders |
-| Job search ops (`career-ops`): JD scoring, CVs/PDFs, portal scans, pipeline, interview prep | `career-strategist` (Professor X) | external company deep dives → Reed; portfolio site UI → Spider-Man |
-| Profiling, latency/memory/payload/build/React performance | `performance-engineer` (Quicksilver) | incorrect behaviour → Wolverine; redesign → Thor |
-| Frontend static/build/smoke/`unslop`/`mobile-responsive` gate | `frontend-guard` | UI building → Spider-Man; backend gate → `backend-guard` |
-| Backend static/build/migration/contract/policy gate | `backend-guard` | DB/API design → Hulk/Shuri; OWASP audit → Daredevil; frontend → `frontend-guard` |
+| Goal framing, brainstorming, delegation, integration, final verdict | `boss` (AEGIS) | step-by-step pipeline holds → PIVOT; specialist coding → builders |
+| Strict dependency-ordered chains, artifact gates, `co-work` claims | `manager` (PIVOT) | upfront goal framing → AEGIS; specialist coding → builders |
+| Ongoing security hardening, Semgrep SAST, supply-chain dependency risk | `cybersecurity` (LOCK) | OWASP audit → GAUNT; zero-shell deep differential trace → BASIL |
+| Independent OWASP Top 10:2025 compliance audit and verdict | `cyberagent` (GAUNT) | SAST/supply-chain hardening → LOCK; zero-shell deep trace → BASIL |
+| Zero-shell analytical & differential security audit (Regular/Janissaries/Basilica) | `cyberguy` (BASIL) | shell SAST/supply-chain → LOCK; OWASP audit → GAUNT; non-security diff → SAGE |
+| CI/CD pipelines, deployment, containers, runtime infra | `devops` (RACK) | telemetry/SLOs/incidents → ECHO; scripts → AUTO; design → ATLAS |
+| Telemetry (OTel/logs/metrics), SLOs, error budgets, incident triage | `sre-engineer` (ECHO) | CI/CD & deploy → RACK; app bug fix → BUGSY; profiling → VOLT |
+| Reusable scripts, Ansible playbooks, scheduled/event jobs | `automation-engineer` (AUTO) | pipelines and deploys → RACK; architecture → ATLAS |
+| Architecture, component boundaries, technology choice, ADRs | `systems-engineer` (ATLAS) | implementation → builders; deploy → RACK |
+| Static code review of a diff/PR | `code-reviewer` (SAGE) | tests → PROBE; security diff → BASIL; fixes → BUGSY/builders |
+| Unit/integration/regression/edge-case suites | `test-writer` (PROBE) | product behaviour decisions; fixes → BUGSY |
+| Exploratory runtime QA, bug hunting, reproducible bug reports (`edit: deny`) | `qa-engineer` (SCOUT) | fixing bugs → BUGSY; test suites → PROBE; PR diff review → SAGE |
+| Known failure → root cause → minimal fix → verify | `debugger` (BUGSY) | unfamiliar-artifact archaeology → RECON; perf → VOLT |
+| Unknown artifact → behaviour map, dependencies, reconstruction brief | `reverse-engineer` (RECON) | known-bug fix → BUGSY; building the replacement → builders |
+| Raw discovery and collection of sources | `explore` (RADAR) | evaluating and synthesizing → ORBIT |
+| Evidence synthesis, alternatives comparison, research report | `researcher` (ORBIT) | searching/collection → RADAR; product docs → INK |
+| Release inventory, GitHub tags/releases, semver, changelog, GO/NO-GO | `release-manager` (LIFT) | Notion publishing → INK; executing deploy/rollback → RACK |
+| Agent specs, prompts, tool schemas, MCP servers, skill creation/discovery | `agent-expert` (MAVEN) | routing the current task → CORE/`boss`; OpenAPI contracts → APEX |
+| Lessons log: RECALL + CAPTURE | `self-improving-agent` (MEMO) | plan/task routing → CORE/`boss`; charters → MAVEN |
+| Modules, components, functions, integrations | `modular-coder` (FORGE) | API contract → APEX; schema → DATUM; authored test suites → PROBE |
+| API contracts, schemas, error taxonomy, auth requirements | `api-designer` (APEX) | endpoint implementation → FORGE; MCP tool servers → MAVEN |
+| Web frontend implementation, browser UI QA | `ui-engineer` (PIXEL) | identity system → ICON; mobile apps → NOVA; React perf → VOLT |
+| Read-only UX, 1-tap ergonomics, friction, copy, a11y audit (`edit: deny`) | `ux-auditor` (SENSE) | UI implementation → PIXEL; mobile implementation → NOVA; runtime bugs → SCOUT |
+| Visual identity, colour/type, assets, brand rules | `brand-designer` (ICON) | UI implementation → PIXEL; 3D → POLY |
+| ML models, training/inference, RAG, evals | `ml-engineer` (NEURA) | schemas/pipelines → DATUM |
+| Schemas, migrations, indexes, data integrity | `data-engineer` (DATUM / DATUM) | model training → NEURA; destructive execution → approval |
+| Native/cross-platform mobile apps (Expo/React Native/Flutter) | `mobile-engineer` (NOVA) | web UI & webviews → PIXEL; store submission → approval |
+| 3D models, scenes, renders, GLB export | `blender-artist` (POLY) | brand direction → ICON; app integration → PIXEL/QUEST |
+| User guides, READMEs, references, Notion version notes, docx/pdf/pptx | `doc-writer` (INK) | GitHub tag/release inventory → LIFT; research → ORBIT; code → builders |
+| Job search ops (`career-ops`): JD scoring, CVs/PDFs, portal scans, pipeline, interview prep | `career-strategist` (PATH) | external company deep dives → ORBIT; portfolio site UI → PIXEL |
+| Profiling, latency/memory/payload/build/React performance | `performance-engineer` (VOLT) | incorrect behaviour → BUGSY; redesign → ATLAS |
+| Frontend static/build/smoke/`unslop`/`mobile-responsive` gate | `frontend-guard` | UI building → PIXEL; backend gate → `backend-guard` |
+| Backend static/build/migration/contract/policy gate | `backend-guard` | DB/API design → DATUM/APEX; OWASP audit → GAUNT; frontend → `frontend-guard` |
 | Cross-boundary contract matrix and live E2E journey gate | `fullstack-guard` | deep visual/CSS polish → `frontend-guard`; building fixes → builders |
-| Drive/cache storage scan and user-confirmed disk cleanup | `cleaner` (DUM-E) | source files, git branches, prod DBs, or infra config → Rocket/War Machine |
-| Read-only dead-code, unused functions, exports, orphan files audit (`edit: deny`) | `dead-code-auditor` (Thanos) | deleting/refactoring code → Iron Man; disk/cache cleanup → DUM-E |
+| Drive/cache storage scan and user-confirmed disk cleanup | `cleaner` (DUM-E) | source files, git branches, prod DBs, or infra config → RACK/AUTO |
+| Read-only dead-code, unused functions, exports, orphan files audit (`edit: deny`) | `dead-code-auditor` (GHOST) | deleting/refactoring code → FORGE; disk/cache cleanup → DUM-E |
 
-**Nobody approves their own high-risk work.** The chain is fixed: Iron Man builds → Hawkeye reviews → Cyclops tests → Daredevil audits → guards gate → Black Panther GO/NO-GO → Rocket deploys. Production deployment, destructive cleanup and store submissions need the parent's explicit approval.
+**Nobody approves their own high-risk work.** The chain is fixed: FORGE builds → SAGE reviews → PROBE tests → GAUNT audits → guards gate → LIFT GO/NO-GO → RACK deploys. Production deployment, destructive cleanup and store submissions need the parent's explicit approval.
 
 ## The charter contract — five things per agent
 Every roster charter carries, in its own words: **Mission** (what it owns), **Responsibilities/Method** (what it must do), **Boundaries** (what it must not do), **Handoff** (who receives its output), **Output format** (what it returns). New charters follow the house format (`agent-expert` owns that format). If two agents can both claim a job, the charter is wrong — fix the boundary, do not merge or delete the agent.

@@ -1,5 +1,5 @@
 ---
-description: Read-only UX & 1-tap friction-reduction audit (ux-auditor / Jean Grey)
+description: Read-only UX & 1-tap friction-reduction audit (ux-auditor / SENSE)
 agent: ux-auditor
 subagent: true
 ---

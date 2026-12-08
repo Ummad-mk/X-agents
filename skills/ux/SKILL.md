@@ -1,11 +1,11 @@
 ---
 name: ux
-description: "Read-only UX & 1-tap friction-reduction audit via Jean Grey (ux-auditor) — never edits code."
+description: "Read-only UX & 1-tap friction-reduction audit via SENSE (ux-auditor) — never edits code."
 ---
 
 # UX Audit (`/ux`)
 
-Delegate a strict **read-only** UX enhancement audit (`edit: deny`) to `ux-auditor` (Jean Grey).
+Delegate a strict **read-only** UX enhancement audit (`edit: deny`) to `ux-auditor` (SENSE).
 
 1. **Tap/click reduction:** Identify multi-step flows that can become 1-tap or inline actions with smart defaults and undo.
 2. **Clarity & micro-copy:** Flag confusing labels, CTAs, empty/loading/error states, and error recovery gaps.

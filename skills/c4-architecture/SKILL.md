@@ -9,8 +9,8 @@ Every architecture design ships with unambiguous, code-adjacent diagrams at the 
 
 ## The 3 levels to produce
 1. **Level 1 — System Context:** Users/actors + external systems + the system being designed as one box. Show trust boundaries and business intent on arrows.
-2. **Level 2 — Container (mandatory for Thor):** Deployable/runnable units (web app, API service, worker, database, queue, cache). Every container states its **runtime/tech** and **owned data**. Every arrow states **protocol + sync/async** (e.g., `HTTPS/JSON`, `AMQP event`, `SQL`).
-3. **Level 3 — Component (only for complex/changed containers):** Internal modules inside a single container—hand off code structure to Iron Man (`modular-coder`).
+2. **Level 2 — Container (mandatory for ATLAS):** Deployable/runnable units (web app, API service, worker, database, queue, cache). Every container states its **runtime/tech** and **owned data**. Every arrow states **protocol + sync/async** (e.g., `HTTPS/JSON`, `AMQP event`, `SQL`).
+3. **Level 3 — Component (only for complex/changed containers):** Internal modules inside a single container—hand off code structure to FORGE (`modular-coder`).
 
 ## Mermaid rules
 - Use `flowchart TB` / `flowchart LR` with `subgraph` for system/trust boundaries (`External`, `VPC / App Boundary`, `Data Tier`).

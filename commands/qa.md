@@ -1,5 +1,5 @@
 ---
-description: "Exploratory QA and runtime bug hunting without editing code (qa-engineer / Sentry)"
+description: "Exploratory QA and runtime bug hunting without editing code (qa-engineer / SCOUT)"
 agent: qa-engineer
 subagent: true
 ---
