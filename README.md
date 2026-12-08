@@ -13,6 +13,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 - [Quick start](#quick-start)
 - [How it works](#how-it-works)
 - [Visual demonstration](#visual-demonstration)
+- [Architecture & identity boundaries](#architecture--identity-boundaries)
 - [Portability](#portability)
 - [Compatibility & tested environments](#compatibility--tested-environments)
 - [Waking up an agent](#waking-up-an-agent)
@@ -82,7 +83,7 @@ If your tool uses a different directory, keep the same three-folder structure un
 
 ```text
 /to-me-my-x-agents          # the whole roster, one table
-spider-man                  # one agent, structured identity card
+pixel                       # one agent, structured identity card
 ui-engineer                 # same agent, by ID
 ```
 
@@ -271,21 +272,22 @@ Three equivalent ways to reach one agent:
 
 | Way | Example | Notes |
 | --- | --- | --- |
-| Callsign | `spider-man` | Natural language; the agent's charter claims it |
+| Callsign | `pixel` | Natural language; the agent's charter claims it |
 | Agent ID | `ui-engineer` or `@ui-engineer` | The filename minus `.md` |
 | Slash command | `/ui <task>` | Fixed agent + task template |
 
 A callsign or ID is a **direct call to that one agent** — nobody else answers. The agent greets and reports in a fixed table:
 
 ```text
-you:   spider-man
+you:   pixel
 
 agent: Hello, I am PIXEL, your ui-engineer.
 
 | Field | Value |
 | --- | --- |
-| Callsign | PIXEL |
+| Callsign | PIXEL (Presentation Interface eXecution & Experience Logic) |
 | Agent | ui-engineer |
+| Archetype | The Visual Perfectionist |
 | Skills | apple-design, animation, motion-craft, unslop, impeccable, design-system, mobile-responsive, web-design-guidelines, vercel-react-best-practices, agent-browser, graphify |
 | Tools | full |
 | Can do | build and QA distinctive, accessible interfaces |
@@ -294,7 +296,7 @@ agent: Hello, I am PIXEL, your ui-engineer.
 Then give it the work. Address several agents and only those answer:
 
 ```text
-spider-man and shuri: build the settings page and its API
+pixel and apex: build the settings page and its API
 ```
 
 Subagents run in the background with fresh context, so briefs need paths, constraints and done criteria — they do not see this conversation.
