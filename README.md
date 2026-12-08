@@ -273,37 +273,37 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `boss` | Nick Fury | team-handbook, brainstorming, git-ops, graphify | orchestrator (full + spawn) | run the whole job: plan, delegate, verify, deliver |
 | `manager` | Pepper Potts | co-work, team-handbook, graphify | orchestrator (full + spawn) | run multi-agent chains in strict order with gates |
 | `self-improving-agent` | Ultron | none (lessons log) | no-shell | remember: recall lessons and capture every error and correction |
-| `modular-coder` | Iron Man | clean-code, git-ops, windows-dev, graphify | full | write and refactor modular, maintainable code |
-| `api-designer` | Shuri | openapi-contract-design, graphify | full | design API contracts as specs before code exists |
-| `data-engineer` | Bruce Banner (Hulk) | supabase-postgres-best-practices, graphify | full | design schemas, safe migrations and indexes from evidence |
+| `modular-coder` | Iron Man | clean-code, verification-before-completion, git-ops, windows-dev, graphify | full | write and refactor modular, maintainable code |
+| `api-designer` | Shuri | openapi-contract-design, api-design-principles, graphql-schema, graphify | full | design API contracts as specs before code exists |
+| `data-engineer` | Bruce Banner (Hulk) | supabase-postgres-best-practices, prisma-database-setup, graphify | full | design schemas, safe migrations and indexes from evidence |
 | `devops` | Rocket Raccoon | containerization, ci-pipelines, infrastructure-as-code, kubernetes-operations, git-ops, windows-dev, graphify | full | build reproducible Docker, CI/CD and deploy config |
 | `sre-engineer` | E.D.I.T.H. | observability, distributed-tracing, slo-definition, incident-response, graphify | full | instrument telemetry, define SLOs and run incident triage |
 | `systems-engineer` | Thor | systems-architecture, cloud-architecture, well-architected-review, scalability-design, c4-architecture, graphify | full | design architecture, boundaries, tech choices and ADRs |
 | `automation-engineer` | War Machine | automation-playbooks, windows-dev, git-ops | full | build reusable, idempotent scripts, playbooks and scheduled jobs |
 | `performance-engineer` | Quicksilver | profiling, vercel-react-best-practices, graphify | full | measure and kill latency, memory and build bottlenecks |
-| `ml-engineer` | Doctor Strange | llm-evals-and-rag, graphify | full | ship LLM features with evals, structured output and RAG |
+| `ml-engineer` | Doctor Strange | llm-evals-and-rag, agent-forge, arize-prompt-optimization, graphify | full | ship LLM features with evals, structured output and RAG |
 | `agent-expert` | Vision | agent-forge, mcp-builder, skill-creator, find-skills | full | design, build and debug AI agents and tool loops |
-| `cybersecurity` | Black Widow | semgrep, supply-chain-risk-auditor, graphify | no-edit (read + shell) | threat-model and audit for exploitable weaknesses |
-| `cyberagent` | Daredevil | owasp-top10, graphify | no-edit (read + shell) | run the independent OWASP audit and formal security report |
+| `cybersecurity` | Black Widow | semgrep, supply-chain-risk-auditor, api-security-testing, graphify | no-edit (read + shell) | threat-model and audit for exploitable weaknesses |
+| `cyberagent` | Daredevil | owasp-top10, api-security-testing, graphify | no-edit (read + shell) | run the independent OWASP audit and formal security report |
 | `cyberguy` | Kate Bishop | cyberguy-audit, differential-review, graphify | read-only (Read, Grep, Glob, self-spawn) | run zero-shell Regular/Janissaries/Basilica security audits |
-| `code-reviewer` | Hawkeye | diff-review-protocol, graphify | read-only | review diffs for correctness, security and regressions |
-| `debugger` | Wolverine | systematic-debugging, git-ops, windows-dev, graphify | full | reproduce, bisect and root-cause failures, then fix minimally |
+| `code-reviewer` | Hawkeye | diff-review-protocol, differential-review, clean-code, graphify | read-only | review diffs for correctness, security and regressions |
+| `debugger` | Wolverine | systematic-debugging, verification-before-completion, git-ops, windows-dev, graphify | full | reproduce, bisect and root-cause failures, then fix minimally |
 | `researcher` | Reed Richards | deep-research | read-only (web search/fetch) | deep web and docs research with sources |
-| `test-writer` | Cyclops | test-driven-development, webapp-testing, graphify | full | write adversarial test suites that pin behaviour |
-| `qa-engineer` | Sentry | dogfood, exploratory-testing, bug-report-writer, graphify | no-edit (read + shell) | hunt runtime bugs and file reproducible QA reports without editing code |
+| `test-writer` | Cyclops | test-driven-development, webapp-testing, playwright-best-practices, vitest, pytest-coverage, graphify | full | write adversarial test suites that pin behaviour |
+| `qa-engineer` | Sentry | dogfood, exploratory-testing, bug-report-writer, playwright-best-practices, api-security-testing, graphify | no-edit (read + shell) | hunt runtime bugs and file reproducible QA reports without editing code |
 | `explore` (built-in) | Star-Lord | none | read-only search | map codebases fast: files, symbols, entry points |
 | `reverse-engineer` | Taskmaster | reverse-engineer-anything + rea MCP (229 tools), dwarf-expert | full | understand shipped apps and binaries without source |
 | `ui-engineer` | Spider-Man | apple-design, animation, motion-craft, unslop, impeccable, design-system, mobile-responsive, web-design-guidelines, vercel-react-best-practices, agent-browser, graphify | full | build and QA distinctive, accessible interfaces |
 | `ux-auditor` | Jean Grey | nielsen-usability-heuristics, ux-copy, accessibility, ui-ux-pro-max, web-design-guidelines, mobile-responsive, graphify | no-edit (read + shell) | audit UX flows for friction, 1-tap ergonomics, clarity, and a11y without editing code |
 | `mobile-engineer` | Ant-Man | expo-native-ui, expo-router, react-native-best-practices, animation, motion-craft, unslop, graphify | full | build native-quality cross-platform apps, offline-first |
 | `brand-designer` | Loki | canvas-design, impeccable, design-system | full | build identity systems: logos, icons, colour, type |
-| `game-engineer` | Deadpool | game-development, graphify | full | build games that hit frame budgets and ship |
+| `game-engineer` | Deadpool | game-development, web-3d, graphify | full | build games that hit frame budgets and ship |
 | `blender-artist` | Mysterio | blender, animation, web-3d | full | build 3D assets and animation script-first in Blender |
 | `doc-writer` | Captain America | notion-versions, docx, pdf, pptx, graphify | no-shell | write accurate READMEs, API references and changelogs |
 | `release-manager` | Black Panther | verification-before-completion, github-versions, git-ops, graphify | no-edit (read + shell) | own the pre-release gate and the GO/NO-GO call |
-| `frontend-guard` | Scarlet Witch | verification-before-completion, webapp-testing, web-design-guidelines, unslop, mobile-responsive, graphify | full | verify frontend build, runtime smoke, unslop and mobile reflow |
+| `frontend-guard` | Scarlet Witch | verification-before-completion, webapp-testing, playwright-best-practices, web-design-guidelines, unslop, mobile-responsive, graphify | full | verify frontend build, runtime smoke, unslop and mobile reflow |
 | `backend-guard` | Luke Cage | verification-before-completion, graphify | full | verify backend tests, build, scratch-DB migrations and contracts |
-| `fullstack-guard` | Captain Marvel | verification-before-completion, webapp-testing, graphify | full | verify cross-boundary contracts and live E2E user journeys |
+| `fullstack-guard` | Captain Marvel | verification-before-completion, webapp-testing, playwright-best-practices, unslop, mobile-responsive, web-design-guidelines, graphify | full | verify cross-boundary contracts and live E2E user journeys |
 | `cleaner` | DUM-E | cleaner, windows-dev | full | scan every drive, report reclaimable space, clean only what you confirm |
 | `dead-code-auditor` | Thanos | dead-code, knip-deadcode, vulture-dead-code, graphify | no-edit (read + shell) | find unused functions, orphan files, dead exports, and unused deps without editing code |
 | central AI | J.A.R.V.I.S. | every skill in the library | every tool in the session | orchestrate the roster and hold the channel |
@@ -312,10 +312,14 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 
 | Skill | What it gives an agent |
 | --- | --- |
+| `accessibility` | WCAG 2.2 accessibility audit checklist, keyboard navigation, ARIA patterns, and screen-reader QA |
 | `agent-browser` | Fast browser automation CLI via accessibility snapshots (`@eN`), forms, screenshots, and web QA |
 | `agent-forge` | Design, build, debug and eval AI agents; tool schemas and agent loops |
 | `animation` | Motion recipes: entrances, transitions, choreography, micro-interactions |
+| `api-design-principles` | REST & GraphQL API design principles, versioning, pagination, and error standards |
+| `api-security-testing` | OWASP API Security Top 10 testing (BOLA/IDOR, auth, SSRF, injection) with PoC verification |
 | `apple-design` | Apple-grade interaction and motion physics translated to the web |
+| `arize-prompt-optimization` | Data-driven LLM prompt debugging and optimization using production trace data and evals |
 | `automation-playbooks` | Idempotent, dry-run-first automation: script contracts, scheduling, secrets, operability cards |
 | `blender` | Headless Blender: bpy scripting, materials, lighting, render, GLB export |
 | `brainstorming` | Clarifying questions, constraints, and 2–3 tradeoff options before coding or planning |
@@ -329,6 +333,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `co-work` | Multi-session concurrency: claim-before-edit, heartbeats, worktrees |
 | `containerization` | Small, reproducible, non-root multi-stage Docker/OCI images and runtime config |
 | `cyberguy-audit` | Deep read-only security audit playbook (Regular/Janissaries/Basilica), report format, and CVSS/CWE ratings |
+| `dead-code` | Language-agnostic unused symbol, orphan file, and dead branch detection workflow |
 | `deep-research` | Primary-source research discipline: triangulation, version/date pinning, and honest citations |
 | `design-system` | Three-layer design token architecture (`primitive → semantic → component`), scales, and specs |
 | `diff-review-protocol` | Risk-heat-mapped PR/diff review with Blocker/Major/Nit severity tiers and `file:line` evidence |
@@ -345,23 +350,32 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `git-ops` | Git discipline: conflict protocol, safe rebase, recovery, commit hygiene |
 | `github-versions` | Reconstruct version + change inventory straight from GitHub |
 | `graphify` | Codebase knowledge graph: query, path, explain instead of grepping |
+| `graphql-schema` | GraphQL SDL design best practices: nullability, pagination, errors, and schema security |
 | `impeccable` | Anti-slop visual craft: intentional typography, restrained palettes, contrast, and hierarchy |
 | `incident-response` | Live incident command: mitigate before diagnosing, severity tiers, and structured comms |
 | `infrastructure-as-code` | Version-controlled Terraform/Pulumi/CloudFormation state, plan review, and drift guardrails |
+| `knip-deadcode` | JS/TS dead-code detection for unused exports, orphan files, and unused dependencies via Knip |
 | `kubernetes-operations` | Kubernetes workloads: resource budgets, probes, rollout/rollback, and pod debugging |
 | `llm-evals-and-rag` | Eval-first LLM engineering: golden sets, structured outputs, RAG retrieval, and cost budgets |
 | `mcp-builder` | Build reliable Python (FastMCP) or TypeScript MCP servers with clean tool schemas |
 | `mobile-responsive` | Overflow-free, intentional layouts from 320px to desktop |
 | `motion-craft` | Exact easing/spring/duration values and the craft bar for UI motion |
+| `nielsen-usability-heuristics` | Nielsen's 10 usability heuristics for auditing interaction flows, error messages, and friction |
 | `notion-versions` | Publish per-version release notes to Notion |
 | `observability` | Telemetry strategy: metrics, logs, and traces, RED/USE checklists, and cardinality budgets |
 | `openapi-contract-design` | Contract-first OpenAPI 3.1 specs, RFC 9457 error taxonomy, cursor pagination, and versioning |
 | `owasp-top10` | OWASP Top 10:2025 checklist for audits and code review |
 | `pdf` | Read, extract, merge, split, fill forms, OCR, and generate PDF documents |
+| `playwright-best-practices` | E2E, component, API, visual, and accessibility Playwright testing patterns without flakiness |
 | `pptx` | Create, read, and edit PowerPoint `.pptx`/`.potx` decks, layouts, and speaker notes |
+| `prisma-database-setup` | Prisma ORM schema design, migrations, and database connection setup |
 | `profiling` | CPU/memory flamegraphs, DB query profiling, and runtime bottleneck isolation |
+| `prune` | Read-only dead-code and unused-function audit via Thanos (`dead-code-auditor`) |
+| `pytest-coverage` | Run pytest with branch/line coverage and close untested Python code gaps |
+| `qa` | Read-only exploratory QA and runtime bug hunting via Sentry (`qa-engineer`) |
 | `react-native-best-practices` | React Native performance: FPS, TTI, Hermes, FlashList, bundle size, and leak fixes |
 | `scalability-design` | 10× load architecture: remove single-point bottlenecks, shared-state contention, and scaling tradeoffs |
+| `scout` | Read-only reconnaissance & audit across any subagent, codebase, architecture, security, or QA target |
 | `semgrep` | Multi-language Semgrep SAST scanning with batched rulesets and SARIF output |
 | `skill-creator` | Author, test, benchmark, and optimize `SKILL.md` skills and descriptions |
 | `slo-definition` | Falsifiable SLIs, SLO targets, error budgets, and release-freeze policies |
@@ -371,9 +385,14 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `systems-architecture` | NFRs → smallest architecture → boundaries/contracts → ADRs and tradeoffs |
 | `team-handbook` | How the multi-agent team runs: roles, gates, delegation laws |
 | `test-driven-development` | Strict red-green-refactor workflow so tests pin real behavior before implementation |
+| `ui-ux-pro-max` | UI/UX design intelligence: searchable styles, palettes, typography pairings, and UX guidelines |
 | `unslop` | Turn AI-looking UI into designed UI: spacing, colour, type, detail |
+| `ux` | Read-only UX & 1-tap friction-reduction audit via Jean Grey (`ux-auditor`) |
+| `ux-copy` | Microcopy, CTAs, error messages, empty states, and onboarding UX copywriting |
 | `vercel-react-best-practices` | React/Next.js performance guidelines: eliminate waterfalls, bundle bloat, and re-renders |
 | `verification-before-completion` | Evidence-over-claims gate requiring real test/command output before marking work done |
+| `vitest` | Fast Vitest unit testing, mocking (`vi.mock`), fixtures, and coverage configuration |
+| `vulture-dead-code` | Python dead-code detection for unused functions, classes, and imports via Vulture & `deadcode` |
 | `web-3d` | Three.js / R3F: GLB pipelines, draw calls, memory budgets, leaks |
 | `web-design-guidelines` | Audit UI code against Web Interface Guidelines for accessibility and UX polish |
 | `well-architected-review` | 6-pillar architecture audit (Reliability, Security, Cost, Performance, Ops, Sustainability) |
