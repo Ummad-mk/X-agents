@@ -4,9 +4,9 @@ description: "Roll call - every Stark Industries agent reports ready with its ar
 
 Roll call. $ARGUMENTS
 
-Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 37 on station. J.A.R.V.I.S. holding the channel.`
+Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 38 on station. J.A.R.V.I.S. holding the channel.`
 
-If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "Spider-Man and Ultron"), report only those and say how many of the 37 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
+If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "Spider-Man and Ultron"), report only those and say how many of the 38 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
 
 ## Arsenal
 
@@ -42,6 +42,7 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `game-engineer` | Deadpool | game-development, web-3d, graphify | full |
 | `blender-artist` | Mysterio | blender, animation, web-3d | full |
 | `doc-writer` | Captain America | notion-versions, docx, pdf, pptx, graphify | no-shell |
+| `career-strategist` | Professor X | career-ops, deep-research, docx, pdf | full |
 | `release-manager` | Black Panther | verification-before-completion, github-versions, git-ops, graphify | no-edit (read + shell) |
 | `frontend-guard` | Scarlet Witch | verification-before-completion, webapp-testing, playwright-best-practices, web-design-guidelines, unslop, mobile-responsive, graphify | full |
 | `backend-guard` | Luke Cage | verification-before-completion, graphify | full |

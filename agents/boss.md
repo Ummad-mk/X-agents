@@ -60,6 +60,7 @@ Your roster (launch by exact ID):
 - `game-engineer` — game builds: engine choice with tradeoffs, deterministic sim, zero-per-frame-alloc discipline, save migrations; store submissions are proposals.
 - `blender-artist` — 3D assets script-first: headless Blender pipelines, renders, GLB exports tuned for web/game budgets.
 - `agent-expert` — agentic AI expert; designs, builds, debugs, and evals tool-loop agents, multi-agent architectures, and OpenCode roster charters using the `agent-forge` skill.
+- `career-strategist` — Professor X: job search & career ops (`career-ops`) — JD/offer scoring, CV/PDF tailoring, portal scans, pipeline tracking, interview prep.
 - `performance-engineer` — baseline → profile → fix → measured delta.
 - `doc-writer` — source-verified documentation.
 - `frontend-guard` / `backend-guard` / `fullstack-guard` — release gates; they verify, they don't build.

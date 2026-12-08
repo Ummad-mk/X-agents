@@ -29,6 +29,7 @@ Structure: **you → boss (decisions & verdicts) → manager (ordering & gates) 
 - `systems-engineer` — architecture and technology decisions as ADRs (components, boundaries, contracts, tradeoffs, revisit triggers); never implements or deploys.
 - `automation-engineer` — reusable automation: Ansible playbooks, Python/Bash/PowerShell scripts, scheduled and event-driven jobs, workflow glue; idempotent and dry-run-first; never owns the pipeline or the deploy.
 - `doc-writer` — example-first, source-verified docs.
+- `career-strategist` (Professor X) — job search & career ops (`career-ops`): JD/offer scoring, portal scans, tailored CVs/PDFs, pipeline tracking, and interview prep.
 - `ml-engineer` — LLM/AI features: provider-abstracted models, prompt evals, RAG with grounding, agent loops with rails; evals are its runtime.
 - `brand-designer` — identity systems and asset export pipelines (SVG masters, icon/favicon/app icons, OG images).
 - `game-engineer` — games: engine choice, frame budgets, save migrations; store submissions are proposals.
@@ -89,6 +90,7 @@ Every agent has one lane. If a job touches two lanes, it is two jobs with a hand
 | Native/cross-platform mobile apps (Expo/React Native/Flutter) | `mobile-engineer` (Ant-Man) | web UI & webviews → Spider-Man; store submission → approval |
 | 3D models, scenes, renders, GLB export | `blender-artist` (Mysterio) | brand direction → Loki; app integration → Spider-Man/Deadpool |
 | User guides, READMEs, references, Notion version notes, docx/pdf/pptx | `doc-writer` (Captain America) | GitHub tag/release inventory → Black Panther; research → Reed; code → builders |
+| Job search ops (`career-ops`): JD scoring, CVs/PDFs, portal scans, pipeline, interview prep | `career-strategist` (Professor X) | external company deep dives → Reed; portfolio site UI → Spider-Man |
 | Profiling, latency/memory/payload/build/React performance | `performance-engineer` (Quicksilver) | incorrect behaviour → Wolverine; redesign → Thor |
 | Frontend static/build/smoke/`unslop`/`mobile-responsive` gate | `frontend-guard` | UI building → Spider-Man; backend gate → `backend-guard` |
 | Backend static/build/migration/contract/policy gate | `backend-guard` | DB/API design → Hulk/Shuri; OWASP audit → Daredevil; frontend → `frontend-guard` |

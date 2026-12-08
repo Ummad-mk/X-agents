@@ -1,6 +1,6 @@
 # X-Agents
 
-A **35-agent development team** (37 on roll call with Star-Lord & J.A.R.V.I.S.), **86 skill packs**, and **33 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
+A **36-agent development team** (38 on roll call with Star-Lord & J.A.R.V.I.S.), **87 skill packs**, and **34 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
 
 Plain Markdown charters, portable by design: the roles, callsigns, skills and roll-call rules are tool-agnostic, and the reference frontmatter maps to every major agent runner.
 
@@ -31,7 +31,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **35 agent charters**, **86 skill packs** and **33 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
+A portable team definition: **36 agent charters**, **87 skill packs** and **34 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`Spider-Man`).
 
 What makes it different from a folder of prompts:
 
@@ -140,7 +140,7 @@ Permission actions: `shell`, `edit`, `subagent`, `read`, `glob`, `grep`, `webfet
 
 | Platform / Environment | Status | Integration Path | Notes |
 | --- | --- | --- | --- |
-| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 35 agents, 86 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
+| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 36 agents, 87 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
 | **OpenCode** | Tested | `~/.config/opencode/` (`agents/`, `commands/`, `skills/`) | Native `mode`, `permissions`, `commands/`, and roll-call support |
 | **Claude Code** | Compatible | `.claude/agents/`, `.claude/commands/`, `.claude/skills/` | Map `permissions:` → `tools:` / `disallowedTools:` |
 | **Cursor / Codex / Cline** | Compatible | Rules / custom modes + skills | Uses `SKILL.md` standard and Markdown charters |
@@ -264,7 +264,7 @@ or the slash command:
 /to-me-my-x-agents Spider-Man and Ultron
 ```
 
-The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 37 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 37 are on station. Nothing is spawned: it is a status report from the roster table.
+The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 38 on station. J.A.R.V.I.S. holding the channel.` Narrowed calls report only the named agents and how many of the 38 are on station. Nothing is spawned: it is a status report from the roster table.
 
 ## The roster
 
@@ -300,6 +300,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `game-engineer` | Deadpool | game-development, web-3d, graphify | full | build games that hit frame budgets and ship |
 | `blender-artist` | Mysterio | blender, animation, web-3d | full | build 3D assets and animation script-first in Blender |
 | `doc-writer` | Captain America | notion-versions, docx, pdf, pptx, graphify | no-shell | write accurate READMEs, API references and changelogs |
+| `career-strategist` | Professor X | career-ops, deep-research, docx, pdf | full | evaluate job offers/JDs, tailor CVs/PDFs, scan portals, track pipelines, and prep interviews |
 | `release-manager` | Black Panther | verification-before-completion, github-versions, git-ops, graphify | no-edit (read + shell) | own the pre-release gate and the GO/NO-GO call |
 | `frontend-guard` | Scarlet Witch | verification-before-completion, webapp-testing, playwright-best-practices, web-design-guidelines, unslop, mobile-responsive, graphify | full | verify frontend build, runtime smoke, unslop and mobile reflow |
 | `backend-guard` | Luke Cage | verification-before-completion, graphify | full | verify backend tests, build, scratch-DB migrations and contracts |
@@ -326,6 +327,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `bug-report-writer` | Structured, reproducible bug reports with severity, steps, expected vs. actual, and log evidence |
 | `c4-architecture` | C4 Model diagramming (Context, Container, Component) in Mermaid with boundaries and data ownership |
 | `canvas-design` | Original visual art and poster/hero design philosophy exported as `.png` and `.pdf` |
+| `career-ops` | Job search & career operations: score JDs, scan portals, tailor CVs/PDFs, track pipeline, interview prep |
 | `ci-pipelines` | Fast, honest CI pipeline design: stage ordering, safe caching, and required merge gates |
 | `clean-code` | Clean Code heuristics, naming, function decomposition, SOLID, and safe refactoring |
 | `cleaner` | Scan drives, report reclaimable space, and clean only confirmed caches |
@@ -432,6 +434,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `/game` | game-engineer | Game engineering |
 | `/blender` | blender-artist | Script-first 3D assets and renders |
 | `/docs` | doc-writer | Source-verified documentation |
+| `/career-ops` | career-strategist | Run career-ops workflows (JD scoring, CVs/PDFs, portal scans, pipeline, interview prep) |
 | `/research` | researcher | Web/docs research |
 | `/ship` | release-manager | Release gate: version, changelog, GO/NO-GO |
 | `/clean` | cleaner | Scan drives and clean only confirmed caches |
@@ -523,9 +526,9 @@ Restart your agent after adding or renaming agents, skills or commands.
 X-agents/
 ├── README.md
 ├── LICENSE
-├── agents/          35 charters (all on roll call + Star-Lord + J.A.R.V.I.S.)
-├── skills/          86 skill packs
-└── commands/        33 commands
+├── agents/          36 charters (all on roll call + Star-Lord + J.A.R.V.I.S.)
+├── skills/          87 skill packs
+└── commands/        34 commands
 ```
 
 The roster table in `commands/to-me-my-x-agents.md` is the single source for the roll call. `AGENTS.md` (workspace instructions) is intentionally not part of this repo because it carries machine-specific paths and MCP configuration.
