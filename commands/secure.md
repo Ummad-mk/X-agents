@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Threat-model and exploitable-weakness audit (cybersecurity)"
 agent: cybersecurity
 subagent: true

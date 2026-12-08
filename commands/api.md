@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Contract-first API design (api-designer)"
 agent: api-designer
 subagent: true

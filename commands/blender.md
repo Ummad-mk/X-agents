@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Script-first 3D assets and renders (blender-artist)"
 agent: blender-artist
 subagent: true

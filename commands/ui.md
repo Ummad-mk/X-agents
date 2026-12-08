@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Distinctive accessible interfaces (ui-engineer)"
 agent: ui-engineer
 subagent: true

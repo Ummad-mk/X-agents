@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Identity system and exports (brand-designer)"
 agent: brand-designer
 subagent: true

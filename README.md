@@ -237,7 +237,7 @@ agent: Hello, I am Spider-Man, your ui-engineer.
 | --- | --- |
 | Callsign | Spider-Man |
 | Agent | ui-engineer |
-| Skills | apple-design, animation, motion-craft, unslop, mobile-responsive, graphify |
+| Skills | apple-design, animation, motion-craft, unslop, impeccable, design-system, mobile-responsive, web-design-guidelines, vercel-react-best-practices, agent-browser, graphify |
 | Tools | full |
 | Can do | build and QA distinctive, accessible interfaces |
 ```

@@ -1,4 +1,4 @@
-﻿---
+---
 description: "Maximally modular build/refactor (modular-coder)"
 agent: modular-coder
 subagent: true
