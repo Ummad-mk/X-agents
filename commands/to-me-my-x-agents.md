@@ -35,7 +35,7 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `qa-engineer` | SCOUT | dogfood, exploratory-testing, bug-report-writer, playwright-best-practices, api-security-testing, graphify | no-edit (read + shell) |
 | `explore` (built-in) | RADAR | none | read-only search |
 | `reverse-engineer` | RECON | reverse-engineer-anything + rea MCP (229 tools), dwarf-expert | full |
-| `ui-engineer` | PIXEL | apple-design, animation, motion-craft, unslop, impeccable, design-system, mobile-responsive, web-design-guidelines, vercel-react-best-practices, agent-browser, graphify | full |
+| `ui-engineer` | PIXEL | frontend-design, apple-design, animation, motion-craft, unslop, impeccable, design-system, mobile-responsive, web-design-guidelines, vercel-react-best-practices, agent-browser, graphify | full |
 | `ux-auditor` | SENSE | nielsen-usability-heuristics, ux-copy, accessibility, ui-ux-pro-max, web-design-guidelines, mobile-responsive, graphify | no-edit (read + shell) |
 | `mobile-engineer` | NOVA | expo-native-ui, expo-router, react-native-best-practices, animation, motion-craft, unslop, graphify | full |
 | `brand-designer` | ICON | canvas-design, impeccable, design-system | full |

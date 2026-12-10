@@ -1,7 +1,6 @@
 ---
 name: differential-review
 description: "Security-focused differential review of PRs and commits: blast radius, git blame context, test coverage, and regression checks."
-allowed-tools: Read Write Grep Glob Bash
 ---
 
 # Differential Security Review

@@ -1,7 +1,6 @@
 ---
 name: pptx
 description: "Create, read, edit, and split PowerPoint (.pptx/.potx) slide decks, layouts, and speaker notes."
-license: Complete terms in LICENSE.txt
 ---
 
 # PPTX creation, editing, and analysis

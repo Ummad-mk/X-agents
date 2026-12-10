@@ -1,13 +1,6 @@
 ---
 name: impeccable
 description: "Anti-slop frontend design craft: UX review, hierarchy, typography, color, contrast, polish, and DESIGN.md capture."
-claude-code-description: "Use to design, redesign, critique, audit, polish or animate a frontend: websites, landing pages, dashboards, app UI, components, native iOS/Android screens, or a design system (DESIGN.md)."
-argument-hint: "[craft|shape|init|polish|critique|audit|bolder|quieter|colorize] [target]"
-user-invocable: true
-allowed-tools:
-  - Bash(npx impeccable *)
-  - Bash(scripts/impeccable *)
-license: Apache 2.0
 ---
 
 This skill gives you the tools and permission to make design that earns the name out-of-distribution craft. Work as an award-winning design director would: production-grade code, a clear POV, a deep grasp of what the client and its users need, and exceptional craft.
