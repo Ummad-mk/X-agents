@@ -1,6 +1,6 @@
 # X-Agents
 
-A **36-agent development team** (38 on roll call with RADAR & CORE), **87 skill packs**, and **34 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
+A **36-agent development team** (38 on roll call with RADAR & CORE), **88 skill packs**, and **34 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
 
 Plain Markdown charters, portable by design: the roles, callsigns, skills and roll-call rules are tool-agnostic, and the reference frontmatter maps to every major agent runner.
 
@@ -32,7 +32,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **36 agent charters**, **87 skill packs** and **34 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`PIXEL`).
+A portable team definition: **36 agent charters**, **88 skill packs** and **34 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`PIXEL`).
 
 What makes it different from a folder of prompts:
 
@@ -141,7 +141,7 @@ Permission actions: `shell`, `edit`, `subagent`, `read`, `glob`, `grep`, `webfet
 
 | Platform / Environment | Status | Integration Path | Notes |
 | --- | --- | --- | --- |
-| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 36 agents, 87 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
+| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 36 agents, 88 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
 | **OpenCode** | Tested | `~/.config/opencode/` (`agents/`, `commands/`, `skills/`) | Native `mode`, `permissions`, `commands/`, and roll-call support |
 | **Claude Code** | Compatible | `.claude/agents/`, `.claude/commands/`, `.claude/skills/` | Map `permissions:` → `tools:` / `disallowedTools:` |
 | **Cursor / Codex / Cline** | Compatible | Rules / custom modes + skills | Uses `SKILL.md` standard and Markdown charters |
@@ -344,7 +344,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `qa-engineer` | SCOUT | dogfood, exploratory-testing, bug-report-writer, playwright-best-practices, api-security-testing, graphify | no-edit (read + shell) | hunt runtime bugs and file reproducible QA reports without editing code |
 | `explore` (built-in) | RADAR | none | read-only search | map codebases fast: files, symbols, entry points |
 | `reverse-engineer` | RECON | reverse-engineer-anything + rea MCP (229 tools), dwarf-expert | full | understand shipped apps and binaries without source |
-| `ui-engineer` | PIXEL | apple-design, animation, motion-craft, unslop, impeccable, design-system, mobile-responsive, web-design-guidelines, vercel-react-best-practices, agent-browser, graphify | full | build and QA distinctive, accessible interfaces |
+| `ui-engineer` | PIXEL | frontend-design, apple-design, animation, motion-craft, unslop, impeccable, design-system, mobile-responsive, web-design-guidelines, vercel-react-best-practices, agent-browser, graphify | full | build and QA distinctive, accessible interfaces |
 | `ux-auditor` | SENSE | nielsen-usability-heuristics, ux-copy, accessibility, ui-ux-pro-max, web-design-guidelines, mobile-responsive, graphify | no-edit (read + shell) | audit UX flows for friction, 1-tap ergonomics, clarity, and a11y without editing code |
 | `mobile-engineer` | NOVA | expo-native-ui, expo-router, react-native-best-practices, animation, motion-craft, unslop, graphify | full | build native-quality cross-platform apps, offline-first |
 | `brand-designer` | ICON | canvas-design, impeccable, design-system | full | build identity systems: logos, icons, colour, type |
@@ -399,6 +399,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `exploratory-testing` | Session-based exploratory QA across web, APIs, and CLI to uncover edge-case bugs |
 | `expo-router` | File-based Expo Router navigation, native stacks, tabs, modals, and search headers |
 | `find-skills` | Discover and install new community `SKILL.md` skills from the open `skills.sh` ecosystem |
+| `frontend-design` | Create distinctive, production-grade frontend interfaces avoiding generic AI aesthetics |
 | `game-development` | Cross-engine game architecture, loops, ECS, and engine workflows (Godot/Unity/Unreal/Web) |
 | `git-ops` | Git discipline: conflict protocol, safe rebase, recovery, commit hygiene |
 | `github-versions` | Reconstruct version + change inventory straight from GitHub |
@@ -578,7 +579,7 @@ X-agents/
 ├── README.md
 ├── LICENSE
 ├── agents/          36 charters (all on roll call + RADAR + CORE)
-├── skills/          87 skill packs
+├── skills/          88 skill packs
 └── commands/        34 commands
 ```
 
