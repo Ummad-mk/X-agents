@@ -1,10 +1,6 @@
 ---
 name: vercel-react-best-practices
 description: "React and Next.js performance guidelines: eliminate waterfalls, optimize bundles, and prevent wasted re-renders."
-license: MIT
-metadata:
-  author: vercel
-  version: "1.0.0"
 ---
 
 # Vercel React Best Practices

@@ -1,7 +1,6 @@
 ---
 name: pdf
 description: "Read, extract text/tables, merge, split, rotate, watermark, fill forms, OCR, and create PDF documents."
-license: Complete terms in LICENSE.txt
 ---
 
 # PDF Processing Guide

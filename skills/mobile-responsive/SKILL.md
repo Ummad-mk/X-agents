@@ -1,9 +1,6 @@
 ---
 name: mobile-responsive
 description: "Mobile-first responsive web UI (320px to desktop): prevent horizontal overflow, fluid typography, and touch-target QA."
-metadata:
-  author: AsadSumbul
-  version: "1.0.0"
 ---
 
 # Mobile Responsive

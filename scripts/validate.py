@@ -121,6 +121,12 @@ def main() -> int:
             errors.append(f"Skill {s}/SKILL.md name '{m_name.group(1).strip()}' != dir '{s}'")
         if not re.search(r"^description:", fm, re.M):
             errors.append(f"Skill {s}/SKILL.md missing 'description'")
+        else:
+            m_desc = re.search(r'(?ms)^description:\s*(.+?)(?=^[a-zA-Z_-]+:|\Z)', fm)
+            if m_desc:
+                desc_clean = re.sub(r"\s+", " ", m_desc.group(1).strip().lstrip(">-").strip()).strip("\"'")
+                if len(desc_clean) > 220:
+                    errors.append(f"Skill {s}/SKILL.md description too long ({len(desc_clean)} > 220 chars)")
 
     # 6. Validate README & roll-call sync
     readme = README_PATH.read_text(encoding="utf-8")
@@ -162,6 +168,15 @@ def main() -> int:
             if PERSONAL_PATH_RE.search(txt):
                 errors.append(f"Personal machine path leak in {p.relative_to(ROOT)}")
 
+    # 8. Token-budget guardrails for agent charters
+    total_agent_bytes = 0
+    for a in agent_ids:
+        sz = (AGENTS_DIR / f"{a}.md").stat().st_size
+        total_agent_bytes += sz
+        cap = 16500 if a in {"boss", "cyberguy"} else 8500
+        if sz > cap:
+            errors.append(f"Agent {a}.md exceeds token-budget size cap ({sz} > {cap} bytes)")
+
     if errors:
         print(f"VALIDATION FAILED ({len(errors)} error(s)):", file=sys.stderr)
         for err in errors:
@@ -169,7 +184,7 @@ def main() -> int:
         return 1
 
     print(
-        f"Validation passed: {len(agent_ids)} agents, "
+        f"Validation passed: {len(agent_ids)} agents (~{total_agent_bytes // 4} tok total), "
         f"{len(command_ids)} commands, {len(skill_ids)} skills."
     )
     return 0

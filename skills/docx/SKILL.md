@@ -1,7 +1,6 @@
 ---
 name: docx
 description: "Create, read, edit, and format Word (.docx/.dotx) documents, tables of contents, tracked changes, and templates."
-license: Complete terms in LICENSE.txt
 ---
 
 # DOCX creation, editing, and analysis
