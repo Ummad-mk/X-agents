@@ -38,7 +38,7 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `ui-engineer` | PIXEL | frontend-design, apple-design, animation, motion-craft, unslop, impeccable, design-system, mobile-responsive, web-design-guidelines, vercel-react-best-practices, agent-browser, graphify | full |
 | `ux-auditor` | SENSE | nielsen-usability-heuristics, ux-copy, accessibility, ui-ux-pro-max, web-design-guidelines, mobile-responsive, graphify | no-edit (read + shell) |
 | `mobile-engineer` | NOVA | expo-native-ui, expo-router, react-native-best-practices, animation, motion-craft, unslop, graphify | full |
-| `brand-designer` | ICON | canvas-design, impeccable, design-system | full |
+| `brand-designer` | ICON | canvas-design, impeccable, design-system, color-palette, algorithmic-color-palette, color-mode-and-theme | full |
 | `game-engineer` | QUEST | game-development, web-3d, graphify | full |
 | `blender-artist` | POLY | blender, animation, web-3d | full |
 | `doc-writer` | INK | notion-versions, docx, pdf, pptx, graphify | no-shell |

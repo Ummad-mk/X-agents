@@ -1,6 +1,6 @@
 # X-Agents
 
-A **36-agent development team** (38 on roll call with RADAR & CORE), **88 skill packs**, and **34 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
+A **36-agent development team** (38 on roll call with RADAR & CORE), **91 skill packs**, and **34 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
 
 Plain Markdown charters, portable by design: the roles, callsigns, skills and roll-call rules are tool-agnostic, and the reference frontmatter maps to every major agent runner.
 
@@ -32,7 +32,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **36 agent charters**, **88 skill packs** and **34 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`PIXEL`).
+A portable team definition: **36 agent charters**, **91 skill packs** and **34 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`PIXEL`).
 
 What makes it different from a folder of prompts:
 
@@ -141,7 +141,7 @@ Permission actions: `shell`, `edit`, `subagent`, `read`, `glob`, `grep`, `webfet
 
 | Platform / Environment | Status | Integration Path | Notes |
 | --- | --- | --- | --- |
-| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 36 agents, 88 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
+| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 36 agents, 91 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
 | **OpenCode** | Tested | `~/.config/opencode/` (`agents/`, `commands/`, `skills/`) | Native `mode`, `permissions`, `commands/`, and roll-call support |
 | **Claude Code** | Compatible | `.claude/agents/`, `.claude/commands/`, `.claude/skills/` | Map `permissions:` → `tools:` / `disallowedTools:` |
 | **Cursor / Codex / Cline** | Compatible | Rules / custom modes + skills | Uses `SKILL.md` standard and Markdown charters |
@@ -347,7 +347,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `ui-engineer` | PIXEL | frontend-design, apple-design, animation, motion-craft, unslop, impeccable, design-system, mobile-responsive, web-design-guidelines, vercel-react-best-practices, agent-browser, graphify | full | build and QA distinctive, accessible interfaces |
 | `ux-auditor` | SENSE | nielsen-usability-heuristics, ux-copy, accessibility, ui-ux-pro-max, web-design-guidelines, mobile-responsive, graphify | no-edit (read + shell) | audit UX flows for friction, 1-tap ergonomics, clarity, and a11y without editing code |
 | `mobile-engineer` | NOVA | expo-native-ui, expo-router, react-native-best-practices, animation, motion-craft, unslop, graphify | full | build native-quality cross-platform apps, offline-first |
-| `brand-designer` | ICON | canvas-design, impeccable, design-system | full | build identity systems: logos, icons, colour, type |
+| `brand-designer` | ICON | canvas-design, impeccable, design-system, color-palette, algorithmic-color-palette, color-mode-and-theme | full | build identity systems: logos, icons, colour, type |
 | `game-engineer` | QUEST | game-development, web-3d, graphify | full | build games that hit frame budgets and ship |
 | `blender-artist` | POLY | blender, animation, web-3d | full | build 3D assets and animation script-first in Blender |
 | `doc-writer` | INK | notion-versions, docx, pdf, pptx, graphify | no-shell | write accurate READMEs, API references and changelogs |
@@ -367,6 +367,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `accessibility` | WCAG 2.2 accessibility audit checklist, keyboard navigation, ARIA patterns, and screen-reader QA |
 | `agent-browser` | Fast browser automation CLI via accessibility snapshots (`@eN`), forms, screenshots, and web QA |
 | `agent-forge` | Design, build, debug and eval AI agents; tool schemas and agent loops |
+| `algorithmic-color-palette` | Derive perceptual OKLCH/HSL UI colour ramps, state variants, and brand-tinted greys from brand hexes |
 | `animation` | Motion recipes: entrances, transitions, choreography, micro-interactions |
 | `api-design-principles` | REST & GraphQL API design principles, versioning, pagination, and error standards |
 | `api-security-testing` | OWASP API Security Top 10 testing (BOLA/IDOR, auth, SSRF, injection) with PoC verification |
@@ -382,6 +383,8 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `ci-pipelines` | Fast, honest CI pipeline design: stage ordering, safe caching, and required merge gates |
 | `clean-code` | Clean Code heuristics, naming, function decomposition, SOLID, and safe refactoring |
 | `cleaner` | Scan drives, report reclaimable space, and clean only confirmed caches |
+| `color-mode-and-theme` | Design light/dark mode semantic colour mappings, elevation surfaces, and theme switching |
+| `color-palette` | Generate accessible 11-shade colour scales, semantic tokens, Tailwind v4 CSS, and WCAG contrast checks |
 | `cloud-architecture` | Cloud topology, multi-region/AZ failure domains, managed vs. self-hosted tradeoffs, and exit costs |
 | `co-work` | Multi-session concurrency: claim-before-edit, heartbeats, worktrees |
 | `containerization` | Small, reproducible, non-root multi-stage Docker/OCI images and runtime config |
@@ -579,7 +582,7 @@ X-agents/
 ├── README.md
 ├── LICENSE
 ├── agents/          36 charters (all on roll call + RADAR + CORE)
-├── skills/          88 skill packs
+├── skills/          91 skill packs
 └── commands/        34 commands
 ```
 
