@@ -1,5 +1,5 @@
 ---
-description: Read-only UX & 1-tap friction-reduction audit (ux-auditor / SENSE)
+description: Read-only UX & 1-tap friction-reduction audit (ux-auditor / FLOW)
 agent: ux-auditor
 subagent: true
 ---

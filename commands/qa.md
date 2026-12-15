@@ -1,5 +1,5 @@
 ---
-description: "Exploratory QA and runtime bug hunting without editing code (qa-engineer / SCOUT)"
+description: "Exploratory QA and runtime bug hunting without editing code (qa-engineer / FUZZ)"
 agent: qa-engineer
 subagent: true
 ---

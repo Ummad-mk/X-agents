@@ -784,7 +784,7 @@ One card per vulnerability, each in exactly this shape. The six numbered blocks 
 | Finding type | Trace labels, in order |
 |---|---|
 | Tainted data flow (injection, XSS, SSRF, traversal, deserialization) | SOURCE, FLOW (one line per hop), SINK, GAP |
-| Access control and authentication | ENTRY, GUARD (one line per control present), MISSING, RESOURCE |
+| Access control and authentication | ENTRY, UIGATE (one line per control present), MISSING, RESOURCE |
 | Configuration, headers, secrets, dependencies | SETTING, EFFECT, EXPOSURE |
 | Race condition | CHECK, WINDOW, ACT, MISSING |
 | Workflow or business logic | EXPECTED, SHORTCUT, MISSING, EFFECT |
@@ -802,7 +802,7 @@ GAP     no allow-list maps `sort` to a known column; identifiers cannot be param
 
 ```text
 ENTRY     src/routes/invoices.ts:22   GET /api/invoices/:id
-GUARD     src/middleware/auth.ts:9    requireAuth                           // authentication is enforced
+UIGATE     src/middleware/auth.ts:9    requireAuth                           // authentication is enforced
 MISSING   src/routes/invoices.ts:24   no owner or tenant predicate on the lookup
 RESOURCE  src/routes/invoices.ts:25   Invoice.findByPk(req.params.id)       // returns any tenant's invoice
 ```

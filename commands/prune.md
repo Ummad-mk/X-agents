@@ -1,5 +1,5 @@
 ---
-description: Read-only dead-code and unused-function audit (dead-code-auditor / GHOST)
+description: Read-only dead-code and unused-function audit (dead-code-auditor / PRUNE)
 agent: dead-code-auditor
 subagent: true
 ---
