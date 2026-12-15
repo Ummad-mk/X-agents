@@ -1,5 +1,5 @@
 ---
-description: "Observability, SLOs, and live incident triage (sre-engineer / ECHO)"
+description: "Observability, SLOs, and live incident triage (sre-engineer / PULSE)"
 agent: sre-engineer
 subagent: true
 ---
