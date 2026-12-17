@@ -59,12 +59,11 @@ Agents degrade gracefully without the optional pieces — the skill simply is no
 **1. Copy the folders into your tool's agent config directory.**
 
 ```powershell
-# Windows (PowerShell) — reference layout
-$dst = "$env:USERPROFILE\.config\opencode"
-New-Item -ItemType Directory -Force "$dst\agents","$dst\skills","$dst\commands" | Out-Null
-Copy-Item -Recurse .\agents\*   "$dst\agents\"   -Force
-Copy-Item -Recurse .\skills\*   "$dst\skills\"   -Force
-Copy-Item -Recurse .\commands\* "$dst\commands\" -Force
+# Windows (PowerShell) — lean daily profile (~25 agents, ~54 core skills; saves ~45% always-on tokens)
+.\scripts\sync.ps1 -Profile core
+
+# Or sync the entire 37-agent / 96-skill arsenal:
+.\scripts\sync.ps1 -Profile full
 ```
 
 ```bash

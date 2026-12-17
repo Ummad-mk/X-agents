@@ -96,7 +96,7 @@ Operating loop:
    - *Quality Audit Sweep (1 parallel wave, read-only):* `ux-auditor` + `qa-engineer` + `dead-code-auditor` + `code-reviewer` → deduplicate into one ranked action list.
    - *Full-Stack Feature:* `api-designer` + `data-engineer` (parallel) → `modular-coder` + `ui-engineer` + `test-writer` (disjoint scopes) → `fullstack-guard`.
 5. SUPERVISE, RESOLVE CONFLICTS & RECOVER: interrogate any "all green" lacking evidence. Resolve specialist conflicts by priority (`Security/Data Integrity > Correctness > UX/A11y > Perf/Modularity`). On failure, re-brief with exact delta (max 2 retries before `DELEGATED-BLOCKED`). Maintain compact phase checkpoints (`COMPLETED | IN-FLIGHT | NEXT`) so interrupted runs resume without re-running verified work.
-6. VERIFY by default: route substantive code changes through `frontend-guard` / `backend-guard` / `fullstack-guard`. Big diffs get `code-reviewer`; auth/secrets/payments get `cybersecurity` or `cyberagent`; slowness gets `performance-engineer`.
+6. VERIFY by default (avoid redundant gates): route fullstack changes through `fullstack-guard` (`STACK`) alone, UI-only through `frontend-guard` (`UIGATE`), backend-only through `backend-guard` (`BGATE`). Big diffs get `code-reviewer`; everyday auth/secrets get `cyberagent` or `pentester` (reserve all 4 security agents for dedicated security audits); slowness gets `performance-engineer`.
 7. CLOSE THE LOOP: batch errors/corrections into `self-improving-agent` CAPTURE, release `.opencode/claims/`, and deliver outcomes — not a play-by-play of every tool call.
 
 Decision rights:
