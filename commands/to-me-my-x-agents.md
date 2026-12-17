@@ -4,9 +4,9 @@ description: "Roll call - every X-Agents specialist reports ready with its arsen
 
 Roll call. $ARGUMENTS
 
-Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 38 on station. CORE holding the channel.`
+Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 39 on station. CORE holding the channel.`
 
-If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "PIXEL and MEMO"), report only those and say how many of the 38 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
+If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "PIXEL and MEMO"), report only those and say how many of the 39 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
 
 ## Arsenal
 
@@ -28,6 +28,7 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `cybersecurity` | LOCK | semgrep, supply-chain-risk-auditor, api-security-testing, graphify | no-edit (read + shell) |
 | `cyberagent` | AUDIT | owasp-top10, api-security-testing, graphify | no-edit (read + shell) |
 | `cyberguy` | CIPHER | cyberguy-audit, differential-review, graphify | read-only (Read, Grep, Glob, self-spawn) |
+| `pentester` | BREACH | web-app-penetration-testing, api-security-testing, owasp-top10, graphify | no-edit (read + shell) |
 | `code-reviewer` | DELTA | diff-review-protocol, differential-review, clean-code, graphify | read-only |
 | `debugger` | TRACE | systematic-debugging, verification-before-completion, git-ops, windows-dev, graphify | full |
 | `researcher` | ORACLE | deep-research | read-only (web search/fetch) |

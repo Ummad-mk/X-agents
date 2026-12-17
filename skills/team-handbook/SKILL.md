@@ -49,6 +49,7 @@ Structure: **you → boss (decisions & verdicts) → manager (ordering & gates) 
 - `researcher` — web/docs research, triangulated and version-pinned.
 - `cybersecurity` — threat model + exploit-path audit (reports, never fixes).
 - `cyberagent` (AUDIT) — the independent audit stage: OWASP Top 10:2025 classified assessment and formal report with a pass/conditional/fail verdict; reports, never fixes.
+- `pentester` (BREACH) — authorized live/local web & API security probing (`web-app-penetration-testing`, `api-security-testing`); finds auth bypasses, IDOR, and entry points without editing code (`edit: deny`).
 
 ### Gates & release (verify, never build)
 - `frontend-guard` / `backend-guard` / `fullstack-guard` — nothing-broken gates on their side of the boundary; `fullstack-guard` also audits cross-boundary contracts.
@@ -66,6 +67,7 @@ Every agent has one lane. If a job touches two lanes, it is two jobs with a hand
 | Ongoing security hardening, Semgrep SAST, supply-chain dependency risk | `cybersecurity` (LOCK) | OWASP audit → AUDIT; zero-shell deep differential trace → CIPHER |
 | Independent OWASP Top 10:2025 compliance audit and verdict | `cyberagent` (AUDIT) | SAST/supply-chain hardening → LOCK; zero-shell deep trace → CIPHER |
 | Zero-shell analytical & differential security audit (Regular/Janissaries/Basilica) | `cyberguy` (CIPHER) | shell SAST/supply-chain → LOCK; OWASP audit → AUDIT; non-security diff → DELTA |
+| Authorized local/staging live web & API security probe (`edit: deny`) | `pentester` (BREACH) | static SAST/deps → LOCK; static OWASP audit → AUDIT; fixes → FORGE/PIXEL/TRACE |
 | CI/CD pipelines, deployment, containers, runtime infra | `devops` (RACK) | telemetry/SLOs/incidents → PULSE; scripts → AUTO; design → ATLAS |
 | Telemetry (OTel/logs/metrics), SLOs, error budgets, incident triage | `sre-engineer` (PULSE) | CI/CD & deploy → RACK; app bug fix → TRACE; profiling → VOLT |
 | Reusable scripts, Ansible playbooks, scheduled/event jobs | `automation-engineer` (AUTO) | pipelines and deploys → RACK; architecture → ATLAS |

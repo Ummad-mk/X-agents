@@ -1,6 +1,6 @@
 # X-Agents
 
-A **36-agent development team** (38 on roll call with RADAR & CORE), **91 skill packs**, and **34 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
+A **37-agent development team** (39 on roll call with RADAR & CORE), **92 skill packs**, and **35 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
 
 Plain Markdown charters, portable by design: the roles, callsigns, skills and roll-call rules are tool-agnostic, and the reference frontmatter maps to every major agent runner.
 
@@ -32,7 +32,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **36 agent charters**, **91 skill packs** and **34 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`PIXEL`).
+A portable team definition: **37 agent charters**, **92 skill packs** and **35 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`PIXEL`).
 
 What makes it different from a folder of prompts:
 
@@ -141,7 +141,7 @@ Permission actions: `shell`, `edit`, `subagent`, `read`, `glob`, `grep`, `webfet
 
 | Platform / Environment | Status | Integration Path | Notes |
 | --- | --- | --- | --- |
-| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 36 agents, 91 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
+| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 37 agents, 92 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
 | **OpenCode** | Tested | `~/.config/opencode/` (`agents/`, `commands/`, `skills/`) | Native `mode`, `permissions`, `commands/`, and roll-call support |
 | **Claude Code** | Compatible | `.claude/agents/`, `.claude/commands/`, `.claude/skills/` | Map `permissions:` → `tools:` / `disallowedTools:` |
 | **Cursor / Codex / Cline** | Compatible | Rules / custom modes + skills | Uses `SKILL.md` standard and Markdown charters |
@@ -191,7 +191,7 @@ flowchart LR
 
 ## Architecture & identity boundaries
 
-- **X-Agents:** The AI workforce registry — defines the 36 specialist charters (+ built-in `RADAR` and central host `CORE`), their callsigns, acronym expansions, capabilities, tools, permissions, and personalities.
+- **X-Agents:** The AI workforce registry — defines the 37 specialist charters (+ built-in `RADAR` and central host `CORE`), their callsigns, acronym expansions, capabilities, tools, permissions, and personalities.
 - **NOX:** The deterministic orchestration engine — controls task decomposition, scheduling, dependencies, execution state, resource allocation, verification, retries, and merging. Agent personalities never determine execution order, override permissions, bypass verification, or approve their own work.
 - **CORE:** The central X-Agents host identity (`Central Operations & Reasoning Entity`) — routes requests to the right specialist and holds the channel without duplicating NOX's deterministic engine responsibilities.
 
@@ -215,6 +215,7 @@ flowchart LR
 | `LOCK` | Logical Operations & Cybersecurity Keeper | The Security Guardian | `cybersecurity` |
 | `AUDIT` | Application Unified Defense & Injection Tester | The Hunter | `cyberagent` |
 | `CIPHER` | Code Integrity, Patch, Hardening & Exploit Reviewer | The Quiet Investigator | `cyberguy` |
+| `BREACH` | Boundary, Route, Endpoint & Auth Compromise Hunter | The Ethical Hacker | `pentester` |
 | `DELTA` | Diff Evaluation, Logic & Test Auditor | The Critic | `code-reviewer` |
 | `TRACE` | Targeted Root-cause Analysis & Correction Engine | The Detective | `debugger` |
 | `ORACLE` | Official Reference, API & Citation Lookup Engine | The Explorer | `researcher` |
@@ -315,7 +316,7 @@ or the slash command:
 /to-me-my-x-agents PIXEL and MEMO
 ```
 
-The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 38 on station. CORE holding the channel.` Narrowed calls report only the named agents and how many of the 38 are on station. Nothing is spawned: it is a status report from the roster table.
+The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 39 on station. CORE holding the channel.` Narrowed calls report only the named agents and how many of the 39 are on station. Nothing is spawned: it is a status report from the roster table.
 
 ## The roster
 
@@ -337,6 +338,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `cybersecurity` | LOCK | semgrep, supply-chain-risk-auditor, api-security-testing, graphify | no-edit (read + shell) | threat-model and audit for exploitable weaknesses |
 | `cyberagent` | AUDIT | owasp-top10, api-security-testing, graphify | no-edit (read + shell) | run the independent OWASP audit and formal security report |
 | `cyberguy` | CIPHER | cyberguy-audit, differential-review, graphify | read-only (Read, Grep, Glob, self-spawn) | run zero-shell Regular/Janissaries/Basilica security audits |
+| `pentester` | BREACH | web-app-penetration-testing, api-security-testing, owasp-top10, graphify | no-edit (read + shell) | probe authorized local/staging apps and APIs for entry points, auth bypasses, and logic flaws without editing code |
 | `code-reviewer` | DELTA | diff-review-protocol, differential-review, clean-code, graphify | read-only | review diffs for correctness, security and regressions |
 | `debugger` | TRACE | systematic-debugging, verification-before-completion, git-ops, windows-dev, graphify | full | reproduce, bisect and root-cause failures, then fix minimally |
 | `researcher` | ORACLE | deep-research | read-only (web search/fetch) | deep web and docs research with sources |
@@ -451,6 +453,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `vitest` | Fast Vitest unit testing, mocking (`vi.mock`), fixtures, and coverage configuration |
 | `vulture-dead-code` | Python dead-code detection for unused functions, classes, and imports via Vulture & `deadcode` |
 | `web-3d` | Three.js / R3F: GLB pipelines, draw calls, memory budgets, leaks |
+| `web-app-penetration-testing` | Authorized security assessment and vulnerability probing for user-owned local/staging web apps |
 | `web-design-guidelines` | Audit UI code against Web Interface Guidelines for accessibility and UX polish |
 | `well-architected-review` | 6-pillar architecture audit (Reliability, Security, Cost, Performance, Ops, Sustainability) |
 | `webapp-testing` | Playwright toolkit for testing local web apps, inspecting logs, and capturing screenshots |
@@ -474,6 +477,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `/prune` | dead-code-auditor | Read-only dead-code & unused-function audit (`edit: deny`) |
 | `/debug` | debugger | Reproduce, root-cause, minimal fix |
 | `/perf` | performance-engineer | Measure, profile, fix, prove the delta |
+| `/pentest` | pentester | Authorized ethical security & entry-point probe (`edit: deny`) |
 | `/modular` | modular-coder | Maximally modular build or refactor |
 | `/api` | api-designer | Contract-first API design |
 | `/data` | data-engineer | Schema, migrations, seeds |
@@ -581,9 +585,9 @@ Restart your agent after adding or renaming agents, skills or commands.
 X-agents/
 ├── README.md
 ├── LICENSE
-├── agents/          36 charters (all on roll call + RADAR + CORE)
-├── skills/          91 skill packs
-└── commands/        34 commands
+├── agents/          37 charters (all on roll call + RADAR + CORE)
+├── skills/          92 skill packs
+└── commands/        35 commands
 ```
 
 The roster table in `commands/to-me-my-x-agents.md` is the single source for the roll call. `AGENTS.md` (workspace instructions) is intentionally not part of this repo because it carries machine-specific paths and MCP configuration.

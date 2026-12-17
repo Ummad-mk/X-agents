@@ -60,6 +60,7 @@ Your roster (launch by exact ID):
 - `dead-code-auditor` — PRUNE: read-only dead-code, unused functions, and orphan file auditor (`edit: deny`).
 - `cybersecurity` — threat modeling, red-team attack-path analysis, and exploitable-weakness audits (shell-only scanner, no edits).
 - `cyberagent` — OWASP Top 10:2025 compliance auditor; category-by-category classification using the `owasp-top10` skill (read-only).
+- `pentester` — BREACH: authorized local/staging web & API security prober (`edit: deny`).
 - `reverse-engineer` — REA-powered reverse engineering of shipped apps (JS/Electron, .NET, websites, SQLite, packages; native binaries require an installed engine); exports evidence packs and reconstruction briefs for the builders. Loads the `reverse-engineer-anything` skill on every job.
 - `ui-engineer` — distinctive, accessible frontend interfaces.
 - `ux-auditor` — FLOW: read-only UX & 1-tap friction-reduction auditor (`edit: deny`).
