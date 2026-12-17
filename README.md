@@ -1,6 +1,6 @@
 # X-Agents
 
-A **37-agent development team** (39 on roll call with RADAR & CORE), **92 skill packs**, and **35 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
+A **37-agent development team** (39 on roll call with RADAR & CORE), **93 skill packs**, and **35 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
 
 Plain Markdown charters, portable by design: the roles, callsigns, skills and roll-call rules are tool-agnostic, and the reference frontmatter maps to every major agent runner.
 
@@ -32,7 +32,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **37 agent charters**, **92 skill packs** and **35 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`PIXEL`).
+A portable team definition: **37 agent charters**, **93 skill packs** and **35 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`PIXEL`).
 
 What makes it different from a folder of prompts:
 
@@ -141,7 +141,7 @@ Permission actions: `shell`, `edit`, `subagent`, `read`, `glob`, `grep`, `webfet
 
 | Platform / Environment | Status | Integration Path | Notes |
 | --- | --- | --- | --- |
-| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 37 agents, 92 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
+| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 37 agents, 93 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
 | **OpenCode** | Tested | `~/.config/opencode/` (`agents/`, `commands/`, `skills/`) | Native `mode`, `permissions`, `commands/`, and roll-call support |
 | **Claude Code** | Compatible | `.claude/agents/`, `.claude/commands/`, `.claude/skills/` | Map `permissions:` → `tools:` / `disallowedTools:` |
 | **Cursor / Codex / Cline** | Compatible | Rules / custom modes + skills | Uses `SKILL.md` standard and Markdown charters |
@@ -338,7 +338,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `cybersecurity` | LOCK | semgrep, supply-chain-risk-auditor, api-security-testing, graphify | no-edit (read + shell) | threat-model and audit for exploitable weaknesses |
 | `cyberagent` | AUDIT | owasp-top10, api-security-testing, graphify | no-edit (read + shell) | run the independent OWASP audit and formal security report |
 | `cyberguy` | CIPHER | cyberguy-audit, differential-review, graphify | read-only (Read, Grep, Glob, self-spawn) | run zero-shell Regular/Janissaries/Basilica security audits |
-| `pentester` | BREACH | web-app-penetration-testing, api-security-testing, owasp-top10, graphify | no-edit (read + shell) | probe authorized local/staging apps and APIs for entry points, auth bypasses, and logic flaws without editing code |
+| `pentester` | BREACH | web-app-penetration-testing, web-security-review, api-security-testing, owasp-top10, graphify | no-edit (read + shell) | probe authorized local/staging apps and APIs for entry points, auth bypasses, and logic flaws without editing code |
 | `code-reviewer` | DELTA | diff-review-protocol, differential-review, clean-code, graphify | read-only | review diffs for correctness, security and regressions |
 | `debugger` | TRACE | systematic-debugging, verification-before-completion, git-ops, windows-dev, graphify | full | reproduce, bisect and root-cause failures, then fix minimally |
 | `researcher` | ORACLE | deep-research | read-only (web search/fetch) | deep web and docs research with sources |
@@ -455,6 +455,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `web-3d` | Three.js / R3F: GLB pipelines, draw calls, memory budgets, leaks |
 | `web-app-penetration-testing` | Authorized security assessment and vulnerability probing for user-owned local/staging web apps |
 | `web-design-guidelines` | Audit UI code against Web Interface Guidelines for accessibility and UX polish |
+| `web-security-review` | Review web apps and server-side frameworks against OWASP Top 10 risks (auth, injection, XSS) |
 | `well-architected-review` | 6-pillar architecture audit (Reliability, Security, Cost, Performance, Ops, Sustainability) |
 | `webapp-testing` | Playwright toolkit for testing local web apps, inspecting logs, and capturing screenshots |
 | `windows-dev` | Windows/PowerShell survival rules: syntax, paths, locks, exit codes |
@@ -586,7 +587,7 @@ X-agents/
 ├── README.md
 ├── LICENSE
 ├── agents/          37 charters (all on roll call + RADAR + CORE)
-├── skills/          92 skill packs
+├── skills/          93 skill packs
 └── commands/        35 commands
 ```
 

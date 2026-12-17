@@ -28,7 +28,7 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `cybersecurity` | LOCK | semgrep, supply-chain-risk-auditor, api-security-testing, graphify | no-edit (read + shell) |
 | `cyberagent` | AUDIT | owasp-top10, api-security-testing, graphify | no-edit (read + shell) |
 | `cyberguy` | CIPHER | cyberguy-audit, differential-review, graphify | read-only (Read, Grep, Glob, self-spawn) |
-| `pentester` | BREACH | web-app-penetration-testing, api-security-testing, owasp-top10, graphify | no-edit (read + shell) |
+| `pentester` | BREACH | web-app-penetration-testing, web-security-review, api-security-testing, owasp-top10, graphify | no-edit (read + shell) |
 | `code-reviewer` | DELTA | diff-review-protocol, differential-review, clean-code, graphify | read-only |
 | `debugger` | TRACE | systematic-debugging, verification-before-completion, git-ops, windows-dev, graphify | full |
 | `researcher` | ORACLE | deep-research | read-only (web search/fetch) |
