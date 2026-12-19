@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Repository consistency and hygiene validator for X-agents."""
 
+import json
 import re
 import subprocess
 import sys
@@ -168,7 +169,30 @@ def main() -> int:
             if PERSONAL_PATH_RE.search(txt):
                 errors.append(f"Personal machine path leak in {p.relative_to(ROOT)}")
 
-    # 8. Token-budget guardrails for agent charters
+    # 8. Validate plugin.json and rules/AGENTS.md (self-contained plugin files)
+    plugin_path = ROOT / "plugin.json"
+    if not plugin_path.is_file():
+        errors.append("Missing root plugin.json")
+    else:
+        try:
+            pdata = json.loads(plugin_path.read_text(encoding="utf-8"))
+            for key in ("name", "version"):
+                if not pdata.get(key):
+                    errors.append(f"plugin.json missing '{key}'")
+        except json.JSONDecodeError as exc:
+            errors.append(f"plugin.json invalid JSON: {exc}")
+
+    rules_path = ROOT / "rules" / "AGENTS.md"
+    if not rules_path.is_file():
+        errors.append("Missing rules/AGENTS.md")
+    else:
+        rb = rules_path.read_bytes()
+        if rb.startswith(b"\xef\xbb\xbf"):
+            errors.append("UTF-8 BOM found in rules/AGENTS.md")
+        if PERSONAL_PATH_RE.search(rb.decode("utf-8", errors="ignore")):
+            errors.append("Personal machine path leak in rules/AGENTS.md")
+
+    # 9. Token-budget guardrails for agent charters
     total_agent_bytes = 0
     for a in agent_ids:
         sz = (AGENTS_DIR / f"{a}.md").stat().st_size

@@ -79,7 +79,28 @@ function Sync-Target {
 
   $agCount = (Get-ChildItem $agDir -Filter "*.md").Count
   $skCount = (Get-ChildItem $skDir -Directory).Count
-  Write-Output "Synced [$Profile] -> $TargetDir ($agCount agents, $skCount skills)"
+  $cmCount = (Get-ChildItem $cmDir -Filter "*.md").Count
+
+  # Sync plugin.json and profile-aware rules/AGENTS.md for Antigravity
+  if ($IsPlugin) {
+    $pluginSrc = Join-Path $RepoRoot "plugin.json"
+    if (Test-Path $pluginSrc) { Copy-Item $pluginSrc (Join-Path $TargetDir "plugin.json") -Force }
+
+    $rulesSrc = Join-Path $RepoRoot "rules\AGENTS.md"
+    if (Test-Path $rulesSrc) {
+      $rulesDstDir = Join-Path $TargetDir "rules"
+      New-Item -ItemType Directory -Force -Path $rulesDstDir | Out-Null
+      $rulesTxt = Get-Content $rulesSrc -Raw -Encoding UTF8
+      $rulesTxt = [regex]::Replace(
+        $rulesTxt,
+        "(?m)^\d+ specialist agents, \d+ skill packs, \d+ slash commands\.(?: \([^\)]+\))?$",
+        "$agCount specialist agents, $skCount skill packs, $cmCount slash commands. (active profile: $Profile)"
+      )
+      [System.IO.File]::WriteAllText((Join-Path $rulesDstDir "AGENTS.md"), $rulesTxt, [System.Text.UTF8Encoding]::new($false))
+    }
+  }
+
+  Write-Output "Synced [$Profile] -> $TargetDir ($agCount agents, $skCount skills, $cmCount commands)"
 }
 
 Sync-Target -TargetDir "$env:USERPROFILE\.gemini\config\plugins\x-agents" -IsPlugin $true
