@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   Sync X-Agents to Antigravity and OpenCode using either a lean 'core' profile
   (low always-on token tax for daily dev) or 'full' (all 37 agents & 96 skills).
@@ -33,8 +33,8 @@ $CoreSkills = @(
   # Frontend, UX & Design
   "frontend-design", "unslop", "impeccable", "design-system", "mobile-responsive",
   "web-design-guidelines", "vercel-react-best-practices", "color-palette",
-  "color-mode-and-theme", "ui-ux-pro-max", "ux-copy", "accessibility",
-  "nielsen-usability-heuristics",
+  "algorithmic-color-palette", "color-mode-and-theme", "ui-ux-pro-max", "ux-copy",
+  "accessibility", "nielsen-usability-heuristics",
   # Mobile
   "expo-native-ui", "expo-router", "react-native-best-practices", "flutter-apply-architecture-best-practices",
   # Testing, QA, Dead Code & Security
@@ -42,8 +42,8 @@ $CoreSkills = @(
   "pytest-coverage", "dogfood", "exploratory-testing", "bug-report-writer",
   "dead-code", "knip-deadcode", "diff-review-protocol", "owasp-top10",
   "web-app-penetration-testing", "web-security-review", "api-security-testing",
-  # DevOps & Slash wrappers
-  "containerization", "ci-pipelines", "deep-research",
+  # DevOps, Release, Cleanup & Slash wrappers
+  "containerization", "ci-pipelines", "deep-research", "github-versions", "cleaner",
   "scout", "ux", "prune", "qa"
 )
 
@@ -56,16 +56,31 @@ function Sync-Target {
   $cmDir = Join-Path $TargetDir "commands"
   New-Item -ItemType Directory -Force -Path $agDir, $skDir, $cmDir | Out-Null
 
-  # Clean stale agent/skill/command entries so 'core' removes niche bloat
-  Get-ChildItem $agDir -Filter "*.md" | Remove-Item -Force
-  Get-ChildItem $skDir -Directory | Remove-Item -Recurse -Force
-  Get-ChildItem $cmDir -Filter "*.md" | Remove-Item -Force
-
   if ($Profile -eq "full") {
     Copy-Item "$RepoRoot\agents\*.md" $agDir -Force
     Copy-Item "$RepoRoot\skills\*" $skDir -Recurse -Force
     Copy-Item "$RepoRoot\commands\*.md" $cmDir -Force
   } else {
+    $desiredCmds = @()
+    foreach ($cf in (Get-ChildItem "$RepoRoot\commands\*.md")) {
+      $cRaw = Get-Content $cf.FullName -Raw -Encoding UTF8
+      $fmMatch = [regex]::Match($cRaw, "(?s)^---\r?\n(.*?)\r?\n---")
+      $include = $true
+      if ($fmMatch.Success) {
+        $agMatch = [regex]::Match($fmMatch.Groups[1].Value, "(?m)^agent:\s*(.+)$")
+        if ($agMatch.Success) {
+          $targetAg = $agMatch.Groups[1].Value.Trim().Trim('"', "'")
+          $include = ($CoreAgents -contains $targetAg)
+        }
+      }
+      if ($include) { $desiredCmds += $cf.Name }
+    }
+
+    # Remove only stale entries not in the 'core' profile (avoids Windows file locks on kept dirs)
+    Get-ChildItem $agDir -Filter "*.md" | Where-Object { $CoreAgents -notcontains $_.BaseName } | Remove-Item -Force
+    Get-ChildItem $skDir -Directory | Where-Object { $CoreSkills -notcontains $_.Name } | Remove-Item -Recurse -Force
+    Get-ChildItem $cmDir -Filter "*.md" | Where-Object { $desiredCmds -notcontains $_.Name } | Remove-Item -Force
+
     foreach ($a in $CoreAgents) {
       $src = Join-Path $RepoRoot "agents\$a.md"
       if (Test-Path $src) { Copy-Item $src $agDir -Force }
@@ -74,7 +89,9 @@ function Sync-Target {
       $src = Join-Path $RepoRoot "skills\$s"
       if (Test-Path $src) { Copy-Item $src $skDir -Recurse -Force }
     }
-    Copy-Item "$RepoRoot\commands\*.md" $cmDir -Force
+    foreach ($cn in $desiredCmds) {
+      Copy-Item (Join-Path $RepoRoot "commands\$cn") $cmDir -Force
+    }
   }
 
   $agCount = (Get-ChildItem $agDir -Filter "*.md").Count
@@ -96,6 +113,40 @@ function Sync-Target {
         "(?m)^\d+ specialist agents, \d+ skill packs, \d+ slash commands\.(?: \([^\)]+\))?$",
         "$agCount specialist agents, $skCount skill packs, $cmCount slash commands. (active profile: $Profile)"
       )
+
+      if ($Profile -eq "core") {
+        $installedCmds = @((Get-ChildItem $cmDir -Filter "*.md").BaseName)
+        $dot = [string][char]0x00B7
+        $sep = " $dot "
+        $arrow = [string][char]0x2192
+
+        # Filter Callsign = Agent ID lookup list to installed core agents
+        $rulesTxt = [regex]::Replace(
+          $rulesTxt,
+          '(?m)^(\*\*Callsign = Agent ID:\*\* )(.+)$',
+          {
+            param($m)
+            $kept = ($m.Groups[2].Value -split [regex]::Escape($sep)) | Where-Object {
+              $_ -match '=`([^`]+)`' -and ($CoreAgents -contains $Matches[1])
+            }
+            $m.Groups[1].Value + ($kept -join $sep)
+          }
+        )
+        # Filter Slash Commands list to installed core commands
+        $cmdPattern = '(?m)^(\x60/[a-z0-9-]+\x60' + [regex]::Escape($arrow) + '.+)$'
+        $rulesTxt = [regex]::Replace(
+          $rulesTxt,
+          $cmdPattern,
+          {
+            param($m)
+            $kept = ($m.Groups[1].Value -split [regex]::Escape($sep)) | Where-Object {
+              $_ -match '^\x60/([a-z0-9-]+)\x60' -and ($installedCmds -contains $Matches[1])
+            }
+            $kept -join $sep
+          }
+        )
+      }
+
       [System.IO.File]::WriteAllText((Join-Path $rulesDstDir "AGENTS.md"), $rulesTxt, [System.Text.UTF8Encoding]::new($false))
     }
   }

@@ -192,7 +192,33 @@ def main() -> int:
         if PERSONAL_PATH_RE.search(rb.decode("utf-8", errors="ignore")):
             errors.append("Personal machine path leak in rules/AGENTS.md")
 
-    # 9. Token-budget guardrails for agent charters
+    # 9. Validate scripts/sync.ps1 core profile consistency
+    sync_path = ROOT / "scripts" / "sync.ps1"
+    if sync_path.is_file():
+        sync_txt = sync_path.read_text(encoding="utf-8")
+        m_ca = re.search(r"\$CoreAgents\s*=\s*@\((.*?)\)", sync_txt, re.S)
+        m_cs = re.search(r"\$CoreSkills\s*=\s*@\((.*?)\)", sync_txt, re.S)
+        if not m_ca or not m_cs:
+            errors.append("scripts/sync.ps1 missing $CoreAgents or $CoreSkills list")
+        else:
+            core_agents = re.findall(r'"([^"]+)"', m_ca.group(1))
+            core_skills = set(re.findall(r'"([^"]+)"', m_cs.group(1)))
+            for a in core_agents:
+                if a not in agent_ids:
+                    errors.append(f"sync.ps1 $CoreAgents references unknown agent '{a}'")
+                elif a in charter_skills and not charter_skills[a].lower().startswith("none"):
+                    declared = [p.strip().split()[0] for p in charter_skills[a].split(",") if p.strip()]
+                    if declared and not any(s in core_skills for s in declared):
+                        errors.append(f"Core agent '{a}' has none of its declared skills in $CoreSkills")
+            for s in sorted(core_skills):
+                if s not in skill_ids:
+                    errors.append(f"sync.ps1 $CoreSkills references unknown skill '{s}'")
+            # Check key single-purpose core agents have their own namesake skill
+            for namesake in ("cleaner",):
+                if namesake in core_agents and namesake not in core_skills:
+                    errors.append(f"Core agent '{namesake}' is missing its namesake skill '{namesake}' in $CoreSkills")
+
+    # 10. Token-budget guardrails for agent charters
     total_agent_bytes = 0
     for a in agent_ids:
         sz = (AGENTS_DIR / f"{a}.md").stat().st_size
