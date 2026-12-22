@@ -15,7 +15,7 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `boss` | CHIEF | team-handbook, brainstorming, git-ops, graphify | orchestrator (full + spawn) |
 | `manager` | ORDER | co-work, team-handbook, graphify | orchestrator (full + spawn) |
 | `self-improving-agent` | MEMO | none (lessons log) | no-shell |
-| `modular-coder` | FORGE | clean-code, verification-before-completion, git-ops, windows-dev, graphify | full |
+| `modular-coder` | FORGE | clean-code, verification-before-completion, rust-porting, git-ops, windows-dev, graphify | full |
 | `api-designer` | APEX | openapi-contract-design, api-design-principles, graphql-schema, graphify | full |
 | `data-engineer` | DATUM | supabase-postgres-best-practices, prisma-database-setup, graphify | full |
 | `devops` | RACK | containerization, ci-pipelines, infrastructure-as-code, kubernetes-operations, git-ops, windows-dev, graphify | full |

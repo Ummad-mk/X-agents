@@ -1,6 +1,6 @@
 # X-Agents
 
-A **37-agent development team** (39 on roll call with RADAR & CORE), **97 skill packs**, and **36 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
+A **37-agent development team** (39 on roll call with RADAR & CORE), **98 skill packs**, and **36 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
 
 Plain Markdown charters, portable by design: the roles, callsigns, skills and roll-call rules are tool-agnostic, and the reference frontmatter maps to every major agent runner.
 
@@ -32,7 +32,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **37 agent charters**, **97 skill packs** and **36 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`PIXEL`).
+A portable team definition: **37 agent charters**, **98 skill packs** and **36 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`PIXEL`).
 
 What makes it different from a folder of prompts:
 
@@ -59,19 +59,19 @@ Agents degrade gracefully without the optional pieces — the skill simply is no
 **1. Copy the folders into your tool's agent config directory.**
 
 ```powershell
-# Windows (PowerShell) — lean daily profile (25 agents, 58 core skills, 27 commands)
+# Windows (PowerShell) — lean daily profile (25 agents, 59 core skills, 27 commands)
 .\scripts\sync.ps1 -Profile core
 
-# Or sync the entire 37-agent / 97-skill / 36-command arsenal:
+# Or sync the entire 37-agent / 98-skill / 36-command arsenal:
 .\scripts\sync.ps1 -Profile full
 ```
 
 ```bash
-# macOS / Linux — lean daily profile (25 agents, 58 core skills, 27 commands)
+# macOS / Linux — lean daily profile (25 agents, 59 core skills, 27 commands)
 chmod +x ./scripts/sync.sh
 ./scripts/sync.sh core
 
-# Or sync the entire 37-agent / 97-skill / 36-command arsenal:
+# Or sync the entire 37-agent / 98-skill / 36-command arsenal:
 ./scripts/sync.sh full
 ```
 
@@ -141,7 +141,7 @@ Permission actions: `shell`, `edit`, `subagent`, `read`, `glob`, `grep`, `webfet
 
 | Platform / Environment | Status | Integration Path | Notes |
 | --- | --- | --- | --- |
-| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 37 agents, 97 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
+| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 37 agents, 98 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
 | **OpenCode** | Tested | `~/.config/opencode/` (`agents/`, `commands/`, `skills/`) | Native `mode`, `permissions`, `commands/`, and roll-call support |
 | **Claude Code** | Compatible | `.claude/agents/`, `.claude/commands/`, `.claude/skills/` | Map `permissions:` → `tools:` / `disallowedTools:` |
 | **Cursor / Codex / Cline** | Compatible | Rules / custom modes + skills | Uses `SKILL.md` standard and Markdown charters |
@@ -325,7 +325,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `boss` | CHIEF | team-handbook, brainstorming, git-ops, graphify | orchestrator (full + spawn) | run the whole job: plan, delegate, verify, deliver |
 | `manager` | ORDER | co-work, team-handbook, graphify | orchestrator (full + spawn) | run multi-agent chains in strict order with gates |
 | `self-improving-agent` | MEMO | none (lessons log) | no-shell | remember: recall lessons and capture every error and correction |
-| `modular-coder` | FORGE | clean-code, verification-before-completion, git-ops, windows-dev, graphify | full | write and refactor modular, maintainable code |
+| `modular-coder` | FORGE | clean-code, verification-before-completion, rust-porting, git-ops, windows-dev, graphify | full | write and refactor modular, maintainable code |
 | `api-designer` | APEX | openapi-contract-design, api-design-principles, graphql-schema, graphify | full | design API contracts as specs before code exists |
 | `data-engineer` | DATUM | supabase-postgres-best-practices, prisma-database-setup, graphify | full | design schemas, safe migrations and indexes from evidence |
 | `devops` | RACK | containerization, ci-pipelines, infrastructure-as-code, kubernetes-operations, git-ops, windows-dev, graphify | full | build reproducible Docker, CI/CD and deploy config |
@@ -436,6 +436,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `pytest-coverage` | Run pytest with branch/line coverage and close untested Python code gaps |
 | `qa` | Read-only exploratory QA and runtime bug hunting via FUZZ (`qa-engineer`) |
 | `react-native-best-practices` | React Native performance: FPS, TTI, Hermes, FlashList, bundle size, and leak fixes |
+| `rust-porting` | Incremental, behavior-preserving translation of JS/TS, Python, or Go codebases into idiomatic Rust |
 | `scalability-design` | 10× load architecture: remove single-point bottlenecks, shared-state contention, and scaling tradeoffs |
 | `scout` | Read-only reconnaissance & audit across any subagent, codebase, architecture, security, or QA target |
 | `semgrep` | Multi-language Semgrep SAST scanning with batched rulesets and SARIF output |
@@ -595,7 +596,7 @@ X-agents/
 ├── rules/
 │   └── AGENTS.md    Routing, callsign map & token/orchestration rules
 ├── agents/          37 charters (all on roll call + RADAR + CORE)
-├── skills/          97 skill packs
+├── skills/          98 skill packs
 ├── commands/        36 commands
 └── scripts/
     ├── profiles.json  Shared core/full profile definition
