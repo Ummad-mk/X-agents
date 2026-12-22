@@ -97,8 +97,8 @@ Every agent has one lane. If a job touches two lanes, it is two jobs with a hand
 | Frontend static/build/smoke/`unslop`/`mobile-responsive` gate | `frontend-guard` | UI building → PIXEL; backend gate → `backend-guard` |
 | Backend static/build/migration/contract/policy gate | `backend-guard` | DB/API design → DATUM/APEX; OWASP audit → AUDIT; frontend → `frontend-guard` |
 | Cross-boundary contract matrix and live E2E journey gate | `fullstack-guard` | deep visual/CSS polish → `frontend-guard`; building fixes → builders |
-| Drive/cache storage scan and user-confirmed disk cleanup | `cleaner` (DUM-E) | source files, git branches, prod DBs, or infra config → RACK/AUTO |
-| Read-only dead-code, unused functions, exports, orphan files audit (`edit: deny`) | `dead-code-auditor` (PRUNE) | deleting/refactoring code → FORGE; disk/cache cleanup → DUM-E |
+| Drive/cache cleanup, ghost processes & read-only OS malware/persistence scan | `system-guardian` (WARD) | source files, git branches, prod DBs, or infra config → RACK/AUTO |
+| Read-only dead-code, unused functions, exports, orphan files audit (`edit: deny`) | `dead-code-auditor` (PRUNE) | deleting/refactoring code → FORGE; disk/cache cleanup → WARD |
 
 **Nobody approves their own high-risk work.** The chain is fixed: FORGE builds → DELTA reviews → ASSERT tests → AUDIT audits → guards gate → SHIP GO/NO-GO → RACK deploys. Production deployment, destructive cleanup and store submissions need the parent's explicit approval.
 
@@ -120,7 +120,7 @@ Every roster charter carries, in its own words: **Mission** (what it owns), **Re
 
 ## Token & Latency Discipline
 - **Lazy skill loading:** Load only the 1–2 skills directly needed for the current task — never preload every skill listed on a charter.
-- **Model tiering:** Run lightweight, read-only, or mechanical subagents (`explore`, `researcher`, `cleaner`, `doc-writer`, simple `/scout` scans) on `flash` (or `flash_lite` for trivial lookups); reserve `inherit`/`pro` for architecture, deep debugging, or multi-file implementation.
+- **Model tiering:** Run lightweight, read-only, or mechanical subagents (`explore`, `researcher`, `system-guardian`, `doc-writer`, simple `/scout` scans) on `flash` (or `flash_lite` for trivial lookups); reserve `inherit`/`pro` for architecture, deep debugging, or multi-file implementation.
 - **Locate before reading:** Search first (`rg -n`, `Select-String`, or `graphify query`), read targeted line ranges (`<=150` lines), skip whole-file reads unless `<200` lines, and never re-read unchanged files.
 - **Parallelize independent work:** Batch independent searches, reads, and disjoint subagent streams in a single turn.
 - **5-line brief contract:** Pass `GOAL | SCOPE (exact paths/write-partition) | CONSTRAINTS (Rule: lines) | DONE | RETURN (file:line + evidence)` — never paste unmodified files.

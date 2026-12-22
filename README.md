@@ -1,6 +1,6 @@
 # X-Agents
 
-A **37-agent development team** (39 on roll call with RADAR & CORE), **96 skill packs**, and **35 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
+A **37-agent development team** (39 on roll call with RADAR & CORE), **97 skill packs**, and **36 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
 
 Plain Markdown charters, portable by design: the roles, callsigns, skills and roll-call rules are tool-agnostic, and the reference frontmatter maps to every major agent runner.
 
@@ -32,7 +32,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **37 agent charters**, **96 skill packs** and **35 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`PIXEL`).
+A portable team definition: **37 agent charters**, **97 skill packs** and **36 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`PIXEL`).
 
 What makes it different from a folder of prompts:
 
@@ -59,19 +59,19 @@ Agents degrade gracefully without the optional pieces — the skill simply is no
 **1. Copy the folders into your tool's agent config directory.**
 
 ```powershell
-# Windows (PowerShell) — lean daily profile (25 agents, 57 core skills, 26 commands)
+# Windows (PowerShell) — lean daily profile (25 agents, 58 core skills, 27 commands)
 .\scripts\sync.ps1 -Profile core
 
-# Or sync the entire 37-agent / 96-skill / 35-command arsenal:
+# Or sync the entire 37-agent / 97-skill / 36-command arsenal:
 .\scripts\sync.ps1 -Profile full
 ```
 
 ```bash
-# macOS / Linux — lean daily profile (25 agents, 57 core skills, 26 commands)
+# macOS / Linux — lean daily profile (25 agents, 58 core skills, 27 commands)
 chmod +x ./scripts/sync.sh
 ./scripts/sync.sh core
 
-# Or sync the entire 37-agent / 96-skill / 35-command arsenal:
+# Or sync the entire 37-agent / 97-skill / 36-command arsenal:
 ./scripts/sync.sh full
 ```
 
@@ -141,7 +141,7 @@ Permission actions: `shell`, `edit`, `subagent`, `read`, `glob`, `grep`, `webfet
 
 | Platform / Environment | Status | Integration Path | Notes |
 | --- | --- | --- | --- |
-| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 37 agents, 96 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
+| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 37 agents, 97 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
 | **OpenCode** | Tested | `~/.config/opencode/` (`agents/`, `commands/`, `skills/`) | Native `mode`, `permissions`, `commands/`, and roll-call support |
 | **Claude Code** | Compatible | `.claude/agents/`, `.claude/commands/`, `.claude/skills/` | Map `permissions:` → `tools:` / `disallowedTools:` |
 | **Cursor / Codex / Cline** | Compatible | Rules / custom modes + skills | Uses `SKILL.md` standard and Markdown charters |
@@ -235,7 +235,7 @@ flowchart LR
 | `UIGATE` | User-Interface Gate for A11y, Tests & Errors | The Protector | `frontend-guard` |
 | `BGATE` | Backend Gate for API, Transactions & Endpoints | The Silent Protector | `backend-guard` |
 | `STACK` | System-wide Testing & API Contract Keeper | The Diplomat | `fullstack-guard` |
-| `DUM-E` | Intentionally preserved legacy callsign | The Lovable Chaos Machine | `cleaner` |
+| `WARD` | Workstation Audit, Reclamation & Defense | The Workstation Guardian | `system-guardian` |
 | `PRUNE` | Passive Repository Unused-symbol & Noise Extractor | The Forensic Undertaker | `dead-code-auditor` |
 | `CORE` | Central Operations & Reasoning Entity | The Sophisticated Host | central AI |
 
@@ -358,7 +358,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `frontend-guard` | UIGATE | verification-before-completion, webapp-testing, playwright-best-practices, web-design-guidelines, unslop, mobile-responsive, graphify | full | verify frontend build, runtime smoke, unslop and mobile reflow |
 | `backend-guard` | BGATE | verification-before-completion, graphify | full | verify backend tests, build, scratch-DB migrations and contracts |
 | `fullstack-guard` | STACK | verification-before-completion, webapp-testing, playwright-best-practices, unslop, mobile-responsive, web-design-guidelines, graphify | full | verify cross-boundary contracts and live E2E user journeys |
-| `cleaner` | DUM-E | cleaner, windows-dev | full | scan every drive, report reclaimable space, clean only what you confirm |
+| `system-guardian` | WARD | malware-scan, cleaner, windows-dev | full | scan drives, ghost processes, and OS malware/persistence read-only, acting only on confirmation |
 | `dead-code-auditor` | PRUNE | dead-code, knip-deadcode, vulture-dead-code, graphify | no-edit (read + shell) | find unused functions, orphan files, dead exports, and unused deps without editing code |
 | central AI | CORE | every skill in the library | every tool in the session | orchestrate the roster and hold the channel |
 
@@ -418,6 +418,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `kubernetes-operations` | Kubernetes workloads: resource budgets, probes, rollout/rollback, and pod debugging |
 | `llm-evals-and-rag` | Eval-first LLM engineering: golden sets, structured outputs, RAG retrieval, and cost budgets |
 | `maestro-mobile-testing` | Declarative Maestro YAML E2E flows, `testID` selectors, and CI mobile testing |
+| `malware-scan` | Read-only OS malware, persistence, unsigned-process, socket & hash triage (no AV subscription needed) |
 | `mcp-builder` | Build reliable Python (FastMCP) or TypeScript MCP servers with clean tool schemas |
 | `mobile-responsive` | Overflow-free, intentional layouts from 320px to desktop |
 | `motion-craft` | Exact easing/spring/duration values and the craft bar for UI motion |
@@ -500,7 +501,8 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `/career-ops` | career-strategist | Run career-ops workflows (JD scoring, CVs/PDFs, portal scans, pipeline, interview prep) |
 | `/research` | researcher | Web/docs research |
 | `/ship` | release-manager | Release gate: version, changelog, GO/NO-GO |
-| `/clean` | cleaner | Scan drives and clean only confirmed caches |
+| `/clean` | system-guardian | Scan drives, ghost processes, or OS malware/persistence and act only on confirmation |
+| `/malware-scan` | system-guardian | Read-only OS malware, persistence, unsigned executable, and socket audit |
 | `/to-me-my-x-agents` | — | Roll call: the roster as one table |
 
 ## Optional integrations
@@ -593,8 +595,8 @@ X-agents/
 ├── rules/
 │   └── AGENTS.md    Routing, callsign map & token/orchestration rules
 ├── agents/          37 charters (all on roll call + RADAR + CORE)
-├── skills/          96 skill packs
-├── commands/        35 commands
+├── skills/          97 skill packs
+├── commands/        36 commands
 └── scripts/
     ├── profiles.json  Shared core/full profile definition
     ├── sync.ps1       Windows PowerShell profile-aware sync

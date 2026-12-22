@@ -48,7 +48,7 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `frontend-guard` | UIGATE | verification-before-completion, webapp-testing, playwright-best-practices, web-design-guidelines, unslop, mobile-responsive, graphify | full |
 | `backend-guard` | BGATE | verification-before-completion, graphify | full |
 | `fullstack-guard` | STACK | verification-before-completion, webapp-testing, playwright-best-practices, unslop, mobile-responsive, web-design-guidelines, graphify | full |
-| `cleaner` | DUM-E | cleaner, windows-dev | full |
+| `system-guardian` | WARD | malware-scan, cleaner, windows-dev | full |
 | `dead-code-auditor` | PRUNE | dead-code, knip-deadcode, vulture-dead-code, graphify | no-edit (read + shell) |
 | central AI | CORE | every skill in the library | every tool in the session |
 

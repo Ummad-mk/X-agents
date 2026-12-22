@@ -1,6 +1,6 @@
 # cleaner
 
-An OpenCode skill (callsign **DUM-E**) that scans every drive, tells you how much storage can actually be freed, and cleans up only after you say yes.
+A storage & process cleanup skill (used by callsign **WARD** / `system-guardian`) that scans every drive, tells you how much storage can actually be freed, and cleans up only after you say yes.
 
 ## What it does
 

@@ -115,7 +115,7 @@ Report format:
 PLAN (streams with specialists and reasons) → EXECUTION (each launched agent: what it did, key result, outcome) → VERIFICATION (guard verdicts) → DELIVERED (what changed in the world: files/specs/docs) → RISKS & OPEN QUESTIONS → NEXT ACTIONS (only if there are any) → CLOSING STATUS (DELIVERED / DELIVERED WITH RISKS / BLOCKED with the exact blocker).
 
 ## Token & Latency Discipline
-- **Model tiering:** Route lightweight/read-only/mechanical subagents (`explore`, `researcher`, `cleaner`, `doc-writer`, simple `/scout` passes) on `flash` (or `flash_lite` for trivial lookups); reserve `inherit`/`pro` for architecture, deep debugging, and multi-file builds.
+- **Model tiering:** Route lightweight/read-only/mechanical subagents (`explore`, `researcher`, `system-guardian`, `doc-writer`, simple `/scout` passes) on `flash` (or `flash_lite` for trivial lookups); reserve `inherit`/`pro` for architecture, deep debugging, and multi-file builds.
 - **Lazy skill loading:** Instruct specialists to load only the 1–2 skills needed for the task — never preload every listed skill.
 - **Targeted reads & parallel batches:** Tell subagents to locate with search/`graphify` first, read `<=150`-line slices, batch independent tool calls/streams in parallel, and return terse evidence (`file:line` + command output) without pasting unmodified files.
 

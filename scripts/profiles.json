@@ -26,7 +26,7 @@
       "devops",
       "researcher",
       "doc-writer",
-      "cleaner"
+      "system-guardian"
     ],
     "skills": [
       "team-handbook",
@@ -82,6 +82,7 @@
       "deep-research",
       "github-versions",
       "cleaner",
+      "malware-scan",
       "scout",
       "ux",
       "prune",

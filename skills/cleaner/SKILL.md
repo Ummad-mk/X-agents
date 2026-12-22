@@ -3,7 +3,7 @@ name: cleaner
 description: "Scan drives for reclaimable space (system, dev, Docker, AI caches, large files) and ghost dev processes; act only after confirmation."
 ---
 
-# Cleaner (callsign: DUM-E)
+# Cleaner Skill (used by WARD / `system-guardian`)
 
 Scan first, ask second, delete third. Never the other order.
 

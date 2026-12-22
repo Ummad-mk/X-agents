@@ -214,9 +214,11 @@ def main() -> int:
             for s in sorted(core_skills):
                 if s not in skill_ids:
                     errors.append(f"profiles.json core.skills references unknown skill '{s}'")
-            for namesake in ("cleaner",):
-                if namesake in core_agents and namesake not in core_skills:
-                    errors.append(f"Core agent '{namesake}' is missing its namesake skill '{namesake}' in core.skills")
+            # Check key system-guardian skills stay wired in core.skills
+            if "system-guardian" in core_agents:
+                for req_sk in ("cleaner", "malware-scan"):
+                    if req_sk not in core_skills:
+                        errors.append(f"Core agent 'system-guardian' is missing '{req_sk}' in core.skills")
         except json.JSONDecodeError as exc:
             errors.append(f"scripts/profiles.json invalid JSON: {exc}")
 
