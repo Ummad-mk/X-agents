@@ -59,19 +59,20 @@ Agents degrade gracefully without the optional pieces — the skill simply is no
 **1. Copy the folders into your tool's agent config directory.**
 
 ```powershell
-# Windows (PowerShell) — lean daily profile (~25 agents, ~54 core skills; saves ~45% always-on tokens)
+# Windows (PowerShell) — lean daily profile (25 agents, 57 core skills, 26 commands)
 .\scripts\sync.ps1 -Profile core
 
-# Or sync the entire 37-agent / 96-skill arsenal:
+# Or sync the entire 37-agent / 96-skill / 35-command arsenal:
 .\scripts\sync.ps1 -Profile full
 ```
 
 ```bash
-# macOS / Linux — reference layout
-mkdir -p ~/.config/opencode/{agents,skills,commands}
-cp -r agents/*   ~/.config/opencode/agents/
-cp -r skills/*   ~/.config/opencode/skills/
-cp -r commands/* ~/.config/opencode/commands/
+# macOS / Linux — lean daily profile (25 agents, 57 core skills, 26 commands)
+chmod +x ./scripts/sync.sh
+./scripts/sync.sh core
+
+# Or sync the entire 37-agent / 96-skill / 35-command arsenal:
+./scripts/sync.sh full
 ```
 
 If your tool uses a different directory, keep the same three-folder structure under its config path — see [Portability](#portability).
@@ -588,12 +589,20 @@ Restart your agent after adding or renaming agents, skills or commands.
 X-agents/
 ├── README.md
 ├── LICENSE
+├── plugin.json      Antigravity plugin manifest
+├── rules/
+│   └── AGENTS.md    Routing, callsign map & token/orchestration rules
 ├── agents/          37 charters (all on roll call + RADAR + CORE)
 ├── skills/          96 skill packs
-└── commands/        35 commands
+├── commands/        35 commands
+└── scripts/
+    ├── profiles.json  Shared core/full profile definition
+    ├── sync.ps1       Windows PowerShell profile-aware sync
+    ├── sync.sh        macOS / Linux profile-aware sync
+    └── validate.py    CI consistency & token-budget validator
 ```
 
-The roster table in `commands/to-me-my-x-agents.md` is the single source for the roll call. `AGENTS.md` (workspace instructions) is intentionally not part of this repo because it carries machine-specific paths and MCP configuration.
+The roster table in `commands/to-me-my-x-agents.md` is the single source for the roll call. `scripts/profiles.json` is the single source for the `core` profile shared by `sync.ps1` and `sync.sh`.
 
 ## License
 

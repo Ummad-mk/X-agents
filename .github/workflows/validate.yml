@@ -16,3 +16,11 @@ jobs:
           python-version: "3.12"
       - name: Run repository validator
         run: python scripts/validate.py
+      - name: Syntax-check and smoke-test sync.sh
+        run: |
+          bash -n scripts/sync.sh
+          TMP_HOME="$(mktemp -d)"
+          mkdir -p "$TMP_HOME/.gemini/config/plugins/x-agents" "$TMP_HOME/.config/opencode"
+          HOME="$TMP_HOME" bash scripts/sync.sh core
+          HOME="$TMP_HOME" bash scripts/sync.sh full
+          rm -rf "$TMP_HOME"

@@ -192,31 +192,41 @@ def main() -> int:
         if PERSONAL_PATH_RE.search(rb.decode("utf-8", errors="ignore")):
             errors.append("Personal machine path leak in rules/AGENTS.md")
 
-    # 9. Validate scripts/sync.ps1 core profile consistency
-    sync_path = ROOT / "scripts" / "sync.ps1"
-    if sync_path.is_file():
-        sync_txt = sync_path.read_text(encoding="utf-8")
-        m_ca = re.search(r"\$CoreAgents\s*=\s*@\((.*?)\)", sync_txt, re.S)
-        m_cs = re.search(r"\$CoreSkills\s*=\s*@\((.*?)\)", sync_txt, re.S)
-        if not m_ca or not m_cs:
-            errors.append("scripts/sync.ps1 missing $CoreAgents or $CoreSkills list")
-        else:
-            core_agents = re.findall(r'"([^"]+)"', m_ca.group(1))
-            core_skills = set(re.findall(r'"([^"]+)"', m_cs.group(1)))
+    # 9. Validate shared scripts/profiles.json & sync scripts
+    profiles_path = ROOT / "scripts" / "profiles.json"
+    if not profiles_path.is_file():
+        errors.append("Missing scripts/profiles.json")
+    else:
+        try:
+            pdata = json.loads(profiles_path.read_text(encoding="utf-8"))
+            core = pdata.get("core", {})
+            core_agents = core.get("agents", [])
+            core_skills = set(core.get("skills", []))
+            if not core_agents or not core_skills:
+                errors.append("scripts/profiles.json missing core.agents or core.skills")
             for a in core_agents:
                 if a not in agent_ids:
-                    errors.append(f"sync.ps1 $CoreAgents references unknown agent '{a}'")
+                    errors.append(f"profiles.json core.agents references unknown agent '{a}'")
                 elif a in charter_skills and not charter_skills[a].lower().startswith("none"):
                     declared = [p.strip().split()[0] for p in charter_skills[a].split(",") if p.strip()]
                     if declared and not any(s in core_skills for s in declared):
-                        errors.append(f"Core agent '{a}' has none of its declared skills in $CoreSkills")
+                        errors.append(f"Core agent '{a}' has none of its declared skills in core.skills")
             for s in sorted(core_skills):
                 if s not in skill_ids:
-                    errors.append(f"sync.ps1 $CoreSkills references unknown skill '{s}'")
-            # Check key single-purpose core agents have their own namesake skill
+                    errors.append(f"profiles.json core.skills references unknown skill '{s}'")
             for namesake in ("cleaner",):
                 if namesake in core_agents and namesake not in core_skills:
-                    errors.append(f"Core agent '{namesake}' is missing its namesake skill '{namesake}' in $CoreSkills")
+                    errors.append(f"Core agent '{namesake}' is missing its namesake skill '{namesake}' in core.skills")
+        except json.JSONDecodeError as exc:
+            errors.append(f"scripts/profiles.json invalid JSON: {exc}")
+
+    sync_sh = ROOT / "scripts" / "sync.sh"
+    if not sync_sh.is_file():
+        errors.append("Missing scripts/sync.sh")
+    elif sync_sh.read_bytes().startswith(b"\xef\xbb\xbf"):
+        errors.append("UTF-8 BOM found in scripts/sync.sh")
+    elif b"\r\n" in sync_sh.read_bytes():
+        errors.append("CRLF line endings found in scripts/sync.sh (must be LF)")
 
     # 10. Token-budget guardrails for agent charters
     total_agent_bytes = 0

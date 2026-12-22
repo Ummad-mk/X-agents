@@ -2,6 +2,7 @@
 .SYNOPSIS
   Sync X-Agents to Antigravity and OpenCode using either a lean 'core' profile
   (low always-on token tax for daily dev) or 'full' (all 37 agents & 96 skills).
+  Profile lists live in scripts/profiles.json (shared with scripts/sync.sh).
 .EXAMPLE
   .\scripts\sync.ps1 -Profile core
   .\scripts\sync.ps1 -Profile full
@@ -13,39 +14,10 @@ param(
 
 $ErrorActionPreference = "Stop"
 $RepoRoot = Split-Path -Parent $PSScriptRoot
-
-$CoreAgents = @(
-  "boss", "manager", "self-improving-agent",
-  "modular-coder", "api-designer", "data-engineer", "ui-engineer", "mobile-engineer", "brand-designer",
-  "debugger", "test-writer", "qa-engineer", "ux-auditor", "dead-code-auditor",
-  "code-reviewer", "cyberagent", "pentester",
-  "fullstack-guard", "frontend-guard", "backend-guard", "release-manager",
-  "devops", "researcher", "doc-writer", "cleaner"
-)
-
-$CoreSkills = @(
-  # Orchestration, workflow & engineering core
-  "team-handbook", "brainstorming", "co-work", "clean-code", "verification-before-completion",
-  "systematic-debugging", "git-ops", "windows-dev", "graphify", "find-skills",
-  # API & Data
-  "openapi-contract-design", "api-design-principles", "graphql-schema",
-  "supabase-postgres-best-practices", "prisma-database-setup",
-  # Frontend, UX & Design
-  "frontend-design", "unslop", "impeccable", "design-system", "mobile-responsive",
-  "web-design-guidelines", "vercel-react-best-practices", "color-palette",
-  "algorithmic-color-palette", "color-mode-and-theme", "ui-ux-pro-max", "ux-copy",
-  "accessibility", "nielsen-usability-heuristics",
-  # Mobile
-  "expo-native-ui", "expo-router", "react-native-best-practices", "flutter-apply-architecture-best-practices",
-  # Testing, QA, Dead Code & Security
-  "test-driven-development", "webapp-testing", "playwright-best-practices", "vitest",
-  "pytest-coverage", "dogfood", "exploratory-testing", "bug-report-writer",
-  "dead-code", "knip-deadcode", "diff-review-protocol", "owasp-top10",
-  "web-app-penetration-testing", "web-security-review", "api-security-testing",
-  # DevOps, Release, Cleanup & Slash wrappers
-  "containerization", "ci-pipelines", "deep-research", "github-versions", "cleaner",
-  "scout", "ux", "prune", "qa"
-)
+$ProfilesPath = Join-Path $PSScriptRoot "profiles.json"
+$ProfilesData = Get-Content $ProfilesPath -Raw -Encoding UTF8 | ConvertFrom-Json
+$CoreAgents = @($ProfilesData.core.agents)
+$CoreSkills = @($ProfilesData.core.skills)
 
 function Sync-Target {
   param([string]$TargetDir, [bool]$IsPlugin)
