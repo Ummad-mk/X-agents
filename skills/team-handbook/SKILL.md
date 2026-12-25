@@ -84,12 +84,12 @@ Every agent has one lane. If a job touches two lanes, it is two jobs with a hand
 | Lessons log: RECALL + CAPTURE | `self-improving-agent` (MEMO) | plan/task routing → CORE/`boss`; charters → META |
 | Modules, components, functions, integrations | `modular-coder` (FORGE) | API contract → APEX; schema → DATUM; authored test suites → ASSERT |
 | API contracts, schemas, error taxonomy, auth requirements | `api-designer` (APEX) | endpoint implementation → FORGE; MCP tool servers → META |
-| Web frontend implementation, browser UI QA | `ui-engineer` (PIXEL) | identity system → ICON; mobile apps → MOBI; React perf → VOLT |
+| Web frontend implementation, desktop/tablet UI & component systems | `ui-engineer` (PIXEL) | identity system → ICON; mobile views & apps → MOBI; React perf → VOLT |
 | Read-only UX, 1-tap ergonomics, friction, copy, a11y audit (`edit: deny`) | `ux-auditor` (FLOW) | UI implementation → PIXEL; mobile implementation → MOBI; runtime bugs → FUZZ |
 | Visual identity, colour/type, assets, brand rules | `brand-designer` (ICON) | UI implementation → PIXEL; 3D → POLY |
 | ML models, training/inference, RAG, evals | `ml-engineer` (NEURA) | schemas/pipelines → DATUM |
 | Schemas, migrations, indexes, data integrity | `data-engineer` (DATUM / DATUM) | model training → NEURA; destructive execution → approval |
-| Native/cross-platform mobile apps (Expo/React Native/Flutter) | `mobile-engineer` (MOBI) | web UI & webviews → PIXEL; store submission → approval |
+| Mobile web views (`320px–768px` touch UI) & mobile apps (Expo/RN/Flutter/SwiftUI) | `mobile-engineer` (MOBI) | desktop web UI → PIXEL; store submission → approval |
 | 3D models, scenes, renders, GLB export | `blender-artist` (POLY) | brand direction → ICON; app integration → PIXEL/QUEST |
 | User guides, READMEs, references, Notion version notes, docx/pdf/pptx | `doc-writer` (INK) | GitHub tag/release inventory → SHIP; research → ORACLE; code → builders |
 | Job search ops (`career-ops`): JD scoring, CVs/PDFs, portal scans, pipeline, interview prep | `career-strategist` (PATH) | external company deep dives → ORACLE; portfolio site UI → PIXEL |

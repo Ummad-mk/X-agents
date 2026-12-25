@@ -348,7 +348,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `reverse-engineer` | RECON | reverse-engineer-anything + rea MCP (229 tools), dwarf-expert | full | understand shipped apps and binaries without source |
 | `ui-engineer` | PIXEL | frontend-design, apple-design, animation, motion-craft, unslop, impeccable, design-system, mobile-responsive, web-design-guidelines, vercel-react-best-practices, agent-browser, graphify | full | build and QA distinctive, accessible interfaces |
 | `ux-auditor` | FLOW | nielsen-usability-heuristics, ux-copy, accessibility, ui-ux-pro-max, web-design-guidelines, mobile-responsive, graphify | no-edit (read + shell) | audit UX flows for friction, 1-tap ergonomics, clarity, and a11y without editing code |
-| `mobile-engineer` | MOBI | expo-native-ui, expo-router, react-native-best-practices, flutter-apply-architecture-best-practices, flutter-build-responsive-layout, swiftui-pro, maestro-mobile-testing, ui-ux-pro-max, accessibility, animation, motion-craft, unslop, graphify | full | build native-quality cross-platform apps, offline-first |
+| `mobile-engineer` | MOBI | mobile-responsive, web-design-guidelines, playwright-best-practices, expo-native-ui, expo-router, react-native-best-practices, flutter-apply-architecture-best-practices, flutter-build-responsive-layout, swiftui-pro, maestro-mobile-testing, ui-ux-pro-max, accessibility, animation, motion-craft, unslop, graphify | full | make mobile views of websites effortless for mobile users (320px–768px) and build mobile apps |
 | `brand-designer` | ICON | canvas-design, impeccable, design-system, color-palette, algorithmic-color-palette, color-mode-and-theme | full | build identity systems: logos, icons, colour, type |
 | `game-engineer` | QUEST | game-development, web-3d, graphify | full | build games that hit frame budgets and ship |
 | `blender-artist` | POLY | blender, animation, web-3d | full | build 3D assets and animation script-first in Blender |
@@ -495,7 +495,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `/ml` | ml-engineer | AI/LLM feature work |
 | `/ui` | ui-engineer | Distinctive accessible interfaces |
 | `/ux` | ux-auditor | Read-only UX & 1-tap friction-reduction audit (`edit: deny`) |
-| `/mobile` | mobile-engineer | Mobile craft |
+| `/mobile` | mobile-engineer | Mobile web views (`320px–768px`) & mobile app craft |
 | `/brand` | brand-designer | Identity system and exports |
 | `/game` | game-engineer | Game engineering |
 | `/blender` | blender-artist | Script-first 3D assets and renders |

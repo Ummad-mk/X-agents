@@ -1,5 +1,5 @@
 ---
-description: "Mobile craft (mobile-engineer)"
+description: "Mobile web views (320px–768px) & mobile app craft (mobile-engineer / MOBI)"
 agent: mobile-engineer
 subagent: true
 ---
