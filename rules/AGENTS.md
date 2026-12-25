@@ -1,6 +1,6 @@
 # X-Agents Callsigns & Commands Routing
 
-37 specialist agents, 98 skill packs, 36 slash commands.
+37 specialist agents, 99 skill packs, 36 slash commands.
 
 ## Efficiency & Token Discipline
 - **Lazy skill loading:** Load only the 1–2 skills needed for the task; never preload all listed skills.

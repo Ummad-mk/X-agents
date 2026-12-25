@@ -63,6 +63,7 @@
       "expo-router",
       "react-native-best-practices",
       "flutter-apply-architecture-best-practices",
+      "flutter-build-responsive-layout",
       "test-driven-development",
       "webapp-testing",
       "playwright-best-practices",
