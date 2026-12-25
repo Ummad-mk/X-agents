@@ -4,9 +4,9 @@ description: "Roll call - every X-Agents specialist reports ready with its arsen
 
 Roll call. $ARGUMENTS
 
-Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 39 on station. CORE holding the channel.`
+Report the roll call as one markdown table, columns `Agent | Callsign | Skills | Tools`, in the order below. Take skills and tools verbatim from the arsenal table. Close with a line under the table: `All 40 on station. CORE holding the channel.`
 
-If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "PIXEL and MEMO"), report only those and say how many of the 39 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
+If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like "PIXEL and MEMO"), report only those and say how many of the 40 are on station. Do not spawn subagents for this unless the user asks for a live roll call.
 
 ## Arsenal
 
@@ -43,6 +43,7 @@ If $ARGUMENTS narrows the call (a group like "builders", or named callsigns like
 | `game-engineer` | QUEST | game-development, web-3d, graphify | full |
 | `blender-artist` | POLY | blender, animation, web-3d | full |
 | `doc-writer` | INK | notion-versions, docx, pdf, pptx, graphify | no-shell |
+| `seo-strategist` | RANK | seo-audit, keyword-research, keyword-clustering, competitor-analysis, ai-visibility-audit, seo-report | full |
 | `career-strategist` | PATH | career-ops, deep-research, docx, pdf | full |
 | `release-manager` | SHIP | verification-before-completion, github-versions, git-ops, graphify | no-edit (read + shell) |
 | `frontend-guard` | UIGATE | verification-before-completion, webapp-testing, playwright-best-practices, web-design-guidelines, unslop, mobile-responsive, graphify | full |

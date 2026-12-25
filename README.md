@@ -1,6 +1,6 @@
 # X-Agents
 
-A **37-agent development team** (39 on roll call with RADAR & CORE), **99 skill packs**, and **36 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
+A **38-agent development team** (40 on roll call with RADAR & CORE), **105 skill packs**, and **37 commands** that plug into **any AI coding agent**. Every agent has a real job, a callsign, a skill loadout, a tool level and a one-line capability. Copy the files into your tool's config and the team is on station.
 
 Plain Markdown charters, portable by design: the roles, callsigns, skills and roll-call rules are tool-agnostic, and the reference frontmatter maps to every major agent runner.
 
@@ -32,7 +32,7 @@ Plain Markdown charters, portable by design: the roles, callsigns, skills and ro
 
 ## What this is
 
-A portable team definition: **37 agent charters**, **99 skill packs** and **36 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`PIXEL`).
+A portable team definition: **38 agent charters**, **105 skill packs** and **37 commands**, built to work together. The agents are specialists (coding, design, data, security, release, 3D, games, docs) that a primary agent delegates to; each one answers to an ID (`ui-engineer`) and a callsign (`PIXEL`).
 
 What makes it different from a folder of prompts:
 
@@ -62,7 +62,7 @@ Agents degrade gracefully without the optional pieces — the skill simply is no
 # Windows (PowerShell) — lean daily profile (25 agents, 60 core skills, 27 commands)
 .\scripts\sync.ps1 -Profile core
 
-# Or sync the entire 37-agent / 99-skill / 36-command arsenal:
+# Or sync the entire 38-agent / 105-skill / 37-command arsenal:
 .\scripts\sync.ps1 -Profile full
 ```
 
@@ -71,7 +71,7 @@ Agents degrade gracefully without the optional pieces — the skill simply is no
 chmod +x ./scripts/sync.sh
 ./scripts/sync.sh core
 
-# Or sync the entire 37-agent / 99-skill / 36-command arsenal:
+# Or sync the entire 38-agent / 105-skill / 37-command arsenal:
 ./scripts/sync.sh full
 ```
 
@@ -141,7 +141,7 @@ Permission actions: `shell`, `edit`, `subagent`, `read`, `glob`, `grep`, `webfet
 
 | Platform / Environment | Status | Integration Path | Notes |
 | --- | --- | --- | --- |
-| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 37 agents, 99 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
+| **Antigravity (AGY)** | Tested | `~/.gemini/config/plugins/x-agents/` | Full support: 38 agents, 105 skills (`SKILL.md` in `/` menu), `rules/AGENTS.md` |
 | **OpenCode** | Tested | `~/.config/opencode/` (`agents/`, `commands/`, `skills/`) | Native `mode`, `permissions`, `commands/`, and roll-call support |
 | **Claude Code** | Compatible | `.claude/agents/`, `.claude/commands/`, `.claude/skills/` | Map `permissions:` → `tools:` / `disallowedTools:` |
 | **Cursor / Codex / Cline** | Compatible | Rules / custom modes + skills | Uses `SKILL.md` standard and Markdown charters |
@@ -191,7 +191,7 @@ flowchart LR
 
 ## Architecture & identity boundaries
 
-- **X-Agents:** The AI workforce registry — defines the 37 specialist charters (+ built-in `RADAR` and central host `CORE`), their callsigns, acronym expansions, capabilities, tools, permissions, and personalities.
+- **X-Agents:** The AI workforce registry — defines the 38 specialist charters (+ built-in `RADAR` and central host `CORE`), their callsigns, acronym expansions, capabilities, tools, permissions, and personalities.
 - **NOX:** The deterministic orchestration engine — controls task decomposition, scheduling, dependencies, execution state, resource allocation, verification, retries, and merging. Agent personalities never determine execution order, override permissions, bypass verification, or approve their own work.
 - **CORE:** The central X-Agents host identity (`Central Operations & Reasoning Entity`) — routes requests to the right specialist and holds the channel without duplicating NOX's deterministic engine responsibilities.
 
@@ -230,6 +230,7 @@ flowchart LR
 | `QUEST` | Quality-driven Engineering & Systematic Technology | The Player | `game-engineer` |
 | `POLY` | Procedural Object & Lighting Yielder | The Eccentric Artist | `blender-artist` |
 | `INK` | Intelligent Narrative & Knowledgekeeper | The Storyteller | `doc-writer` |
+| `RANK` | Ranking, Audit, Niche & Keyword-engine | The Search Strategist | `seo-strategist` |
 | `PATH` | Personal Advancement & Trajectory Helper | The Mentor | `career-strategist` |
 | `SHIP` | Semver, Handoff, Inventory & Publisher | The Mission Controller | `release-manager` |
 | `UIGATE` | User-Interface Gate for A11y, Tests & Errors | The Protector | `frontend-guard` |
@@ -316,7 +317,7 @@ or the slash command:
 /to-me-my-x-agents PIXEL and MEMO
 ```
 
-The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 39 on station. CORE holding the channel.` Narrowed calls report only the named agents and how many of the 39 are on station. Nothing is spawned: it is a status report from the roster table.
+The roster answers as one table - `Agent | Callsign | Skills | Tools` - and closes with `All 40 on station. CORE holding the channel.` Narrowed calls report only the named agents and how many of the 40 are on station. Nothing is spawned: it is a status report from the roster table.
 
 ## The roster
 
@@ -353,6 +354,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `game-engineer` | QUEST | game-development, web-3d, graphify | full | build games that hit frame budgets and ship |
 | `blender-artist` | POLY | blender, animation, web-3d | full | build 3D assets and animation script-first in Blender |
 | `doc-writer` | INK | notion-versions, docx, pdf, pptx, graphify | no-shell | write accurate READMEs, API references and changelogs |
+| `seo-strategist` | RANK | seo-audit, keyword-research, keyword-clustering, competitor-analysis, ai-visibility-audit, seo-report | full | audit technical SEO, research/cluster keywords, analyze competitors, and improve AI search visibility |
 | `career-strategist` | PATH | career-ops, deep-research, docx, pdf | full | evaluate job offers/JDs, tailor CVs/PDFs, scan portals, track pipelines, and prep interviews |
 | `release-manager` | SHIP | verification-before-completion, github-versions, git-ops, graphify | no-edit (read + shell) | own the pre-release gate and the GO/NO-GO call |
 | `frontend-guard` | UIGATE | verification-before-completion, webapp-testing, playwright-best-practices, web-design-guidelines, unslop, mobile-responsive, graphify | full | verify frontend build, runtime smoke, unslop and mobile reflow |
@@ -369,6 +371,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `accessibility` | WCAG 2.2 accessibility audit checklist, keyboard navigation, ARIA patterns, and screen-reader QA |
 | `agent-browser` | Fast browser automation CLI via accessibility snapshots (`@eN`), forms, screenshots, and web QA |
 | `agent-forge` | Design, build, debug and eval AI agents; tool schemas and agent loops |
+| `ai-visibility-audit` | Audit brand visibility and citations in ChatGPT, Gemini, and Google AI answers (GEO/AEO) |
 | `algorithmic-color-palette` | Derive perceptual OKLCH/HSL UI colour ramps, state variants, and brand-tinted greys from brand hexes |
 | `animation` | Motion recipes: entrances, transitions, choreography, micro-interactions |
 | `api-design-principles` | REST & GraphQL API design principles, versioning, pagination, and error standards |
@@ -389,6 +392,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `color-palette` | Generate accessible 11-shade colour scales, semantic tokens, Tailwind v4 CSS, and WCAG contrast checks |
 | `cloud-architecture` | Cloud topology, multi-region/AZ failure domains, managed vs. self-hosted tradeoffs, and exit costs |
 | `co-work` | Multi-session concurrency: claim-before-edit, heartbeats, worktrees |
+| `competitor-analysis` | Analyze a competitor's organic footprint, ranking keywords, content themes, and backlinks |
 | `containerization` | Small, reproducible, non-root multi-stage Docker/OCI images and runtime config |
 | `cyberguy-audit` | Deep read-only security audit playbook (Regular/Janissaries/Basilica), report format, and CVSS/CWE ratings |
 | `dead-code` | Language-agnostic unused symbol, orphan file, and dead branch detection workflow |
@@ -415,6 +419,8 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `impeccable` | Anti-slop visual craft: intentional typography, restrained palettes, contrast, and hierarchy |
 | `incident-response` | Live incident command: mitigate before diagnosing, severity tiers, and structured comms |
 | `infrastructure-as-code` | Version-controlled Terraform/Pulumi/CloudFormation state, plan review, and drift guardrails |
+| `keyword-clustering` | Cluster keywords by search intent and map them to existing or proposed pages |
+| `keyword-research` | Discover keyword opportunities, evaluate metrics and SERPs, and prioritize target terms |
 | `knip-deadcode` | JS/TS dead-code detection for unused exports, orphan files, and unused dependencies via Knip |
 | `kubernetes-operations` | Kubernetes workloads: resource budgets, probes, rollout/rollback, and pod debugging |
 | `llm-evals-and-rag` | Eval-first LLM engineering: golden sets, structured outputs, RAG retrieval, and cost budgets |
@@ -441,6 +447,8 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `scalability-design` | 10× load architecture: remove single-point bottlenecks, shared-state contention, and scaling tradeoffs |
 | `scout` | Read-only reconnaissance & audit across any subagent, codebase, architecture, security, or QA target |
 | `semgrep` | Multi-language Semgrep SAST scanning with batched rulesets and SARIF output |
+| `seo-audit` | Technical and on-page SEO audit delivering data-backed, high-leverage organic growth changes |
+| `seo-report` | Self-contained HTML SEO audit, check-in, and summary reports |
 | `skill-creator` | Author, test, benchmark, and optimize `SKILL.md` skills and descriptions |
 | `slo-definition` | Falsifiable SLIs, SLO targets, error budgets, and release-freeze policies |
 | `supabase-postgres-best-practices` | Postgres indexing, query plans, RLS policies, and zero-downtime schema optimization |
@@ -500,6 +508,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `/game` | game-engineer | Game engineering |
 | `/blender` | blender-artist | Script-first 3D assets and renders |
 | `/docs` | doc-writer | Source-verified documentation |
+| `/seo` | seo-strategist | Technical SEO, keyword clustering, competitor & AI-visibility audits |
 | `/career-ops` | career-strategist | Run career-ops workflows (JD scoring, CVs/PDFs, portal scans, pipeline, interview prep) |
 | `/research` | researcher | Web/docs research |
 | `/ship` | release-manager | Release gate: version, changelog, GO/NO-GO |
@@ -596,9 +605,9 @@ X-agents/
 ├── plugin.json      Antigravity plugin manifest
 ├── rules/
 │   └── AGENTS.md    Routing, callsign map & token/orchestration rules
-├── agents/          37 charters (all on roll call + RADAR + CORE)
-├── skills/          99 skill packs
-├── commands/        36 commands
+├── agents/          38 charters (all on roll call + RADAR + CORE)
+├── skills/          105 skill packs
+├── commands/        37 commands
 └── scripts/
     ├── profiles.json  Shared core/full profile definition
     ├── sync.ps1       Windows PowerShell profile-aware sync

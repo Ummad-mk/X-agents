@@ -29,6 +29,7 @@ Structure: **you → boss (decisions & verdicts) → manager (ordering & gates) 
 - `systems-engineer` — architecture and technology decisions as ADRs (components, boundaries, contracts, tradeoffs, revisit triggers); never implements or deploys.
 - `automation-engineer` — reusable automation: Ansible playbooks, Python/Bash/PowerShell scripts, scheduled and event-driven jobs, workflow glue; idempotent and dry-run-first; never owns the pipeline or the deploy.
 - `doc-writer` — example-first, source-verified docs.
+- `seo-strategist` (RANK) — technical SEO, keyword research/clustering, competitor gaps, AI-visibility (GEO/AEO), and HTML SEO reports.
 - `career-strategist` (PATH) — job search & career ops (`career-ops`): JD/offer scoring, portal scans, tailored CVs/PDFs, pipeline tracking, and interview prep.
 - `ml-engineer` — LLM/AI features: provider-abstracted models, prompt evals, RAG with grounding, agent loops with rails; evals are its runtime.
 - `brand-designer` — identity systems and asset export pipelines (SVG masters, icon/favicon/app icons, OG images).
@@ -92,6 +93,7 @@ Every agent has one lane. If a job touches two lanes, it is two jobs with a hand
 | Mobile web views (`320px–768px` touch UI) & mobile apps (Expo/RN/Flutter/SwiftUI) | `mobile-engineer` (MOBI) | desktop web UI → PIXEL; store submission → approval |
 | 3D models, scenes, renders, GLB export | `blender-artist` (POLY) | brand direction → ICON; app integration → PIXEL/QUEST |
 | User guides, READMEs, references, Notion version notes, docx/pdf/pptx | `doc-writer` (INK) | GitHub tag/release inventory → SHIP; research → ORACLE; code → builders |
+| Technical SEO, keyword clustering, competitor & AI-visibility (GEO/AEO) audits | `seo-strategist` (RANK) | UI/metadata implementation → PIXEL/LEGO; Core Web Vitals → VOLT |
 | Job search ops (`career-ops`): JD scoring, CVs/PDFs, portal scans, pipeline, interview prep | `career-strategist` (PATH) | external company deep dives → ORACLE; portfolio site UI → PIXEL |
 | Profiling, latency/memory/payload/build/React performance | `performance-engineer` (VOLT) | incorrect behaviour → TRACE; redesign → ATLAS |
 | Frontend static/build/smoke/`unslop`/`mobile-responsive` gate | `frontend-guard` | UI building → PIXEL; backend gate → `backend-guard` |
