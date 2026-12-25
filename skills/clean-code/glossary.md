@@ -5,7 +5,7 @@
 **Adapter** — bridges the API you wish you had and the one a vendor gives you; isolates the single point of change at a boundary.
 **AOP (Aspect-Oriented Programming)** — modularizes cross-cutting concerns (persistence, security, transactions).
 **Boy Scout Rule** — leave the code cleaner than you found it, on every check-in.
-**LEGO-OPERATE-CHECK** — readable three-part structure of a clean test.
+**BUILD-OPERATE-CHECK** — readable three-part structure of a clean test.
 **Code smell** — a surface symptom (after Fowler) signaling a deeper design problem.
 **Code-sense** — the trained ability to perceive messes and know the maneuvers to fix them.
 **Cohesion** — degree to which a class's methods use its instance variables; high cohesion = small, focused classes.
