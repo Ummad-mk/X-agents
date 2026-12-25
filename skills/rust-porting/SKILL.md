@@ -3,7 +3,7 @@ name: rust-porting
 description: "Incremental, behavior-preserving translation of JS/TS, Python, Go, or legacy codebases into idiomatic Rust using parity harnesses, FFI bridges, and strict gates."
 ---
 
-# Rust Porting — Behavior-Preserving Codebase Translation (`FORGE`)
+# Rust Porting — Behavior-Preserving Codebase Translation (`BUILD`)
 
 Never do a blind big-bang rewrite. Port **leaf-to-root, one module at a time**, keeping the existing application runnable and parity-verified at every step.
 
