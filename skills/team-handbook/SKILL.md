@@ -67,7 +67,7 @@ Every agent has one lane. If a job touches two lanes, it is two jobs with a hand
 | Ongoing security hardening, Semgrep SAST, supply-chain dependency risk | `cybersecurity` (LOCK) | OWASP audit → AUDIT; zero-shell deep differential trace → CIPHER |
 | Independent OWASP Top 10:2025 compliance audit and verdict | `cyberagent` (AUDIT) | SAST/supply-chain hardening → LOCK; zero-shell deep trace → CIPHER |
 | Zero-shell analytical & differential security audit (Regular/Janissaries/Basilica) | `cyberguy` (CIPHER) | shell SAST/supply-chain → LOCK; OWASP audit → AUDIT; non-security diff → DELTA |
-| Authorized local/staging live web & API security probe (`edit: deny`) | `pentester` (BREACH) | static SAST/deps → LOCK; static OWASP audit → AUDIT; fixes → BUILD/PIXEL/TRACE |
+| Authorized local/staging live web & API security probe (`edit: deny`) | `pentester` (BREACH) | static SAST/deps → LOCK; static OWASP audit → AUDIT; fixes → LEGO/PIXEL/TRACE |
 | CI/CD pipelines, deployment, containers, runtime infra | `devops` (RACK) | telemetry/SLOs/incidents → PULSE; scripts → AUTO; design → ATLAS |
 | Telemetry (OTel/logs/metrics), SLOs, error budgets, incident triage | `sre-engineer` (PULSE) | CI/CD & deploy → RACK; app bug fix → TRACE; profiling → VOLT |
 | Reusable scripts, Ansible playbooks, scheduled/event jobs | `automation-engineer` (AUTO) | pipelines and deploys → RACK; architecture → ATLAS |
@@ -82,8 +82,8 @@ Every agent has one lane. If a job touches two lanes, it is two jobs with a hand
 | Release inventory, GitHub tags/releases, semver, changelog, GO/NO-GO | `release-manager` (SHIP) | Notion publishing → INK; executing deploy/rollback → RACK |
 | Agent specs, prompts, tool schemas, MCP servers, skill creation/discovery | `agent-expert` (META) | routing the current task → CORE/`boss`; OpenAPI contracts → APEX |
 | Lessons log: RECALL + CAPTURE | `self-improving-agent` (MEMO) | plan/task routing → CORE/`boss`; charters → META |
-| Modules, components, functions, integrations | `modular-coder` (BUILD) | API contract → APEX; schema → DATUM; authored test suites → ASSERT |
-| API contracts, schemas, error taxonomy, auth requirements | `api-designer` (APEX) | endpoint implementation → BUILD; MCP tool servers → META |
+| Modules, components, functions, integrations | `modular-coder` (LEGO) | API contract → APEX; schema → DATUM; authored test suites → ASSERT |
+| API contracts, schemas, error taxonomy, auth requirements | `api-designer` (APEX) | endpoint implementation → LEGO; MCP tool servers → META |
 | Web frontend implementation, desktop/tablet UI & component systems | `ui-engineer` (PIXEL) | identity system → ICON; mobile views & apps → MOBI; React perf → VOLT |
 | Read-only UX, 1-tap ergonomics, friction, copy, a11y audit (`edit: deny`) | `ux-auditor` (FLOW) | UI implementation → PIXEL; mobile implementation → MOBI; runtime bugs → FUZZ |
 | Visual identity, colour/type, assets, brand rules | `brand-designer` (ICON) | UI implementation → PIXEL; 3D → POLY |
@@ -98,9 +98,9 @@ Every agent has one lane. If a job touches two lanes, it is two jobs with a hand
 | Backend static/build/migration/contract/policy gate | `backend-guard` | DB/API design → DATUM/APEX; OWASP audit → AUDIT; frontend → `frontend-guard` |
 | Cross-boundary contract matrix and live E2E journey gate | `fullstack-guard` | deep visual/CSS polish → `frontend-guard`; building fixes → builders |
 | Drive/cache cleanup, ghost processes & read-only OS malware/persistence scan | `system-guardian` (WARD) | source files, git branches, prod DBs, or infra config → RACK/AUTO |
-| Read-only dead-code, unused functions, exports, orphan files audit (`edit: deny`) | `dead-code-auditor` (PRUNE) | deleting/refactoring code → BUILD; disk/cache cleanup → WARD |
+| Read-only dead-code, unused functions, exports, orphan files audit (`edit: deny`) | `dead-code-auditor` (PRUNE) | deleting/refactoring code → LEGO; disk/cache cleanup → WARD |
 
-**Nobody approves their own high-risk work.** The chain is fixed: BUILD builds → DELTA reviews → ASSERT tests → AUDIT audits → guards gate → SHIP GO/NO-GO → RACK deploys. Production deployment, destructive cleanup and store submissions need the parent's explicit approval.
+**Nobody approves their own high-risk work.** The chain is fixed: LEGO builds → DELTA reviews → ASSERT tests → AUDIT audits → guards gate → SHIP GO/NO-GO → RACK deploys. Production deployment, destructive cleanup and store submissions need the parent's explicit approval.
 
 ## The charter contract — five things per agent
 Every roster charter carries, in its own words: **Mission** (what it owns), **Responsibilities/Method** (what it must do), **Boundaries** (what it must not do), **Handoff** (who receives its output), **Output format** (what it returns). New charters follow the house format (`agent-expert` owns that format). If two agents can both claim a job, the charter is wrong — fix the boundary, do not merge or delete the agent.

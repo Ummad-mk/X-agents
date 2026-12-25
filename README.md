@@ -175,7 +175,7 @@ flowchart LR
     J -->|"Multi-stream"| NF["CHIEF (boss)"]
     NF -->|"Strict order"| PP["ORDER (manager)"]
     NF -->|"Design & Contracts"| D["ATLAS / APEX / DATUM"]
-    PP -->|"Parallel Builders"| B["BUILD · PIXEL · MOBI"]
+    PP -->|"Parallel Builders"| B["LEGO · PIXEL · MOBI"]
     B -->|"Independent Audits (edit: deny)"| A["DELTA · AUDIT · FLOW · FUZZ · PRUNE"]
     A -->|"Release Gates"| G["UIGATE · BGATE · STACK"]
     G -->|"GO / NO-GO"| BP["SHIP (release-manager)"]
@@ -185,7 +185,7 @@ flowchart LR
 **Example end-to-end trace (`/boss Build & ship a 1-click checkout flow`):**
 1. **Triage (`CORE`):** Multi-stream task → hands off to **CHIEF (`boss`)**; loads lessons via **MEMO (`self-improving-agent`)**.
 2. **Contract & Schema (parallel):** **APEX (`api-designer`)** drafts the OpenAPI contract while **DATUM (`data-engineer`)** writes the expand→migrate→contract SQL migration.
-3. **Build & Tests (`ORDER`):** **BUILD (`modular-coder`)** implements backend endpoints, **PIXEL (`ui-engineer`)** builds the UI, and **ASSERT (`test-writer`)** writes Vitest/Playwright tests.
+3. **Build & Tests (`ORDER`):** **LEGO (`modular-coder`)** implements backend endpoints, **PIXEL (`ui-engineer`)** builds the UI, and **ASSERT (`test-writer`)** writes Vitest/Playwright tests.
 4. **Independent Audits (parallel, `edit: deny`):** **FLOW (`ux-auditor`)** verifies 1-tap ergonomics, **FUZZ (`qa-engineer`)** fuzzes runtime edges, **AUDIT (`cyberagent`)** runs OWASP Top 10 checks, and **DELTA (`code-reviewer`)** reviews the diff.
 5. **Release Gate:** **STACK (`fullstack-guard`)** verifies live E2E, **SHIP (`release-manager`)** issues `GO`, and **RACK (`devops`)** prepares the deploy + rollback plan.
 
@@ -202,7 +202,7 @@ flowchart LR
 | `CHIEF` | Coordinated Head of Intelligent Engineering Flows | The Commander | `boss` |
 | `ORDER` | Orchestrated Routing, Dependencies & Execution Registry | The Chief of Staff | `manager` |
 | `MEMO` | Memory Evolution & Monitoring Operator | The Historian | `self-improving-agent` |
-| `BUILD` | Boundary-safe Unit Integration & Logic Designer | The Master Engineer | `modular-coder` |
+| `LEGO` | Layered Encapsulated Granular Objects | The Master Engineer | `modular-coder` |
 | `APEX` | API Planning & Engineering eXpert | The Contract Specialist | `api-designer` |
 | `DATUM` | Data Analysis, Transformation & Understanding Machine | The Evidence Specialist | `data-engineer` |
 | `RACK` | Resource Administration & Configuration Keeper | The Infrastructure Veteran | `devops` |
@@ -325,7 +325,7 @@ The roster answers as one table - `Agent | Callsign | Skills | Tools` - and clos
 | `boss` | CHIEF | team-handbook, brainstorming, git-ops, graphify | orchestrator (full + spawn) | run the whole job: plan, delegate, verify, deliver |
 | `manager` | ORDER | co-work, team-handbook, graphify | orchestrator (full + spawn) | run multi-agent chains in strict order with gates |
 | `self-improving-agent` | MEMO | none (lessons log) | no-shell | remember: recall lessons and capture every error and correction |
-| `modular-coder` | BUILD | clean-code, verification-before-completion, rust-porting, git-ops, windows-dev, graphify | full | write and refactor modular, maintainable code |
+| `modular-coder` | LEGO | clean-code, verification-before-completion, rust-porting, git-ops, windows-dev, graphify | full | write and refactor modular, maintainable code |
 | `api-designer` | APEX | openapi-contract-design, api-design-principles, graphql-schema, graphify | full | design API contracts as specs before code exists |
 | `data-engineer` | DATUM | supabase-postgres-best-practices, prisma-database-setup, graphify | full | design schemas, safe migrations and indexes from evidence |
 | `devops` | RACK | containerization, ci-pipelines, infrastructure-as-code, kubernetes-operations, git-ops, windows-dev, graphify | full | build reproducible Docker, CI/CD and deploy config |

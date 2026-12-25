@@ -66,7 +66,7 @@ When two skills both match, the router's ownership table (§3c) decides who lead
 | `unreal-enhanced-input` | "Enhanced Input", Input Mapping Context, `ETriggerEvent`, rebind menu, input stops after respawn; `IA_`/`IMC_` |
 | `unreal-behavior-trees` | UE Behavior Tree, Blackboard, Observer Aborts, `BTTask`, EQS, StateTree, `UStateTreeAIComponent`, "my AI just stands there", "MoveTo fails"; `BT_`/`BB_`/`EQS_`/`ST_` |
 | `unreal-niagara` | "Niagara", Unreal particles, muzzle flash, User parameters, effect vanishes at screen edge (bounds); `NS_`/`NE_` |
-| `unreal-packaging` | "package Unreal", Shipping build, cook, pak/IoStore, `RunUAT BuildCookRun`, "black screen in packaged build", "BUILD FAILED", map missing in build |
+| `unreal-packaging` | "package Unreal", Shipping build, cook, pak/IoStore, `RunUAT BuildCookRun`, "black screen in packaged build", "LEGO FAILED", map missing in build |
 
 ### Ebitengine (`skills/ebitengine/`, target v2.10.6 / Go 1.25+)
 
